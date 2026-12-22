@@ -28,7 +28,7 @@ Den Ordner auf einen Webserver legen (z. B. GitHub Pages) und `index.html` öffn
 - `tempo`: 1 mit Tempo-Bonus, 0 ohne
 
 ## Aufbau
-`js/mathe.js` Aufgaben und Prüfung, `js/kampf.js` Kampfregeln, `js/daten.js` Figuren, Gegner und Texte, `js/karte.js` Ebenen, Wege und Sicht, `js/laden.js` Aussehen, Preise, Code und Zeitfenster, `js/lernen.js` Lernstand, `js/szene.js` 3D, `js/spiel.js` Ablauf und Oberfläche. Neue Aufgabenarten kommen nur in `mathe.js`.
+`js/mathe.js` Aufgaben und Prüfung, `js/kampf.js` Kampfregeln, `js/daten.js` Figuren, Gegner und Texte, `js/karte.js` Ebenen, Wege und Sicht, `js/laden.js` Aussehen, Preise, Code und Zeitfenster, `js/lernen.js` Lernstand, `js/szene.js` 3D, `js/mensch.js` Figurenwerkstatt (Helden, Bewohner, Bosse als Rezepte), `js/spiel.js` Ablauf und Oberfläche. Neue Aufgabenarten kommen nur in `mathe.js`.
 
 ## Tests
 `node tests/mathe.test.mjs`, `node tests/karte.test.mjs`, `node tests/laden.test.mjs`, `node tests/balance.test.mjs`
@@ -40,4 +40,4 @@ Kein Konto, keine Namen, keine Cookies, keine Statistik, keine fremden Server. I
 Echte iPads, das Schulnetz und die tatsächliche Spieldauer mit einer Klasse.
 
 ## Quellen
-3D-Modelle und Mauertexturen, alle CC0: Quaternius (RPG Characters, Animated Monster Pack, Medieval Village MegaKit, Stylized Nature MegaKit, Ultimate RPG Items). Golems, Würfel, Spinne, Krake, Hydra und weitere Gegner, Hüte und die Bodentexturen: selbst erstellt. Esel: eigenes Modell. 3D-Bibliothek: three.js (MIT, siehe `lib/three-LICENSE.txt`). Musik: eigene Kompositionen, eingespielt mit der Instrumentensammlung MuseScore General (MIT-Lizenz, © S. Christian Collins, Frank Wen, Michael Cowgill und weitere). Schriften: Cinzel und Source Sans 3 (SIL Open Font License, siehe `schrift/`).
+3D-Modelle und Mauertexturen, alle CC0: Quaternius (Universal Base Characters, Modular Character Outfits – Fantasy, Universal Animation Library 1 und 2, Medieval Weapons, Animated Monster Pack, Medieval Village MegaKit, Stylized Nature MegaKit, Ultimate RPG Items). Rüstungen, Roben, Umhänge, Skelett und Boss-Ausrüstung, Golems, Würfel, Spinne, Krake, Hydra und weitere Gegner, Hüte und die Bodentexturen: selbst erstellt. Esel: eigenes Modell. 3D-Bibliothek: three.js (MIT, siehe `lib/three-LICENSE.txt`). Musik: eigene Kompositionen, eingespielt mit der Instrumentensammlung MuseScore General (MIT-Lizenz, © S. Christian Collins, Frank Wen, Michael Cowgill und weitere). Schriften: Cinzel und Source Sans 3 (SIL Open Font License, siehe `schrift/`).

@@ -1,6 +1,7 @@
 // 3D-Darstellung. Kennt weder Aufgaben noch Spielregeln, bekommt nur Anweisungen.
 import * as T from '../lib/three.js';
 import { zufallAus, weg, sicht } from './karte.js';
+import { Werkstatt, mensch } from './mensch.js';
 import { requisit, MOEBEL, lehrerMonster } from './requisit.js';
 
 const V = (x, y, z) => new T.Vector3(x, y, z), C = c => new T.Color(c), PI = Math.PI;
@@ -15,31 +16,30 @@ export const PALETTE = [
   { stein: '#d6cbb2', boden: '#b89468', himmel: '#c9c2ae', grund: '#5a4630', sonne: '#fff0d4', feuer: '#ffd08a', nacht: '#0b0806', b: 'holz', w: 'mauer', kappe: '#4a3a2a', f1: [1, .5, .1], f2: [1, .95, .7], luft: ['#fff0c8', .03, .07], rune: '#ffb45a' }
 ];
 const GEISTER = {};
-const HELD = { prof: 'wizard', ritter: 'warrior', nova: 'rogue', pixel: 'ranger' }, HH = 2.35;
-// Gegner: Modell, Höhe, Umfärbung, Geist (durchscheinend), Leuchten
+const HH = 2.35;
+// Gegner. h: Höhe (Rahmen), k: Körpergröße, geist: durchscheinend, m: Tiermodell statt Mensch
 const FEIND = {
-  geist: { m: 'cleric', h: 2.6, geist: '#7fd8ff', schwebt: .25 }, waechter: { m: 'warrior', h: 2.75, f: '#20242e', auge: '#ff5a3c' }, magier: { m: 'wizard', h: 2.5, f: '#6d1424', auge: '#ffb14a' }, skelett: { m: 'skelett', h: 2.5 }, maus: { m: 'maus', h: 1.9, schwebt: 1 },
-  bergmann: { m: 'monk', h: 2.5, geist: '#ffe07a', schwebt: .2 }, waldgeist: { m: 'ranger', h: 2.6, geist: '#7dff9a', schwebt: .3 }, glutritter: { m: 'warrior', h: 2.75, f: '#5a1408', auge: '#ff9a2a', funken: '#ff7a2a' }, aschemaus: { m: 'maus', h: 2.1, schwebt: 1, f3: '#7a2a18', funken: '#ff7a2a' },
-  stern: { m: 'cleric', h: 2.7, f: '#8f8566', auge: '#ffe07a', funken: '#ffe8a8' }, spiegel: { m: 'warrior', h: 2.75, f: '#5a7f9a', auge: '#e8f6ff', glanz: 1 },
-  phantom: { m: 'rogue', h: 3.3, geist: '#ff5a78', schwebt: .35 }, drache: { m: 'drache', h: 3.5, schwebt: .4, f3: '#8a2c1c', funken: '#ff8a3a' }, doppel: { m: 'held', h: 2.9, geist: '#8c5cff', schwebt: .1 },
-  nachsitzen: { m: 'cleric', h: 4.1, f: '#2b2138', auge: '#ff3a4a', krone: 1 }, vertretung: { m: 'warrior', h: 4, f: '#5c4316', auge: '#ffd25a', krone: 1 }, stegreif: { m: 'rogue', h: 4, f: '#1c5a38', auge: '#9dff7a', krone: 1 }, rotstift: { m: 'warrior', h: 4.1, f: '#7a1010', auge: '#ff5a3c', krone: 1, stift: 1 }, formel: { m: 'wizard', h: 4.1, f: '#3b1d63', auge: '#c08bff', krone: 1 },
-  nullfuerst: { m: 'cleric', h: 4.5, f: '#12101e', auge: '#ffffff', schwebt: .3, funken: '#8c6cff', ring: 1 }, ferienlos: { m: 'wizard', h: 4, f: '#6a5434', auge: '#ffe9a8', schule: 1 }
+  geist: { h: 2.6, k: 2.5, geist: '#7fd8ff', schwebt: .3 }, waechter: { h: 2.75, k: 2.55, farbe: '#ff5a3c' }, magier: { h: 2.6, k: 2.45, farbe: '#ffb14a' }, skelett: { h: 2.6, k: 2.45, farbe: '#d8cba8' }, maus: { m: 'maus', h: 1.9, schwebt: 1 },
+  bergmann: { h: 2.6, k: 2.4, geist: '#ffe07a', schwebt: .2 }, waldgeist: { h: 2.7, k: 2.45, geist: '#7dff9a', schwebt: .3 }, glutritter: { h: 2.8, k: 2.6, farbe: '#ff9a2a', funken: '#ff7a2a' }, aschemaus: { m: 'maus', h: 2.1, schwebt: 1, f3: '#7a2a18', funken: '#ff7a2a' },
+  stern: { h: 2.7, k: 2.55, farbe: '#ffe07a', funken: '#ffe8a8' }, spiegel: { h: 2.75, k: 2.55, farbe: '#e8f6ff' },
+  phantom: { h: 3.3, k: 3.2, geist: '#ff5a78', dichte: .8, schwebt: .35 }, drache: { m: 'drache', h: 3.5, schwebt: .4, f3: '#8a2c1c', funken: '#ff8a3a' }, doppel: { h: 2.9, k: 2.7, geist: '#8c5cff', schwebt: .1 },
+  nachsitzen: { h: 4.1, k: 3.7, farbe: '#ff3a4a' }, vertretung: { h: 4, k: 3.6, farbe: '#ffd25a' }, stegreif: { h: 4, k: 3.7, farbe: '#9dff7a' }, rotstift: { h: 4.1, k: 3.8, farbe: '#ff5a3c' }, formel: { h: 4.1, k: 3.5, farbe: '#c08bff' }, nullfuerst: { h: 4.5, k: 3.9, farbe: '#c8b8ff', schwebt: .3, funken: '#8c6cff' }, ferienlos: { h: 4, k: 3.6, farbe: '#ffe9a8' }
 };
 const glatt = p => p * p * (3 - 2 * p);
 
 class Figur {
   constructor(art, wurzel, clips, extra = 0) {
     this.art = art; this.g = new T.Group(); this.innen = wurzel; this.g.add(wurzel); this.extra = extra; wurzel.position.y += extra; this.basisY = wurzel.position.y; this.ruhe = 'steh';
-    this.mixer = clips.length ? new T.AnimationMixer(wurzel) : null; this.akt = {}; for (const c of clips) this.akt[c.name] = this.mixer.clipAction(c); this.ph = Math.random() * 6; this.spiel('steh');
+    this.mixer = clips.length ? new T.AnimationMixer(wurzel) : null; this.akt = {}; for (const c of clips) this.akt[c.name] = this.mixer.clipAction(c); this.ph = Math.random() * 6; this.spiel('steh'); this.dreher = []; wurzel.traverse(o => { if (o.userData.dreh) this.dreher.push([o, ...o.userData.dreh]); });
   }
   spiel(name, einmal = false, dauer = 0) {
-    if (name === 'steh') name = this.ruhe; const a = this.akt[name] || { nutz: this.akt.zauber || this.akt.greif, jubel: this.akt.stark || this.akt.zauber, zauber: this.akt.stark || this.akt.schlag, stark: this.akt.schlag }[name] || this.akt.steh; if (!a || (this.jetzt === a && !einmal)) return;
+    if (name === 'steh') name = this.ruhe; const a = this.akt[name] || { geh: this.akt.lauf, wirk: this.akt.zauber, nutz: this.akt.zauber || this.akt.greif, jubel: this.akt.stark || this.akt.zauber, zauber: this.akt.stark || this.akt.schlag, stark: this.akt.schlag }[name] || this.akt.steh; if (!a || (this.jetzt === a && !einmal)) return;
     a.reset(); a.setLoop(einmal ? T.LoopOnce : T.LoopRepeat, Infinity); a.clampWhenFinished = einmal; a.timeScale = dauer ? a.getClip().duration / dauer : 1;
     if (this.jetzt && this.jetzt !== a) a.crossFadeFrom(this.jetzt, .16, false); a.play(); this.jetzt = a;
   }
   blick(x, z) { this.ziel = Math.atan2(x - this.g.position.x, z - this.g.position.z); }
   tick(dt, t) {
-    this.mixer?.update(dt);
+    this.mixer?.update(dt); for (const [o, v, a] of this.dreher) o.rotation[a] += v * dt;
     if (this.ziel !== undefined) { let d = (this.ziel - this.g.rotation.y) % (2 * PI); if (d > PI) d -= 2 * PI; if (d < -PI) d += 2 * PI; this.g.rotation.y += d * Math.min(1, dt * 11); }
     if (this.extra && !this.tot) this.innen.position.y = this.basisY + Math.sin(t * 2 + this.ph) * .12;
   }
@@ -77,8 +77,8 @@ export class Szene {
   // ---------- Laden ----------
   async lade(melde) {
     const L = this.gl = new T.GLTFLoader().register(p => { p.textureLoader = new T.TextureLoader(p.options.manager); return { name: 'bilder' }; });
-    const dat = ['wizard', 'warrior', 'rogue', 'ranger', 'monk', 'cleric', 'skelett', 'maus', 'bau', 'dinge'], tex = ['mauer', 'mauer_n', 'boden', 'boden_n', 'trim', 'trim_n', 'holz', 'holz_n', 'metall', 'fels', 'pilz', 'ranke', 'webe', 'teppich', 'pilz'].filter((x, i, a) => a.indexOf(x) === i); let n = 0; const alle = dat.length + tex.length, w = p => p.then(x => { melde(++n / alle); return x; }); this.M = {}; this.X = {};
-    await Promise.all([...dat.map(d => w(L.loadAsync(`modelle/${d}.glb`)).then(x => this.M[d] = x)), ...tex.map(d => w(this.tex(d)))]);
+    this.werk = new Werkstatt(this); const dat = ['maus', 'bau', 'dinge'], tex = ['mauer', 'mauer_n', 'boden', 'boden_n', 'trim', 'trim_n', 'holz', 'holz_n', 'metall', 'fels', 'pilz', 'ranke', 'webe', 'teppich', 'pilz'].filter((x, i, a) => a.indexOf(x) === i); let n = 0; const alle = dat.length + tex.length + this.werk.anzahl, w = p => p.then(x => { melde(++n / alle); return x; }); this.M = {}; this.X = {};
+    await Promise.all([...dat.map(d => w(L.loadAsync(`modelle/${d}.glb`)).then(x => this.M[d] = x)), ...tex.map(d => w(this.tex(d))), this.werk.lade(w)]);
     this.T = {}; for (const m of [this.M.bau, this.M.dinge]) { m.scene.updateMatrixWorld(true); for (const k of m.scene.children) this.T[k.name.replace('T_', '')] = k; } this.stoffe();
     for (const n of dat) this.M[n].scene.traverse(o => { if (o.isMesh && !o.geometry.attributes.normal) o.geometry.computeVertexNormals(); });
   }
@@ -119,8 +119,8 @@ export class Szene {
 
   // ---------- Figuren ----------
   /** Färbt den Stoff einer Figur um. Haut, Leder und weiße Haare bleiben. */
-  faerbe(tex, farbe, dunkel) {
-    this.fz ||= new Map(); const k = tex.uuid + farbe; if (this.fz.has(k)) return this.fz.get(k); const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(tex.image, 0, 0, 512, 512); const D = x.getImageData(0, 0, 512, 512), d = D.data, z = C(farbe).convertLinearToSRGB(), Z = [z.r * 255, z.g * 255, z.b * 255], zl = Math.max(.12, (Z[0] + Z[1] + Z[2]) / 765);
+  faerbe(tex, farbe, dunkel, G = 512) {
+    this.fz ||= new Map(); const k = tex.uuid + farbe + !!dunkel; if (this.fz.has(k)) return this.fz.get(k); const c = document.createElement('canvas'); c.width = c.height = G; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(tex.image, 0, 0, G, G); const D = x.getImageData(0, 0, G, G), d = D.data, z = C(farbe).convertLinearToSRGB(), Z = [z.r * 255, z.g * 255, z.b * 255], zl = Math.max(.12, (Z[0] + Z[1] + Z[2]) / 765);
     for (let i = 0; i < d.length; i += 4) { const r = d[i], g = d[i + 1], b = d[i + 2], M = Math.max(r, g, b), m = Math.min(r, g, b), l = (r + g + b) / 765, s = M ? (M - m) / M : 0; let h = 0; if (M > m) h = M === r ? ((g - b) / (M - m) + 6) % 6 * 60 : M === g ? ((b - r) / (M - m) + 2) * 60 : ((r - g) / (M - m) + 4) * 60; const haut = h > 13 && h < 48 && s > .2, haar = l > .52 && s < .22; if (!dunkel && (haut || haar)) continue; const q = dunkel ? haut || haar ? .8 : 1 : 1, f = (dunkel ? .55 + l * 1.3 : l / Math.max(.3, zl) * .75 + .3); for (let j = 0; j < 3; j++) d[i + j] = Math.min(255, d[i + j] * (1 - q) + Z[j] * f * q + (1 - zl) * l * 40); }
     x.putImageData(D, 0, 0); const t = new T.CanvasTexture(c); t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.channel = tex.channel; t.wrapS = tex.wrapS; t.wrapT = tex.wrapT; this.fz.set(k, t); return t;
   }
@@ -129,20 +129,15 @@ export class Szene {
   koerper(mod, h, o = {}) {
     const q = this.M[mod], m = T.klon(q.scene), g = new T.Group(); g.add(m);
     m.traverse(e => { if (!e.isMesh) return; e.castShadow = !o.geist; e.receiveShadow = true; e.frustumCulled = false; const neu = [e.material].flat().map(a => { const b = a.isMeshBasicMaterial ? new T.MeshStandardMaterial({ map: a.map, color: a.color, name: a.name, side: a.side, roughness: /Staff|Dagger|Sword/.test(a.name) ? .45 : .82, vertexColors: false }) : a.clone(); b.metalness = 0; b.depthWrite = true; b.transparent = false; const waffe = /Staff|Dagger|Sword|Bow/.test(a.name); if (o.f3) b.color.lerp(C(o.f3), .7); if (o.glanz) { b.roughness = .25; b.emissive = C('#4a7090'); b.emissiveIntensity = .15; } if (b.map && o.f && !waffe) b.map = this.faerbe(a.map, o.f, o.dunkel); if (o.geist) { b.transparent = true; b.opacity = .6; b.color.lerp(C(o.geist), .35); b.emissive = C(o.geist); b.emissiveIntensity = .07; return this.saum(b, o.geist, 1.1); } return this.saum(b, '#9fb4e8', o.auge ? .7 : .42); }); e.material = Array.isArray(e.material) ? neu : neu[0]; });
-    if (mod === 'ranger') m.traverse(e => { if (e.isMesh && [e.material].flat().some(a => /Bow/.test(a.name))) e.visible = false; });
     g.updateMatrixWorld(true); const b = new T.Box3().setFromObject(g), k = h / (b.max.y - b.min.y); m.scale.multiplyScalar(k); m.position.y = -b.min.y * k; g.updateMatrixWorld(true); return { g, m, clips: q.animations };
   }
   /** Hängt etwas an einen Knochen, Maße in Weltgröße relativ zur Kopf- oder Handmitte */
   haenge(m, knochen, ding, x = 0, y = 0, z = 0) { const k = m.getObjectByName(knochen); if (!k) return; const p = k.getWorldPosition(V(0, 0, 0)); ding.position.set(p.x + x, p.y + y, p.z + z); ding.updateMatrixWorld(true); k.attach(ding); return ding; }
+  mensch(id, h, o) { const q = mensch(this.werk, id, h, o); return q; }
   held(art, tr = {}) {
-    const { STF = {} } = this, farbe = tr.farbe && this.farben[tr.farbe], { g, m, clips } = this.koerper(HELD[art], HH, { f: farbe }), f = new Figur(art, g, clips); f.h = HH; const mat = (c, r = .5, me = 0) => this.saum(new T.MeshStandardMaterial({ color: c, roughness: r, metalness: me }), '#9fb4e8', .3);
-    m.updateMatrixWorld(true); const kb = new T.Box3().setFromObject(g), oben = kb.max.y, kopf = m.getObjectByName('Head').getWorldPosition(V(0, 0, 0)); f.kopf = { oben, kopf };
-    const brille = (c, r, dx) => { const b = new T.Group(); for (const s of [-1, 1]) { const k = new T.Mesh(new T.TorusGeometry(r, .016, 6, 22), mat(c, .3, .4)); k.position.x = s * dx; b.add(k); const gl = new T.Mesh(new T.CircleGeometry(r, 18), new T.MeshBasicMaterial({ color: '#cfeeff', transparent: true, opacity: .22, depthWrite: false })); gl.position.x = s * dx; b.add(gl); } const q = new T.Mesh(new T.BoxGeometry(dx * 2 - r * 2, .016, .016), mat(c, .3, .4)); b.add(q); return b; };
-    const mitte = (oben - kopf.y) * .42;
-    if (art === 'prof') this.haenge(m, 'Head', brille('#3a2a1a', .075, .1), 0, mitte, .3);
-    if (art === 'pixel') { this.haenge(m, 'Head', brille('#c98a2b', .085, .105), 0, mitte + .2, .33); const t = this.ding('Potion3_Filled', .42); this.haenge(m, 'FistR', t, 0, -.12, .06); const r = this.ding('Backpack', .62), ru = m.getObjectByName('Torso') || m.getObjectByName('Body') || m.getObjectByName('Abdomen'); if (ru) { r.rotation.y = PI; this.haenge(m, ru.name, r, 0, -.05, -.34); } }
-    if (tr.kopf) this.haenge(m, 'Head', this.hut(tr.kopf), 0, oben - kopf.y - (tr.kopf === 'schein' ? -.22 : tr.kopf === 'krone' ? .1 : .16), art === 'prof' || art === 'ritter' ? -.02 : -.03);
-    if (tr.aura) f.aura = tr.aura; return this.neu(f);
+    const farbe = tr.farbe && this.farben[tr.farbe], hut = tr.kopf && tr.kopf !== 'schein', { g, m, clips } = this.mensch(art, HH, { f: farbe, x: hut ? { hut: 1 } : {} });
+    if (tr.kopf) { const q = this.hut(tr.kopf), e = HH / 1.82; q.scale.setScalar(tr.kopf === 'schein' ? .62 : tr.kopf === 'krone' ? .56 : .47); this.haenge(m, 'Head', q, 0, (tr.kopf === 'schein' ? .36 : tr.kopf === 'krone' ? .19 : tr.kopf === 'tassenhut' ? .2 : .155) * e, .015 * e); }
+    const f = new Figur(art, g, clips); f.h = HH; if (tr.aura) f.aura = tr.aura; return this.neu(f);
   }
   hut(id) {
     const g = new T.Group(), M = (c, r = .7, me = 0, e) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: me, emissive: e || '#000', emissiveIntensity: e ? 1 : 0 }), k = (geo, m, x = 0, y = 0, z = 0, r) => { const q = new T.Mesh(geo, m); q.position.set(x, y, z); if (r) q.rotation.set(...r); q.castShadow = true; g.add(q); return q; }, Zy = (a, b, h, n = 20) => new T.CylinderGeometry(a, b, h, n);
@@ -152,16 +147,12 @@ export class Szene {
     if (id === 'tassenhut') { const q = requisit(this, 'tasse'); q.scale.setScalar(1.15); q.position.y = -.02; g.add(q); }
     if (id === 'krone') { const q = this.ding('Crown2', .3); g.add(q); q.position.y = -.05; } if (id === 'schein') { k(new T.TorusGeometry(.33, .03, 8, 36), new T.MeshBasicMaterial({ color: '#ffe9a8' }), 0, 0, 0, [PI / 2, 0, 0]); g.add(this.licht1('#ffd76a', 1.3, 0, 0, 0, .35)); } return g;
   }
-  haendler() { const { g, m, clips } = this.koerper('monk', 2.4), f = new Figur('haendler', g, clips); f.h = 2.4; return this.neu(f); }
+  haendler() { const { g, clips } = this.mensch('haendler', 2.4), f = new Figur('haendler', g, clips); f.h = 2.4; return this.neu(f); }
   gegner(art, elite) {
     const gross = f => { if (elite) { f.schweif = '#ffcf5c'; f.g.scale.setScalar(1.15); f.h *= 1.15; } return this.neu(f); };
     if (art.endsWith('golem')) return gross(this.golem(art)); if (art === 'schleim' || art === 'saeure' || art === 'leere') return gross(this.wuerfel(art)); if (['tasse', 'stapel', 'projektor', 'espresso'].includes(art)) return gross(lehrerMonster(this, art)); if (['spinne', 'baum', 'pilz', 'irrlicht', 'feuergeist', 'zahlen', 'krake', 'hydra'].includes(art)) return gross(this.bau(art));
-    const o = FEIND[art], { g, m, clips } = this.koerper(o.m === 'held' ? HELD[this.spieler?.art] || 'wizard' : o.m, o.h, { ...o, dunkel: true }), f = new Figur(art, g, clips, o.schwebt || 0); f.h = o.h + (o.schwebt || 0); f.farbe = o.geist || o.auge || '#cbb8ff';
-    if (o.krone) { const b = new T.Box3().setFromObject(g), ko = m.getObjectByName('Head').getWorldPosition(V(0, 0, 0)); this.haenge(m, 'Head', this.ding('Crown', .62), 0, b.max.y - ko.y - .2, 0); }
-    if (o.auge && m.getObjectByName('Head')) { const b = new T.Box3().setFromObject(g), ko = m.getObjectByName('Head').getWorldPosition(V(0, 0, 0)), s = o.h / 2.5; for (const x of [-.1, .1]) this.haenge(m, 'Head', this.licht1(o.auge, .17 * s, 0, 0, 0, .95, true), x * s, (b.max.y - ko.y) * .42, .36 * s); }
-    if (o.ring) { const r = new T.Mesh(new T.TorusGeometry(1.25, .1, 12, 60), new T.MeshBasicMaterial({ color: '#d9ccff' })), i = new T.Mesh(new T.CircleGeometry(1.2, 48), new T.MeshBasicMaterial({ color: '#0a0418', transparent: true, opacity: .75, depthWrite: false })); r.scale.x = i.scale.x = .72; r.position.set(0, 2.9, -.75); i.position.set(0, 2.9, -.78); g.add(i, r, this.licht1('#8c6cff', 5, 0, 2.9, -.9, .5, true)); }
-    if (o.schule) { const b = new T.Box3().setFromObject(g), ko = m.getObjectByName('Head').getWorldPosition(V(0, 0, 0)), y = (b.max.y - ko.y) * .4, bm = new T.MeshStandardMaterial({ color: '#1a1a20', roughness: .3 }); for (const x of [-.17, .17]) { const q = new T.Mesh(new T.TorusGeometry(.13, .025, 6, 22), bm); this.haenge(m, 'Head', q, x, y, .52); } const c = requisit(this, 'tasse'); c.scale.setScalar(1.3); this.haenge(m, 'FistR', c, 0, -.1, .3); }
-    if (o.geist) f.schweif = o.geist; if (o.funken) f.schweif = o.funken; if (o.stift) { m.traverse(q => { if (/Sword/.test(q.name)) q.visible = false; }); const st = new T.Group(), R = (c, a, b, h, y) => { const q = new T.Mesh(new T.CylinderGeometry(a, b, h, 14), new T.MeshStandardMaterial({ color: c, roughness: .35 })); q.position.y = y; q.castShadow = true; st.add(q); }; R('#d01c1c', .13, .13, 1.7, .5); R('#f0e8dc', .13, .04, .3, -.5); R('#d01c1c', .04, .005, .12, -.7); R('#7a0f0f', .14, .14, .22, 1.4); st.rotation.x = 2.6; this.haenge(m, 'FistR', st, 0, .35, .25); } if (elite) { f.schweif = '#ffcf5c'; f.g.scale.setScalar(1.15); f.h *= 1.15; } return this.neu(f);
+    const o = FEIND[art], x = o.geist ? { geist: o.geist, ...(o.dichte ? { dichte: o.dichte } : {}) } : {}, { g, clips } = o.m ? this.koerper(o.m, o.h, { ...o, dunkel: true }) : this.mensch(art === 'doppel' ? this.spieler?.art || 'prof' : art, o.k, { x }), f = new Figur(art, g, clips, o.schwebt || 0); f.h = o.h + (o.schwebt || 0); f.farbe = o.geist || o.farbe || '#cbb8ff'; f.schweif = o.geist || o.funken;
+    if (elite) { f.schweif = '#ffcf5c'; f.g.scale.setScalar(1.15); f.h *= 1.15; } return this.neu(f);
   }
   // ---------- Selbst gebaute Gegner ----------
   stoffM(c, o = {}) { const { saum = '#9fb4e8', st = .4, ...p } = o; return this.saum(new T.MeshStandardMaterial({ color: c, roughness: .7, ...p }), saum, st); }
@@ -238,7 +229,7 @@ export class Szene {
   // ---------- Ebene bauen ----------
   /** K: Karte, z: {offen:Set(Tornummer), auf:Set(Truhennummer), gesehen:Uint8Array}, pal: Farbstimmung */
   ebene(K, z, pal = 0) {
-    this.welt.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.userData.weg) o.geometry.dispose(); if (o.material?.userData?.eigen) o.material.map.dispose(); }); this.welt.clear(); for (const f of [...this.figuren]) this.weg(f); this.bg = this.eselF = this.wirt = this.gastF = null; this.K = K; this.z = z; this.hinder = []; this.fackeln = []; this.sicht = []; this.tueren = {}; this.dinge = {}; this.dreh = []; this.gelegt = {}; this.pfad = null; this.uni.schnitt.value = 1e6; for (const p of this.pool) p.intensity = 0, p.userData.q = null;
+    this.welt.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.userData.weg) o.geometry.dispose(); if (o.material?.userData?.eigen) o.material.map.dispose(); }); this.welt.clear(); for (const f of [...this.figuren]) this.weg(f); this.werk?.leere(); this.bg = this.eselF = this.wirt = this.gastF = null; this.K = K; this.z = z; this.hinder = []; this.fackeln = []; this.sicht = []; this.tueren = {}; this.dinge = {}; this.dreh = []; this.gelegt = {}; this.pfad = null; this.uni.schnitt.value = 1e6; for (const p of this.pool) p.intensity = 0, p.userData.q = null;
     const P = this.pal = PALETTE[pal % PALETTE.length], S = this.S, { W, H, t } = K, fl = (x, y) => x >= 0 && y >= 0 && x < W && y < H && t[y * W + x] === 1, z0 = zufallAus(K.seed + 9);
     this.s.background.set(P.nacht); this.s.fog.color.set(P.nacht); this.himmel.color.set(P.himmel); this.himmel.groundColor.set(P.grund); this.sonne.color.set(P.sonne); for (const [m, k] of [[S.mauer, P.w], [S.boden, P.b]]) { m.map = this.X[k]; m.normalMap = this.X[k + '_n']; } { const g = P.glut ? this.X[P.glut] : null; if (!!S.boden.emissiveMap !== !!g) S.boden.needsUpdate = true; S.boden.emissiveMap = g; S.boden.emissive.set(g ? '#ffffff' : '#000000'); S.boden.emissiveIntensity = 1.5; } S.boden.roughness = P.b === 'tempel' ? .45 : .93; S.kappe.color.set(P.kappe); this.uF1.value.set(...P.f1); this.uF2.value.set(...P.f2); this.staub.material.color.set(P.luft[0]); this.staub.material.size = P.luft[2]; S.mauer.color.set(P.stein); S.boden.color.set(P.boden); for (const k of ['trim', 'gtrim', 'gfels']) S[k].color.set(P.stein).multiplyScalar(k === 'gtrim' ? 1.5 : 1.25);
     this.nbZ = new Uint8Array(W * H); this.nbI = new Float32Array(W * H); this.nbD = new Uint8Array(W * H); this.uni.nb.value?.dispose(); const nb = this.uni.nb.value = new T.DataTexture(this.nbD, W, H, T.RedFormat); nb.minFilter = nb.magFilter = T.LinearFilter; nb.unpackAlignment = 1; nb.needsUpdate = true; this.uni.nG.value.set(W, H); for (let i = 0; i < W * H; i++) if (z.gesehen[i]) this.nbZ[i] = 120;
@@ -319,18 +310,11 @@ export class Szene {
   }
   schild1(t, farbe = '#fff3d0') { return this.mal(256, 128, (c, w, h) => { c.fillStyle = '#0c0a08d8'; c.beginPath(); c.roundRect(6, 14, w - 12, h - 28, 16); c.fill(); c.strokeStyle = '#e0ad4b'; c.lineWidth = 4; c.stroke(); let g = 62; do { c.font = `700 ${g}px "Source Sans 3",sans-serif`; g -= 4; } while (c.measureText(t).width > w - 40); c.fillStyle = farbe; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(t, w / 2, h / 2 + 4); }); }
   sockelAn(id, an) { const g = this.dinge[id], d = this.K.dinge.find(q => q.id === id); if (!g) return; g.userData.s.material.map = this.schild1(d.wert.text, an ? '#8ff0a0' : '#fff3d0'); if (an) { const o = V(d.x * 2, 1.4, d.y * 2); this.funken(o, '#8ff0a0', 40, 3, -1); this.welle(o, '#8ff0a0', 1.8); } }
-  /** Bewohner der Gebiete: vorhandene Figuren, umgefärbt und mit eigenem Zubehör */
-  gast(id) {
-    const G = { kreide: ['ranger', '#6d6480'], schluessel: ['wizard', '#4d5a48'], direktor: ['wizard', '#23262e'], funke: ['rogue', '#a8501c'], moni: ['monk'], max: ['warrior', '#2f6fae'], volta: ['rogue', '#c9a21e'], einsiedel: ['monk'], sekret: ['rogue', '#8a3a5c'] }[id], { g, m, clips } = this.koerper(G[0], 2.4, { f: G[1] }), f = new Figur('gast', g, clips); f.h = 2.4; f.wer = id;
-    m.traverse(o => { if (/Staff|Sword|Dagger|Bow/.test(o.name)) o.visible = false; }); const b = new T.Box3().setFromObject(g), k = m.getObjectByName('Head').getWorldPosition(V(0, 0, 0)), o = b.max.y - k.y, M = (c, r = .6, me = 0) => new T.MeshStandardMaterial({ color: c, roughness: r, metalness: me }), D = (n, h) => this.ding(n, h);
-    if (id === 'direktor') this.haenge(m, 'Head', this.hut('doktor'), 0, o - .16, -.02); if (id === 'moni') { const h = new T.Group(); for (const [x, y, z, s] of [[0, .3, 0, .27], [-.18, .25, 0, .2], [.18, .25, 0, .2], [0, .25, .18, .2], [0, .25, -.18, .2]]) { const q = new T.Mesh(new T.SphereGeometry(s, 14, 10), M('#f4f1ea', .9)); q.position.set(x, y, z); h.add(q); } const q = new T.Mesh(new T.CylinderGeometry(.3, .28, .22, 18), M('#ffffff', .9)); q.position.y = .05; h.add(q); this.haenge(m, 'Head', h, 0, o - .1, 0); }
-    if (id === 'sekret') { const q = requisit(this, 'tasse'); q.scale.setScalar(.8); this.haenge(m, 'FistR', q, 0, -.1, .15); } if (id === 'einsiedel') this.haenge(m, 'Head', this.hut('zauber'), 0, o - .16, 0); if (id === 'kreide') this.haenge(m, 'FistR', D('Book3_Closed', .1), 0, -.05, .12); if (id === 'schluessel') { const q = new T.Mesh(new T.TorusGeometry(.13, .02, 8, 20), M('#d9a02e', .3, .8)); this.haenge(m, 'FistR', q, 0, -.15, .08); for (const x of [-.06, 0, .06]) { const s = new T.Mesh(new T.BoxGeometry(.025, .18, .025), M('#d9a02e', .3, .8)); this.haenge(m, 'FistR', s, x, -.34, .08); } }
-    if (id === 'funke') { const h = new T.Group(), a = new T.Mesh(new T.CylinderGeometry(.03, .03, .7, 8), M('#5a3a20')), c = new T.Mesh(new T.BoxGeometry(.34, .16, .16), M('#6a6f7a', .4, .6)); c.position.y = .36; h.add(a, c); this.haenge(m, 'FistR', h, 0, .1, .08); } if (id === 'volta') this.haenge(m, 'FistR', this.licht1('#7fd8ff', .7, 0, 0, 0, .95), 0, .1, .12); if (id === 'max') this.haenge(m, 'FistL', D('Bag', .4), 0, -.35, .1);
-    return this.neu(f);
-  }
+  /** Bewohner der Gebiete */
+  gast(id) { const { g, clips } = this.mensch(id, 2.4), f = new Figur('gast', g, clips); f.h = 2.4; f.wer = id; return this.neu(f); }
   /** Kleines Porträt als Bildadresse */
   portraet(f) {
-    const n = 200, z = this.pz ||= new T.WebGLRenderTarget(n, n, { samples: 4 }), c = new T.PerspectiveCamera(26, 1, .1, 20), p = f.g.position.clone(), ro = f.g.rotation.y, v = f.g.visible, h = f.klein ? 2.4 : Math.min(f.h || 2.4, 2.6), fog = this.s.fog, bg = this.s.background; f.g.position.set(0, 300, 0); f.g.rotation.y = .25; f.g.visible = true; f.g.updateMatrixWorld(true); f.g.traverse(o => o.skeleton?.update()); c.position.set(.1, 300 + h * .74, 3.7); c.lookAt(0, 300 + h * .7, 0); c.updateMatrixWorld(); this.s.fog = null; this.s.background = C('#241d14'); const l = new T.PointLight('#ffe8c8', 14, 9, 1.1); l.position.set(.5, 301.9, 2.6); this.s.add(l); const t = this.r.toneMapping, sh = this.r.shadowMap.autoUpdate; this.r.shadowMap.autoUpdate = false; this.r.setRenderTarget(z); this.r.render(this.s, c); const d = new Uint8Array(n * n * 4); this.r.readRenderTargetPixels(z, 0, 0, n, n, d); this.r.setRenderTarget(null); this.r.shadowMap.autoUpdate = sh; this.s.remove(l); this.s.fog = fog; this.s.background = bg; f.g.position.copy(p); f.g.rotation.y = ro; f.g.visible = v;
+    const n = 200, z = this.pz ||= new T.WebGLRenderTarget(n, n, { samples: 4 }), c = new T.PerspectiveCamera(26, 1, .1, 20), p = f.g.position.clone(), ro = f.g.rotation.y, v = f.g.visible, h = f.klein ? 2.4 : Math.min(f.h || 2.4, 2.6), fog = this.s.fog, bg = this.s.background; f.g.position.set(0, 300, 0); f.g.rotation.y = .25; f.g.visible = true; if (f.akt?.geh) f.mixer.update(.4); f.g.updateMatrixWorld(true); const ko = f.akt?.geh && f.g.getObjectByName('Head')?.getWorldPosition(V(0, 0, 0)), kq = ko && (ko.y - 300) / 2.07; f.g.traverse(o => o.skeleton?.update()); c.position.set(.1, 300 + h * .74, 3.7); c.lookAt(0, 300 + h * .7, 0); if (ko) { c.position.set(ko.x + .12, ko.y + .12 * kq, ko.z + 2.05 * kq); c.lookAt(ko.x, ko.y + .02 * kq, ko.z); } c.updateMatrixWorld(); this.s.fog = null; this.s.background = C('#241d14'); const l = new T.PointLight('#ffe8c8', 14, 9, 1.1); l.position.set(.5, 301.9, 2.6); if (ko) { l.position.set(ko.x + .6, ko.y + .5, ko.z + 2.2 * kq); l.intensity = 9; } this.s.add(l); const t = this.r.toneMapping, sh = this.r.shadowMap.autoUpdate; this.r.shadowMap.autoUpdate = false; this.r.setRenderTarget(z); this.r.render(this.s, c); const d = new Uint8Array(n * n * 4); this.r.readRenderTargetPixels(z, 0, 0, n, n, d); this.r.setRenderTarget(null); this.r.shadowMap.autoUpdate = sh; this.s.remove(l); this.s.fog = fog; this.s.background = bg; f.g.position.copy(p); f.g.rotation.y = ro; f.g.visible = v;
     const k = document.createElement('canvas'); k.width = k.height = n; const x = k.getContext('2d'), I = x.createImageData(n, n); for (let y = 0; y < n; y++) for (let a = 0; a < n; a++) { const i = ((n - 1 - y) * n + a) * 4, j = (y * n + a) * 4; for (let q = 0; q < 3; q++) I.data[j + q] = 255 * Math.min(1, Math.pow(d[i + q] / 255, 1 / 2.2) * 1.12); I.data[j + 3] = 255; } x.putImageData(I, 0, 0); return k.toDataURL('image/jpeg', .85);
   }
   /** Bild eines Gegenstands für das Sammelbuch */
@@ -369,7 +353,7 @@ export class Szene {
       const p = w.f.g.position, i = Math.round(p.z / 2) * this.K.W + Math.round(p.x / 2); w.f.g.visible = !!this.jetzt?.has(i); if (this.halt || w.fest) { w.f.spiel('steh'); if (w.fest) w.f.blick(h.x, h.z); continue; } const d = Math.hypot(h.x - p.x, h.z - p.z), r = this.K.raeume[w.raum]; w.ruhe = Math.max(0, (w.ruhe || 0) - dt);
       const drin = h.x > r.x * 2 - 1.5 && h.x < (r.x + r.w) * 2 && h.z > r.y * 2 - 1.5 && h.z < (r.y + r.h) * 2; if (!w.jagt && !w.ruhe && d < 5.2 && drin && w.f.g.visible) { w.jagt = 1; this.bemerkt?.(w); } if (w.jagt && (!drin || d > 9)) { w.jagt = 0; w.ruhe = 2; w.z = w.heim; }
       w.warte = (w.warte || 0) - dt; if (!w.jagt && !w.z && w.warte < 0) { w.z = [(r.x + 1 + Math.random() * (r.w - 2)) * 2, (r.y + 1 + Math.random() * (r.h - 2)) * 2]; } const z = w.jagt ? [h.x, h.z] : w.z; if (!z) { w.f.spiel('steh'); continue; }
-      const dx = z[0] - p.x, dz = z[1] - p.z, e = Math.hypot(dx, dz), v = (w.jagt ? 3.9 : 1.5) * dt; if (e < .3) { w.z = null; w.warte = 1 + Math.random() * 3; continue; } const a = [p.x, p.z]; p.x += dx / e * v; p.z += dz / e * v; this.stoss(p, .75, dx / e, dz / e); p.x = Math.max(r.x * 2 - .2, Math.min((r.x + r.w - 1) * 2 + .2, p.x)); p.z = Math.max(r.y * 2 - .1, Math.min((r.y + r.h - 1) * 2 + .2, p.z)); if (!w.jagt && Math.hypot(p.x - a[0], p.z - a[1]) < v * .3) { w.z = null; w.warte = 1; } w.f.spiel('lauf'); w.f.ziel = Math.atan2(dx, dz); if (w.f.jetzt?.timeScale) w.f.jetzt.timeScale = w.jagt ? .85 : .5;
+      const dx = z[0] - p.x, dz = z[1] - p.z, e = Math.hypot(dx, dz), v = (w.jagt ? 3.9 : 1.5) * dt; if (e < .3) { w.z = null; w.warte = 1 + Math.random() * 3; continue; } const a = [p.x, p.z]; p.x += dx / e * v; p.z += dz / e * v; this.stoss(p, .75, dx / e, dz / e); p.x = Math.max(r.x * 2 - .2, Math.min((r.x + r.w - 1) * 2 + .2, p.x)); p.z = Math.max(r.y * 2 - .1, Math.min((r.y + r.h - 1) * 2 + .2, p.z)); if (!w.jagt && Math.hypot(p.x - a[0], p.z - a[1]) < v * .3) { w.z = null; w.warte = 1; } w.f.spiel(w.jagt || !w.f.akt.geh ? 'lauf' : 'geh'); w.f.ziel = Math.atan2(dx, dz); if (w.f.jetzt?.timeScale) w.f.jetzt.timeScale = w.jagt || w.f.akt.geh ? .9 : .5;
     }
   }
 
@@ -394,7 +378,7 @@ export class Szene {
   buehne(e, raum) { const K = this.K, r = K.raeume[raum], p = e.g.position; let b = null, bd = 1e9; for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x + 2; x < r.x + r.w - 2; x++) { let ok = true; for (let d = -2; d < 3; d++) if (K.blk[y * K.W + x + d]) ok = false; if (!ok) continue; const d = Math.hypot(x * 2 - p.x, y * 2 - p.z) + (y === r.y ? 3 : 0) + [-2, -1, 0, 1, 2].filter(q => K.blk[(y + 1) * K.W + x + q]).length * 3; if (d < bd) { bd = d; b = [x * 2, y * 2]; } } return b || [r.cx * 2, r.cy * 2]; }
   async kampfStart(e, raum) {
     this.modus = 'kampf'; this.g2 = e; this.pfad = null; const [bx, bz] = this.bu = this.buehne(e, raum), h = this.spieler; this.uni.schnitt.value = bz + 2.4; for (const m of this.sicht) if (m.position.z > bz + 2.2) { m.userData.v = m.visible; m.visible = false; } for (const w of this.wesen) if (w.f !== e) w.f.g.visible = false; e.g.visible = true; if (this.bg) this.bg.kampf = [bx - 4.4, bz - .8]; for (const f of [this.eselF, this.wirt]) if (f && Math.abs(f.g.position.x - bx) < 14) f.g.visible = f.g.visible;
-    this.uni.dim.value.set(bx, bz, 0); this.tw(650, p => { this.uni.dim.value.z = p; }); this.zeichen(bx, bz); this.schildK(); h.spiel('lauf'); h.blick(bx - 3, bz + .3); e.blick(bx + 3, bz); e.spiel('lauf'); await Promise.all([this.geh(h, bx - 2.9, bz + .3, 600), this.geh(e, bx + 2.9, bz, 600)]); h.ruhe = e.ruhe = 'kampf'; h.spiel('steh'); e.spiel('steh'); h.blick(bx + 3, bz + 1); e.blick(bx - 3, bz + 1);
+    this.uni.dim.value.set(bx, bz, 0); this.tw(650, p => { this.uni.dim.value.z = p; }); this.zeichen(bx, bz); this.schildK(); h.spiel('lauf'); h.blick(bx - 3, bz + .3); e.blick(bx + 3, bz); e.spiel('lauf'); await Promise.all([this.geh(h, bx - 2.9, bz + .3, 600), this.geh(e, bx + 2.9, bz, 600)]); h.ruhe = e.ruhe = 'kampf'; h.spiel('steh'); e.spiel('steh'); h.blick(bx + 3, bz + (h.art === 'ritter' || h.art === 'nova' ? 3 : 4.6)); e.blick(bx - 3, bz + (e.akt.geh ? 10 : 2));
   }
   /** Schwebende Rechenzeichen hinter und neben der Kampfbühne */
   ziffer(z) { return (this.zi ||= {})[z] ||= this.mal(128, 128, c => { c.font = '900 118px Cinzel,Georgia,serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.shadowColor = '#fff'; c.shadowBlur = 12; c.fillStyle = '#fff'; c.fillText(z, 64, 70); }); }
