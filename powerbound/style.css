@@ -106,3 +106,4 @@ table{width:100%;border-collapse:collapse;font-size:.930rem}td,th{padding:8px 6p
 @media(prefers-reduced-motion:reduce){#ktitel.an{animation:none;opacity:1}}
 #ktitel.unten{top:auto;bottom:calc(max(9vh,34px) + 8px);transform:none;padding:14px 16px}
 @keyframes lt{to{opacity:1}}
+.tonk{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;border:2px dashed #c79bff99;border-radius:7px;background:#1b1428cc;color:#e2d0ff;font-weight:700;width:100%}.tonk svg.i{width:24px;height:24px}.tonk.an{border-style:solid;border-color:var(--gold);color:var(--gold);background:#2a2110cc}

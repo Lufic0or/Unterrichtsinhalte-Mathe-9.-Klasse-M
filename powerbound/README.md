@@ -9,7 +9,7 @@ Vier Figuren und fünf Gebiete, die mit jeder Ebene wechseln: Katakomben, Krista
 
 **Extras:** acht Aufträge der Bewohner, 24 Fundstücke, 26 Erfolge, 66 Witze, Gegnerverzeichnis und das geheime Lehrerzimmer (nach drei verschiedenen Aufträgen oder mit dem WLAN-Schlüssel).
 
-**Ton:** standardmäßig aus. Musik und Effekte werden im Browser erzeugt (`js/ton.js`), es gibt keine Audiodateien.
+**Ton:** standardmäßig aus. 14 eigens komponierte Stücke in `musik/` (MP3, zusammen etwa 11 MB, werden nur bei eingeschaltetem Ton und einzeln geladen). Das Leitthema beginnt mit dem Sprung um eine Dezime, also zehn Töne. Effekte entstehen im Browser (`js/ton.js`).
 
 **Link für die Klasse:** `?themen=…&stufe=…&laenge=…&tempo=0/1&szenen=0/1`, fertig zusammengestellt unter „Für Lehrkräfte“.
 
@@ -40,4 +40,4 @@ Kein Konto, keine Namen, keine Cookies, keine Statistik, keine fremden Server. I
 Echte iPads, das Schulnetz und die tatsächliche Spieldauer mit einer Klasse.
 
 ## Quellen
-3D-Modelle und Mauertexturen, alle CC0: Quaternius (RPG Characters, Animated Monster Pack, Medieval Village MegaKit, Stylized Nature MegaKit, Ultimate RPG Items). Golems, Würfel, Spinne, Krake, Hydra und weitere Gegner, Hüte und die Bodentexturen: selbst erstellt. Esel: eigenes Modell. 3D-Bibliothek: three.js (MIT, siehe `lib/three-LICENSE.txt`). Schriften: Cinzel und Source Sans 3 (SIL Open Font License, siehe `schrift/`).
+3D-Modelle und Mauertexturen, alle CC0: Quaternius (RPG Characters, Animated Monster Pack, Medieval Village MegaKit, Stylized Nature MegaKit, Ultimate RPG Items). Golems, Würfel, Spinne, Krake, Hydra und weitere Gegner, Hüte und die Bodentexturen: selbst erstellt. Esel: eigenes Modell. 3D-Bibliothek: three.js (MIT, siehe `lib/three-LICENSE.txt`). Musik: eigene Kompositionen, eingespielt mit der Instrumentensammlung MuseScore General (MIT-Lizenz, © S. Christian Collins, Frank Wen, Michael Cowgill und weitere). Schriften: Cinzel und Source Sans 3 (SIL Open Font License, siehe `schrift/`).
