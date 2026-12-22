@@ -39,15 +39,15 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:8px 10px
 .dir svg{width:26px}.up{background:var(--rot)}
 .names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.names div{background:#e8f1ff;border-radius:12px;padding:10px 14px}.names .n{font-size:24px;display:block}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
-.try{background:var(--ink);color:#fff;border-radius:16px;padding:18px 20px;margin-top:26px}.try h4{margin:0;font-size:21px}
-.try .out{font-size:clamp(20px,4.6vw,32px);font-weight:700;margin:8px 0;min-height:2.6em;overflow-wrap:anywhere}
-.try .out sup{color:#9cc4ff}.try button{font-size:20px;border-radius:12px;margin:0 8px 6px 0}
+
+
+
 @media(max-width:600px){body{font-size:17px}.two{grid-template-columns:1fr}.names{grid-template-columns:1fr 1fr}.stair{grid-template-columns:42px minmax(0,1fr) 42px;gap:6px}.dir{font-size:16px}td,th{padding:7px 5px}.stair td{padding:6px 5px}.v4{font-size:15px}}
 @media screen and (min-width:760px){
 header,nav,main{max-width:1700px;padding-inline:clamp(16px,2vw,32px)}
 header{display:flex;align-items:baseline;gap:18px;padding-block:14px 0;flex-wrap:wrap}h1{font-size:34px;margin:0}
 body{font-size:16.5px;line-height:1.42}
-.sheet{columns:2;column-gap:32px;padding:20px 28px 22px;margin:6px 0 22px}
+.cols{columns:2;column-gap:32px}.sheet{padding:20px 28px 22px;margin:6px 0 22px}
 h2{column-span:all;font-size:30px;margin-bottom:10px}
 .k{break-inside:avoid;display:inline-block;width:100%;margin:0 0 14px}.k>*:first-child{margin-top:0}.k>*:last-child{margin-bottom:0}
 h3{font-size:19px;margin:0 0 4px}p{margin:5px 0}.merke{font-size:17px;padding:12px 16px}.box,.falle{padding:10px 16px}
@@ -55,21 +55,82 @@ h3{font-size:19px;margin:0 0 4px}p{margin:5px 0}.merke{font-size:17px;padding:12
 .two{grid-template-columns:1fr}.two p{margin:2px 0}.names{grid-template-columns:1fr 1fr;gap:8px}.names div{padding:5px 12px}.names .n{font-size:20px}
 td,th{padding:5px 6px}.stair td{padding:4px 7px}.stair{grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;margin:6px 0}.dir{font-size:16px}.v4{font-size:15px}
 ol{margin:4px 0}ol li{padding-bottom:5px}.arc{max-height:96px;margin:4px 0}
-.try{padding:12px 16px;margin:0}.try .out{font-size:21px;min-height:2.5em;margin:4px 0}.try button{font-size:16px}
+
 }
 @media screen and (max-width:1079px){.c{display:contents}}
 @media screen and (min-width:1080px){html{scroll-padding-top:70px}body{font-size:17.5px}.merke{font-size:18px}
-.sheet{columns:auto}.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}#vorsilben .cols{grid-template-columns:1.25fr 1fr}
+.cols{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px}#vorsilben .cols{grid-template-columns:1.25fr 1fr}
 .k{display:block;margin-bottom:16px}.c>.k:last-child{margin-bottom:0}.v4{font-size:17px}.big{font-size:min(2.75vw,46px)}.stair td:last-child{font-size:.9em}}
-@media screen and (min-width:1500px){body{font-size:21px}.merke{font-size:21.5px}h3{font-size:24px}h2{font-size:38px}.hero{max-width:420px}.v4{font-size:20px}.arc{max-height:122px}.sheet .eq{font-size:29px!important}td,th{padding:7px 8px}.try .out{font-size:25px}}
+@media screen and (min-width:1500px){body{font-size:21px}.merke{font-size:21.5px}h3{font-size:24px}h2{font-size:38px}.hero{max-width:420px}.v4{font-size:20px}.arc{max-height:122px}.sheet .eq{font-size:29px!important}td,th{padding:7px 8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media print{@page{size:A4;margin:13mm}body{background:#fff;font-size:12pt}header,.bar,.try{display:none}main{max-width:none;padding:0}
+@media print{@page{size:A4;margin:13mm}body{background:#fff;font-size:12pt}header,.bar,.play,.los{display:none!important}main{max-width:none;padding:0}
 .sheet{border-radius:0;padding:0;margin:0;break-after:page}.sheet:last-child{break-after:auto}h3{margin-top:14px}.merke{margin:12px 0;font-size:12.5pt}.falle{margin-top:12px}.arc{max-height:20mm;margin:2px 0}p,.falle p,.merke p{margin:3px 0}.box{padding:8px 14px;margin:8px 0}.falle,.merke,.box{break-inside:avoid}ol{margin:4px 0}ol li{padding-bottom:5px}.hero{max-width:85mm}.big{font-size:26pt;margin:4px 0}h2{font-size:24pt}h3{font-size:15pt}td,th{padding:4px 8px}.stair td{padding:3px 8px}}
+h1,h2,h3,.play h3,.out,nav a,button{font-family:ui-rounded,"Arial Rounded MT Bold","Avenir Next","Segoe UI","Trebuchet MS",system-ui,sans-serif}
+h2{position:relative}.los{font-size:16px;float:right;color:#fff;background:var(--blau);border-radius:99px;padding:8px 16px;text-decoration:none;line-height:1.3;margin-left:12px}
+header{position:relative;overflow:hidden;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:end;gap:10px;padding-block:12px 0!important}
+header h1{font-size:clamp(34px,5vw,60px)!important}header>div{padding-bottom:18px}header svg{width:100%;display:block;max-height:150px}
+.bruecke{display:flex;align-items:center;gap:12px}
+.bruecke svg{width:74px;flex:none}.bruecke p{position:relative;background:#e8f1ff;border-radius:16px;padding:10px 16px;margin:0;flex:1}
+.bruecke p::before{content:"";position:absolute;left:-10px;top:50%;margin-top:-9px;border:9px solid transparent;border-right-color:#e8f1ff;border-left:0}
+.bruecke b.t{display:block;color:var(--blau)}
+.play{background:linear-gradient(#d5e8ff,#f4f9ff 78%);border-radius:20px;padding:18px clamp(16px,2.4vw,30px) 20px;margin:-6px 0 30px;scroll-margin-top:76px}
+.play h3{margin:0;font-size:24px;color:var(--blau)}.play>p{margin:2px 0 8px}
+.feld{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:center}
+.szene{overflow-x:auto}.szene svg{display:block;width:100%;min-width:540px;height:auto;max-height:330px}
+.szene text{font-family:ui-rounded,"Arial Rounded MT Bold","Avenir Next","Segoe UI",sans-serif;font-weight:700;text-anchor:middle}
+.lauf{transition:transform .45s cubic-bezier(.4,0,.3,1);pointer-events:none}.hop{animation:hop .45s ease-out}@keyframes hop{45%{transform:translateY(-26px)}}
+.stufe,.schild{cursor:pointer}.stufe path{fill:#6ba0e8}.stufe.an path{fill:var(--blau)}.sl{fill:#fff}
+.stein{fill:#fff;stroke:#a9c8f3;stroke-width:3}.zif{font-size:52px;fill:var(--ink)}.komma{fill:var(--rot);transition:transform .45s}
+.bog path{fill:none;stroke:var(--hoch);stroke-width:3.5}.bog .tip{fill:var(--hoch);stroke:none}.bog text{fill:var(--hoch);font-size:19px}
+.weg{fill:#6ba0e8}.schild rect{fill:#fff;stroke:var(--blau);stroke-width:4}.schild text{fill:var(--blau)}.schild .sl{fill:#fff}.pf{stroke:#8291b5;stroke-width:7}.schild.an rect{fill:var(--gelb);stroke:var(--ink)}.schild.an text:not(.sl){fill:var(--ink)}
+.mitte{stroke:#8291b5;stroke-width:3;stroke-dasharray:6 6}.null{fill:#5c6c93;font-size:22px}
+.tafel{background:#fff;border-radius:16px;padding:16px 18px}.out{font-size:clamp(23px,3vw,32px);font-weight:700;line-height:1.25}
+.sagt{margin:6px 0 12px!important;min-height:3em}.sagt.gut{color:var(--gruen);font-weight:700}
+.tafel .kn{display:flex;gap:8px;flex-wrap:wrap}.tafel button{background:var(--blau);color:#fff;border-radius:12px;font-size:16px;padding:10px 16px;flex:1 1 auto}.tafel button:hover:enabled{background:#134a9d}.tafel button:disabled{background:#dbe5f5;color:#64739a;cursor:default}.tafel .neu{background:var(--ink)}
+@media screen and (min-width:900px){.feld{grid-template-columns:minmax(0,1fr) minmax(300px,370px);gap:26px}}
+@media screen and (min-width:1500px){.feld{grid-template-columns:minmax(0,1fr) 460px}.szene svg{max-height:400px}.tafel button{font-size:19px}.bruecke svg{width:96px}}
+@media(max-width:600px){header{grid-template-columns:1fr}header>div{padding-bottom:0}.los{float:none;display:table;margin:8px 0 0}}
+@media print{.bruecke svg{width:16mm}.bruecke{break-inside:avoid;margin:6px 0}.bruecke p{padding:6px 12px}}
+@media print{.sheet h2{margin-bottom:4px}.sheet h3{margin-top:9px!important}.merke{padding:8px 14px!important;margin:7px 0!important}.falle{padding:7px 14px!important;margin-top:7px!important}.arc{max-height:17mm!important}.bruecke svg{width:12mm}.box{padding:6px 14px!important;margin:6px 0!important}}
+@media print{header{display:none!important}}
+@media(max-width:600px){.los{display:none!important}}
+.tafel button{flex:1 1 40%}.tafel .neu{flex-basis:100%}
 </style></head><body>
-<header><h1>Zehnerpotenzen</h1><p>Vier Merkblätter zum Nachschlagen und Lernen</p></header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="esel" viewBox="0 0 150 125">
+<path d="M22 56C10 60 9 74 12 84" fill="none" stroke="#a86f40" stroke-width="5" stroke-linecap="round"/><path d="M12 80c6 4 6 14 0 20c-6-6-7-14 0-20z" fill="#4a2f22"/>
+<g fill="#99633a"><path d="M40 78h11v36h-11zM86 78h11v36h-11z"/></g>
+<path d="M22 62C22 48 34 43 48 45C62 48 74 47 84 42L98 60C100 78 94 86 84 87H40C28 87 22 78 22 62z" fill="#c58a55"/>
+<path d="M36 87C46 78 74 78 88 86C86 87 85 87 84 87z" fill="#f2dcc0"/>
+<path d="M27 76h12v38h-12zM75 76h12v38h-12z" fill="#c58a55"/>
+<g fill="#4a2f22"><path d="M26 109h14v8q0 3-3 3h-8q-3 0-3-3zM74 109h14v8q0 3-3 3h-8q-3 0-3-3zM39 109h13v8q0 3-3 3h-7q-3 0-3-3zM85 109h13v8q0 3-3 3h-7q-3 0-3-3z"/></g>
+<path d="M76 52C80 38 86 28 96 22L116 40C110 50 104 60 98 68C90 70 80 64 76 52z" fill="#c58a55"/>
+<path d="M95 20C84 26 77 36 73 49L80 51C83 40 90 31 99 25z" fill="#4a2f22"/>
+<path d="M97 26C88 14 84 4 88 1C94 0 104 10 107 22z" fill="#99633a"/>
+<path d="M95 23C98 16 110 14 119 21L137 36C143 42 142 53 134 56C126 59 118 54 111 48C101 45 93 34 95 23z" fill="#c58a55"/>
+<path d="M124 30L137 36C143 42 142 53 134 56C127 58 121 55 117 51C117 42 119 35 124 30z" fill="#f2dcc0"/>
+<path d="M104 24C101 10 104 -1 109 0C116 2 117 14 114 24z" fill="#c58a55"/><path d="M107 21C105 12 107 4 109 5C112 7 113 15 111 21z" fill="#f0b69a"/>
+<circle cx="114" cy="31" r="7" fill="#fff" stroke="#10214a" stroke-width="2.4"/><circle cx="115.500" cy="31.500" r="2.600" fill="#10214a"/><path d="M107 30L98 27" stroke="#10214a" stroke-width="2.4"/>
+<circle cx="134" cy="42" r="2" fill="#4a2f22"/><path d="M137 50C133 53 128 52 125 49" fill="none" stroke="#4a2f22" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M75 54C82 62 91 66 101 64L99 72C89 74 78 69 72 61z" fill="#ffe14d"/><path d="M84 66L97 71L87 86z" fill="#f2c81d"/>
+</symbol>
+<symbol id="kopf" viewBox="0 0 120 130">
+<path d="M40 46C22 34 14 12 22 4C34 2 50 20 54 40z" fill="#c58a55"/><path d="M40 38C29 29 23 15 26 11C34 13 44 26 47 37z" fill="#f0b69a"/>
+<path d="M80 46C98 34 106 12 98 4C86 2 70 20 66 40z" fill="#c58a55"/><path d="M80 38C91 29 97 15 94 11C86 13 76 26 73 37z" fill="#f0b69a"/>
+<path d="M32 60C32 40 44 32 60 32C76 32 88 40 88 60C88 82 82 112 60 112C38 112 32 82 32 60z" fill="#c58a55"/>
+<path d="M50 34C48 22 56 18 60 24C64 16 73 22 70 34C67 44 62 40 60 50C57 41 52 44 50 34z" fill="#4a2f22"/>
+<path d="M30 92C30 78 44 74 60 74C76 74 90 78 90 92C90 108 76 116 60 116C44 116 30 108 30 92z" fill="#f2dcc0"/>
+<g fill="#fff" stroke="#10214a" stroke-width="3"><circle cx="46" cy="61" r="11"/><circle cx="74" cy="61" r="11"/></g><path d="M57 60Q60 57 63 60" fill="none" stroke="#10214a" stroke-width="3"/>
+<circle cx="47" cy="62" r="4" fill="#10214a"/><circle cx="73" cy="62" r="4" fill="#10214a"/>
+<ellipse cx="49" cy="88" rx="3" ry="4" fill="#4a2f22"/><ellipse cx="71" cy="88" rx="3" ry="4" fill="#4a2f22"/>
+<path d="M46 100Q60 110 74 100" fill="none" stroke="#4a2f22" stroke-width="3.500" stroke-linecap="round"/>
+<path d="M34 114Q60 124 86 114L92 124Q60 136 28 124z" fill="#ffe14d"/>
+</symbol></defs></svg>
+<header><div><h1>Zehnerpotenzen</h1><p>Vier Merkblätter mit Eselsbrücken</p></div>
+<svg viewBox="0 -72 580 222" aria-hidden="true"><path d="M0 60Q290 24 580 60V150H0z" fill="#dfeafb"/><path d="M0 60Q290 24 580 60" fill="none" stroke="#fff" stroke-width="9"/><path d="M70 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M190 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M310 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M430 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M20 72h26" stroke="#b9cbe8" stroke-width="3"/><path d="M150 64h30" stroke="#b9cbe8" stroke-width="3"/><path d="M172 82h22" stroke="#b9cbe8" stroke-width="3"/><path d="M272 62h34" stroke="#b9cbe8" stroke-width="3"/><path d="M392 64h28" stroke="#b9cbe8" stroke-width="3"/><path d="M300 80h18" stroke="#b9cbe8" stroke-width="3"/><path d="M540 74h24" stroke="#b9cbe8" stroke-width="3"/><path d="M416 84h18" stroke="#b9cbe8" stroke-width="3"/><path d="M0 138q29-9 58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0V150H0z" fill="#8fc0ff"/><use href="#esel" x="215" y="-73" width="142" height="118.300"/></svg></header>
 <div class="bar"><nav aria-label="Merkblätter"><a href="#zehnerpotenz">1. Zehnerpotenz</a><a href="#grosse-zahlen">2. Große Zahlen</a><a href="#kleine-zahlen">3. Kleine Zahlen</a><a href="#vorsilben">4. Vorsilben</a><button id="druck">Drucken</button></nav></div>
 <main>
-<section class="sheet" id="zehnerpotenz"><h2>1. Was ist eine Zehnerpotenz?</h2><div class="cols"><div class="c"><div class="k"><p>Eine Zehnerpotenz ist eine kurze Schreibweise für 10 mal 10 mal 10 …</p>
+<section class="sheet" id="zehnerpotenz"><h2><a class="los" href="#p1">Ausprobieren</a>1. Was ist eine Zehnerpotenz?</h2><div class="cols"><div class="c"><div class="k"><p>Eine Zehnerpotenz ist eine kurze Schreibweise für 10 mal 10 mal 10 …</p>
 <svg class="hero" viewBox="0 0 440 210" role="img" aria-label="Zehn hoch vier: Die 10 ist die Basis, die 4 ist die Hochzahl.">
 <g font-weight="700"><text x="96" y="132" font-size="120" fill="#c62222">10</text><text x="240" y="74" font-size="70" fill="#1453c4">4</text>
 <text x="96" y="178" font-size="23" fill="#c62222">Basis</text><text x="322" y="44" font-size="23" fill="#1453c4">Hochzahl</text></g>
@@ -79,36 +140,83 @@ ol{margin:4px 0}ol li{padding-bottom:5px}.arc{max-height:96px;margin:4px 0}
 <p style="text-align:center">Du liest: „zehn hoch vier“</p></div><div class="k"><div class="merke"><b>Merke</b><p>Eine positive Hochzahl sagt dir, wie viele Nullen auf die 1 folgen.</p><p><span class="n"><b class="g">10</b><sup class="h">4</sup></span> ist eine Eins mit 4 Nullen.</p></div></div></div><div class="c"><div class="k"><h3>Die Zehner-Treppe</h3>
 <div class="stair"><div class="dir">: 10<svg viewBox="0 0 26 60" aria-hidden="true"><path d="M13 4v46M4 40l9 12 9-12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></div><table><tbody><tr><td><span class="n"><b class="g">10</b><sup class="h">3</sup></span></td><td>1 000</td><td>Tausend</td></tr><tr><td><span class="n"><b class="g">10</b><sup class="h">2</sup></span></td><td>100</td><td>Hundert</td></tr><tr><td><span class="n"><b class="g">10</b><sup class="h">1</sup></span></td><td>10</td><td>Zehn</td></tr><tr class=eins><td><span class="n"><b class="g">10</b><sup class="h">0</sup></span></td><td>1</td><td>Eins</td></tr><tr><td><span class="n"><b class="g">10</b><sup class="h">−1</sup></span></td><td>0,1</td><td>ein Zehntel</td></tr><tr><td><span class="n"><b class="g">10</b><sup class="h">−2</sup></span></td><td>0,01</td><td>ein Hundertstel</td></tr><tr><td><span class="n"><b class="g">10</b><sup class="h">−3</sup></span></td><td>0,001</td><td>ein Tausendstel</td></tr></tbody></table><div class="dir up"><svg viewBox="0 0 26 60" aria-hidden="true"><path d="M13 56V10M4 20L13 8l9 12" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>· 10</div></div>
 <p>Mit jeder Stufe nach unten wird die Hochzahl um 1 kleiner und die Zahl durch 10 geteilt. Deshalb ist <span class="n"><b class="g">10</b><sup class="h">0</sup></span> = 1, und danach kommen negative Hochzahlen.</p></div></div><div class="c"><div class="k"><h3>Große Stufenzahlen</h3>
-<div class="names"><div><span class="n"><b class="g">10</b><sup class="h">6</sup></span>Million</div><div><span class="n"><b class="g">10</b><sup class="h">9</sup></span>Milliarde</div><div><span class="n"><b class="g">10</b><sup class="h">12</sup></span>Billion</div><div><span class="n"><b class="g">10</b><sup class="h">15</sup></span>Billiarde</div></div></div><div class="k"><div class="try"><h4>Probier es aus</h4><div class="out" id="out" aria-live="polite">10<sup>4</sup> = 10 000</div><button id="mi">Hochzahl − 1</button><button id="pl">Hochzahl + 1</button></div></div></div></div></section>
+<div class="names"><div><span class="n"><b class="g">10</b><sup class="h">6</sup></span>Million</div><div><span class="n"><b class="g">10</b><sup class="h">9</sup></span>Milliarde</div><div><span class="n"><b class="g">10</b><sup class="h">12</sup></span>Billion</div><div><span class="n"><b class="g">10</b><sup class="h">15</sup></span>Billiarde</div></div></div><div class="k"><div class="bruecke"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg><p><b class="t">Eselsbrücke</b>Die kleine Zahl oben zählt die Nullen unten.</p></div></div></div></div></section>
+<section class="play" id="p1"><h3>Probier es aus: die Zehner-Treppe</h3><p>Schick den Esel die Treppe hinauf und hinunter. Du kannst auch eine Stufe antippen.</p><div class="feld"><div class="szene"><svg viewBox="0 -50 780 288" role="img" aria-label="Probier es aus: die Zehner-Treppe"></svg></div><div class="tafel"><div class="out" aria-live="polite"></div><p class="sagt"></p><div class="kn"><button data-d="-1">Stufe runter (: 10)</button><button data-d="1">Stufe rauf (· 10)</button></div></div></div></section>
 
-<section class="sheet" id="grosse-zahlen"><h2>2. Große Zahlen mit Zehnerpotenzen</h2><div class="cols"><div class="c"><div class="k"><p>Der Mond ist etwa 384 000 km von der Erde entfernt. Kürzer geht es so:</p>
-<p class="big">384 000 = <span class="n"><b class="v">3,84</b> · <b class="g">10</b><sup class="h">5</sup></span></p></div><div class="k"><div class="merke"><b>Merke</b><p>Du zerlegst die Zahl in ein Produkt: <b class="v">Vorzahl</b> mal <b class="g">Zehnerpotenz</b>.</p><p>Bei der Vorzahl steht genau eine Ziffer vor dem Komma, und zwar keine 0.</p></div></div></div><div class="c"><div class="k"><h3>So geht es</h3>
+<section class="sheet" id="grosse-zahlen"><h2><a class="los" href="#p2">Ausprobieren</a>2. Große Zahlen mit Zehnerpotenzen</h2><div class="cols"><div class="c"><div class="k"><p>Der Mond ist etwa 384 000 km von der Erde entfernt. Kürzer geht es so:</p>
+<p class="big">384 000 = <span class="n"><b class="v">3,84</b> · <b class="g">10</b><sup class="h">5</sup></span></p></div><div class="k"><div class="merke"><b>Merke</b><p>Du zerlegst die Zahl in ein Produkt: <b class="v">Vorzahl</b> mal <b class="g">Zehnerpotenz</b>.</p><p>Bei der Vorzahl steht genau eine Ziffer vor dem Komma, und zwar keine 0.</p></div></div><div class="k"><div class="bruecke"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg><p><b class="t">Eselsbrücke</b>Große Zahl, Hochzahl plus.</p></div></div></div><div class="c"><div class="k"><h3>So geht es</h3>
 <ol><li>Setze das Komma hinter die erste Ziffer: <b class="v">3,84</b></li><li>Zähle, wie viele Stellen das Komma nach links springt: 5</li><li>Das ist die Hochzahl: <span class="n"><b class="v">3,84</b> · <b class="g">10</b><sup class="h">5</sup></span></li></ol>
 <svg class="arc" viewBox="0 0 364 122" style="max-width:364px" role="img" aria-label="Das Komma springt bei 384000 fünf Stellen nach links."><text class="d" x="52.0" y="52">3</text><text class="d" x="104.0" y="52">8</text><text class="d" x="156.0" y="52">4</text><text class="d" x="208.0" y="52">0</text><text class="d" x="260.0" y="52">0</text><text class="d" x="312.0" y="52">0</text><text class="alt" x="338" y="54">,</text><text class="neu" x="78" y="54">,</text><path d="M338 72Q312.0 104 289 76"/><path class="tip" d="M286 70l11 4l-8 8z"/><text class="k" x="312.0" y="112">1</text><path d="M286 72Q260.0 104 237 76"/><path class="tip" d="M234 70l11 4l-8 8z"/><text class="k" x="260.0" y="112">2</text><path d="M234 72Q208.0 104 185 76"/><path class="tip" d="M182 70l11 4l-8 8z"/><text class="k" x="208.0" y="112">3</text><path d="M182 72Q156.0 104 133 76"/><path class="tip" d="M130 70l11 4l-8 8z"/><text class="k" x="156.0" y="112">4</text><path d="M130 72Q104.0 104 81 76"/><path class="tip" d="M78 70l11 4l-8 8z"/><text class="k" x="104.0" y="112">5</text></svg></div><div class="k"><div class="box"><b>Weitere Beispiele</b><div class="two"><p>35 000 = <span class="n"><b class="v">3,5</b> · <b class="g">10</b><sup class="h">4</sup></span></p><p>320 000 = <span class="n"><b class="v">3,2</b> · <b class="g">10</b><sup class="h">5</sup></span></p><p>6 325 000 = <span class="n"><b class="v">6,325</b> · <b class="g">10</b><sup class="h">6</sup></span></p><p>8 000 000 = <span class="n"><b class="v">8</b> · <b class="g">10</b><sup class="h">6</sup></span></p></div></div></div></div><div class="c"><div class="k"><h3>Und wieder zurück</h3>
 <p><span class="n"><b class="v">7,2</b> · <b class="g">10</b><sup class="h">4</sup></span>: Die Hochzahl ist 4. Das Komma springt 4 Stellen nach <b>rechts</b>. Leere Stellen füllst du mit Nullen auf.</p>
 <svg class="arc" viewBox="0 0 312 122" style="max-width:312px" role="img" aria-label="Das Komma springt bei 7,2 vier Stellen nach rechts. Es entsteht 72000."><text class="d" x="52.0" y="52">7</text><text class="d" x="104.0" y="52">2</text><text class="f" x="156.0" y="52">0</text><text class="f" x="208.0" y="52">0</text><text class="f" x="260.0" y="52">0</text><text class="alt" x="78" y="54">,</text><text class="neu" x="286" y="54">,</text><path d="M78 72Q104.0 104 127 76"/><path class="tip" d="M130 70l-11 4l8 8z"/><text class="k" x="104.0" y="112">1</text><path d="M130 72Q156.0 104 179 76"/><path class="tip" d="M182 70l-11 4l8 8z"/><text class="k" x="156.0" y="112">2</text><path d="M182 72Q208.0 104 231 76"/><path class="tip" d="M234 70l-11 4l8 8z"/><text class="k" x="208.0" y="112">3</text><path d="M234 72Q260.0 104 283 76"/><path class="tip" d="M286 70l-11 4l8 8z"/><text class="k" x="260.0" y="112">4</text></svg>
 <p><b><span class="n"><b class="v">7,2</b> · <b class="g">10</b><sup class="h">4</sup></span> = 72 000</b></p></div><div class="k"><div class="falle"><b>Achtung</b><p>Nicht einfach die Nullen zählen! 35 000 hat 3 Nullen, aber die Hochzahl ist 4. Es zählen die Sprünge des Kommas.</p></div></div></div></div></section>
+<section class="play" id="p2"><h3>Probier es aus: der Kommasprung</h3><p>Lass das Komma springen, bis nur noch eine Ziffer davor steht.</p><div class="feld"><div class="szene"><svg viewBox="-24 -30 586 292" role="img" aria-label="Probier es aus: der Kommasprung"></svg></div><div class="tafel"><div class="out" aria-live="polite"></div><p class="sagt"></p><div class="kn"><button data-d="-1">← nach links</button><button data-d="1">nach rechts →</button><button class="neu">Neue Zahl</button></div></div></div></section>
 
-<section class="sheet" id="kleine-zahlen"><h2>3. Kleine Zahlen mit Zehnerpotenzen</h2><div class="cols"><div class="c"><div class="k"><p>Ein Bakterium ist zum Beispiel 0,002 mm lang. Auch das geht kürzer:</p>
-<p class="big">0,002 = <span class="n"><b class="v">2</b> · <b class="g">10</b><sup class="h">−3</sup></span></p></div><div class="k"><div class="merke"><b>Merke</b><p>Die negative Hochzahl sagt dir, an welcher Stelle nach dem Komma die erste Ziffer steht, die keine 0 ist.</p><p>0,002: Die 2 steht an der 3. Stelle, also <span class="n"><b class="g">10</b><sup class="h">−3</sup></span>.</p></div></div></div><div class="c"><div class="k"><h3>So geht es mit 0,00027</h3>
+<section class="sheet" id="kleine-zahlen"><h2><a class="los" href="#p3">Ausprobieren</a>3. Kleine Zahlen mit Zehnerpotenzen</h2><div class="cols"><div class="c"><div class="k"><p>Ein Bakterium ist zum Beispiel 0,002 mm lang. Auch das geht kürzer:</p>
+<p class="big">0,002 = <span class="n"><b class="v">2</b> · <b class="g">10</b><sup class="h">−3</sup></span></p></div><div class="k"><div class="merke"><b>Merke</b><p>Die negative Hochzahl sagt dir, an welcher Stelle nach dem Komma die erste Ziffer steht, die keine 0 ist.</p><p>0,002: Die 2 steht an der 3. Stelle, also <span class="n"><b class="g">10</b><sup class="h">−3</sup></span>.</p></div></div><div class="k"><div class="bruecke"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg><p><b class="t">Eselsbrücke</b>Minus heißt mini, nicht negativ.</p></div></div></div><div class="c"><div class="k"><h3>So geht es mit 0,00027</h3>
 <ol><li>Setze das Komma hinter die erste Ziffer, die keine 0 ist: <b class="v">2,7</b></li><li>Zähle, wie viele Stellen das Komma nach rechts springt: 4</li><li>Die Zahl ist kleiner als 1, also ist die Hochzahl negativ: <span class="n"><b class="v">2,7</b> · <b class="g">10</b><sup class="h">−4</sup></span></li></ol>
 <svg class="arc" viewBox="0 0 364 122" style="max-width:364px" role="img" aria-label="Das Komma springt bei 0,00027 vier Stellen nach rechts."><text class="d" x="52.0" y="52">0</text><text class="d" x="104.0" y="52">0</text><text class="d" x="156.0" y="52">0</text><text class="d" x="208.0" y="52">0</text><text class="d" x="260.0" y="52">2</text><text class="d" x="312.0" y="52">7</text><text class="alt" x="78" y="54">,</text><text class="neu" x="286" y="54">,</text><path d="M78 72Q104.0 104 127 76"/><path class="tip" d="M130 70l-11 4l8 8z"/><text class="k" x="104.0" y="112">1</text><path d="M130 72Q156.0 104 179 76"/><path class="tip" d="M182 70l-11 4l8 8z"/><text class="k" x="156.0" y="112">2</text><path d="M182 72Q208.0 104 231 76"/><path class="tip" d="M234 70l-11 4l8 8z"/><text class="k" x="208.0" y="112">3</text><path d="M234 72Q260.0 104 283 76"/><path class="tip" d="M286 70l-11 4l8 8z"/><text class="k" x="260.0" y="112">4</text></svg></div><div class="k"><div class="box"><b>Weitere Beispiele</b><div class="two"><p>0,05 = <span class="n"><b class="v">5</b> · <b class="g">10</b><sup class="h">−2</sup></span></p><p>0,0061 = <span class="n"><b class="v">6,1</b> · <b class="g">10</b><sup class="h">−3</sup></span></p><p>0,00009 = <span class="n"><b class="v">9</b> · <b class="g">10</b><sup class="h">−5</sup></span></p><p>0,00000034 = <span class="n"><b class="v">3,4</b> · <b class="g">10</b><sup class="h">−7</sup></span></p></div></div></div></div><div class="c"><div class="k"><h3>Und wieder zurück</h3>
 <p><span class="n"><b class="v">4</b> · <b class="g">10</b><sup class="h">−3</sup></span>: Die Hochzahl ist −3. Das Komma springt 3 Stellen nach <b>links</b>. Leere Stellen füllst du mit Nullen auf.</p>
 <svg class="arc" viewBox="0 0 260 122" style="max-width:260px" role="img" aria-label="Das Komma springt bei 4 drei Stellen nach links. Es entsteht 0,004."><text class="f" x="52.0" y="52">0</text><text class="f" x="104.0" y="52">0</text><text class="f" x="156.0" y="52">0</text><text class="d" x="208.0" y="52">4</text><text class="alt" x="234" y="54">,</text><text class="neu" x="78" y="54">,</text><path d="M234 72Q208.0 104 185 76"/><path class="tip" d="M182 70l11 4l-8 8z"/><text class="k" x="208.0" y="112">1</text><path d="M182 72Q156.0 104 133 76"/><path class="tip" d="M130 70l11 4l-8 8z"/><text class="k" x="156.0" y="112">2</text><path d="M130 72Q104.0 104 81 76"/><path class="tip" d="M78 70l11 4l-8 8z"/><text class="k" x="104.0" y="112">3</text></svg>
 <p><b><span class="n"><b class="v">4</b> · <b class="g">10</b><sup class="h">−3</sup></span> = 0,004</b></p></div><div class="k"><div class="falle"><b>Achtung</b><p>Eine negative Hochzahl macht die Zahl nicht negativ, sondern klein.</p><p><span class="n"><b class="g">10</b><sup class="h">−3</sup></span> = 0,001 hat nach dem Komma nur 2 Nullen. Die 1 steht an der 3. Stelle.</p></div></div></div></div></section>
+<section class="play" id="p3"><h3>Probier es aus: der Kommasprung bei kleinen Zahlen</h3><p>Lass das Komma hinter die erste Ziffer springen, die keine 0 ist.</p><div class="feld"><div class="szene"><svg viewBox="-24 -30 586 292" role="img" aria-label="Probier es aus: der Kommasprung bei kleinen Zahlen"></svg></div><div class="tafel"><div class="out" aria-live="polite"></div><p class="sagt"></p><div class="kn"><button data-d="-1">← nach links</button><button data-d="1">nach rechts →</button><button class="neu">Neue Zahl</button></div></div></div></section>
 
-<section class="sheet" id="vorsilben"><h2>4. Vorsilben von Nano bis Peta</h2><div class="cols"><div class="c"><div class="k"><p>Kilometer, Gigabyte, Mikrometer: In jeder Vorsilbe steckt eine Zehnerpotenz.</p>
+<section class="sheet" id="vorsilben"><h2><a class="los" href="#p4">Ausprobieren</a>4. Vorsilben von Nano bis Peta</h2><div class="cols"><div class="c"><div class="k"><p>Kilometer, Gigabyte, Mikrometer: In jeder Vorsilbe steckt eine Zehnerpotenz.</p>
 <table class="v4"><thead><tr><th>Vorsilbe</th><th>Potenz</th><th>Zahlwort</th><th>Beispiel</th></tr></thead><tbody><tr><td><b>Peta</b> (P)</td><td><span class="n"><b class="g">10</b><sup class="h">15</sup></span></td><td>Billiarde</td><td>1 PB = <span class="n"><b class="g">10</b><sup class="h">15</sup></span> Byte</td></tr><tr><td><b>Tera</b> (T)</td><td><span class="n"><b class="g">10</b><sup class="h">12</sup></span></td><td>Billion</td><td>1 TB = <span class="n"><b class="g">10</b><sup class="h">12</sup></span> Byte</td></tr><tr><td><b>Giga</b> (G)</td><td><span class="n"><b class="g">10</b><sup class="h">9</sup></span></td><td>Milliarde</td><td>1 GB = <span class="n"><b class="g">10</b><sup class="h">9</sup></span> Byte</td></tr><tr><td><b>Mega</b> (M)</td><td><span class="n"><b class="g">10</b><sup class="h">6</sup></span></td><td>Million</td><td>1 MW = <span class="n"><b class="g">10</b><sup class="h">6</sup></span> Watt</td></tr><tr><td><b>Kilo</b> (k)</td><td><span class="n"><b class="g">10</b><sup class="h">3</sup></span></td><td>Tausend</td><td>1 kg = <span class="n"><b class="g">10</b><sup class="h">3</sup></span> g</td></tr><tr><td><b>Milli</b> (m)</td><td><span class="n"><b class="g">10</b><sup class="h">−3</sup></span></td><td>Tausendstel</td><td>1 mm = <span class="n"><b class="g">10</b><sup class="h">−3</sup></span> m</td></tr><tr><td><b>Mikro</b> (µ)</td><td><span class="n"><b class="g">10</b><sup class="h">−6</sup></span></td><td>Millionstel</td><td>1 µm = <span class="n"><b class="g">10</b><sup class="h">−6</sup></span> m</td></tr><tr><td><b>Nano</b> (n)</td><td><span class="n"><b class="g">10</b><sup class="h">−9</sup></span></td><td>Milliardstel</td><td>1 nm = <span class="n"><b class="g">10</b><sup class="h">−9</sup></span> m</td></tr></tbody></table></div><div class="k"><div class="merke"><b>Merke</b><p>Ersetze die Vorsilbe durch ihre Zehnerpotenz.</p><p>Von Stufe zu Stufe ändert sich die Hochzahl um 3. Nur zwischen Kilo und Milli sind es 6.</p></div></div></div><div class="c"><div class="k"><h3>So rechnest du um</h3>
 <div class="box"><p><b>64 GB in Byte</b></p><p>64 GB = <span class="n"><b class="v">64</b> · <b class="g">10</b><sup class="h">9</sup></span> Byte = <span class="n"><b class="v">6,4</b> · <b class="g">10</b><sup class="h">10</sup></span> Byte</p></div></div><div class="k"><div class="box"><p><b>250 nm in Meter</b></p><p>250 nm = <span class="n"><b class="v">250</b> · <b class="g">10</b><sup class="h">−9</sup></span> m = <span class="n"><b class="v">2,5</b> · <b class="g">10</b><sup class="h">−7</sup></span> m</p></div>
-<p>Beim letzten Schritt bringst du die Vorzahl in Form: 64 = <span class="n"><b class="v">6,4</b> · <b class="g">10</b><sup class="h">1</sup></span>, deshalb wird die Hochzahl um 1 größer. 250 = <span class="n"><b class="v">2,5</b> · <b class="g">10</b><sup class="h">2</sup></span>, deshalb wird sie um 2 größer.</p></div><div class="k"><div class="falle"><b>Achtung</b><p>Groß und klein macht einen riesigen Unterschied: <b>M</b> ist Mega (<span class="n"><b class="g">10</b><sup class="h">6</sup></span>), <b>m</b> ist Milli (<span class="n"><b class="g">10</b><sup class="h">−3</sup></span>).</p></div></div></div></div></section>
+<p>Beim letzten Schritt bringst du die Vorzahl in Form: 64 = <span class="n"><b class="v">6,4</b> · <b class="g">10</b><sup class="h">1</sup></span>, deshalb wird die Hochzahl um 1 größer. 250 = <span class="n"><b class="v">2,5</b> · <b class="g">10</b><sup class="h">2</sup></span>, deshalb wird sie um 2 größer.</p></div><div class="k"><div class="falle"><b>Achtung</b><p>Groß und klein macht einen riesigen Unterschied: <b>M</b> ist Mega (<span class="n"><b class="g">10</b><sup class="h">6</sup></span>), <b>m</b> ist Milli (<span class="n"><b class="g">10</b><sup class="h">−3</sup></span>).</p></div></div><div class="k"><div class="bruecke"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg><p><b class="t">Eselsbrücke</b>Großer Buchstabe, große Einheit. Nur das kleine k tanzt aus der Reihe.</p></div></div></div></div></section>
+<section class="play" id="p4"><h3>Probier es aus: der Weg der Vorsilben</h3><p>Wandere von Nano bis Peta. Du kannst auch ein Schild antippen.</p><div class="feld"><div class="szene"><svg viewBox="0 0 800 264" role="img" aria-label="Probier es aus: der Weg der Vorsilben"></svg></div><div class="tafel"><div class="out" aria-live="polite"></div><p class="sagt"></p><div class="kn"><button data-d="-1">← kleiner</button><button data-d="1">größer →</button></div></div></div></section>
 </main>
 <script>
 {
-let e=4;const N={0:'Eins',1:'Zehn',2:'Hundert',3:'Tausend',6:'Million',9:'Milliarde',12:'Billion',15:'Billiarde'},o=document.getElementById('out');
-const z=()=>{const a=Math.abs(e),s=e<0?'0,'+'0'.repeat(a-1)+'1':('1'+'0'.repeat(a)).replace(/\B(?=(\d{3})+$)/g,'\u202f');
-o.innerHTML='10<sup>'+(e<0?'\u2212':'')+a+'</sup> = '+s+(N[e]?' ('+N[e]+')':'')};
-document.getElementById('mi').onclick=()=>{e=Math.max(-9,e-1);z()};document.getElementById('pl').onclick=()=>{e=Math.min(15,e+1);z()};
-document.getElementById('druck').onclick=()=>window.print();z();
+const $=(s,r=document)=>r.querySelector(s),S='\u202f',MI='\u2212',NS='http://www.w3.org/2000/svg';
+const neg=e=>(e<0?MI:'')+Math.abs(e),grp=s=>s.replace(/\B(?=(\d{3})+$)/g,S);
+const ten=e=>`<span class="n"><b class="g">10</b><sup class="h">${neg(e)}</sup></span>`;
+const pow=(e,x,y,c,z=22)=>`<text x="${x}" y="${y}" class="${c}" font-size="${z}">10<tspan dy="-${z*.4}" font-size="${z*.7}">${neg(e)}</tspan></text>`;
+const zahl=e=>e<0?'0,'+'0'.repeat(-e-1)+'1':grp('1'+'0'.repeat(e));
+// Der Esel läuft: Füße bei (x,y)
+const esel=(k)=>`<g class="lauf"><g class="hops"><use href="#esel" x="${-62*k}" y="${-120*k}" width="${150*k}" height="${125*k}"/></g></g>`;
+function stell(svg,x,y){const l=$('.lauf',svg),h=$('.hops',svg);l.style.transform=`translate(${x}px,${y}px)`;h.classList.remove('hop');void h.getBoundingClientRect();h.classList.add('hop');
+ const b=svg.parentNode,f=svg.clientWidth/svg.viewBox.baseVal.width;if(b.scrollWidth>b.clientWidth)b.scrollTo({left:x*f-b.clientWidth/2,behavior:'smooth'})}
+const knopf=(p,f)=>p.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>f(+b.dataset.d));
+
+// 1 Zehner-Treppe
+{const p=$('#p1'),v=$('svg',p),N=['ein Tausendstel','ein Hundertstel','ein Zehntel','Eins','Zehn','Hundert','Tausend','Zehntausend','Hunderttausend','eine Million'];let e=0;
+ const top=i=>204-i*15;
+ v.innerHTML=N.map((_,i)=>`<g class="stufe" data-e="${i-3}"><path d="M${30+i*70} 236V${top(i)+8}q0-8 8-8h54q8 0 8 8V236z"/>${pow(i-3,65+i*70,226,'sl')}</g>`).join('')+esel(.78);
+ const z=()=>{const i=e+3;v.querySelectorAll('.stufe').forEach((g,k)=>g.classList.toggle('an',k===i));stell(v,65+i*70,top(i));
+  $('.out',p).innerHTML=`${ten(e)} = ${zahl(e)}`;$('.sagt',p).textContent=N[i]+(e>0?`: eine Eins mit ${e} ${e===1?'Null':'Nullen'}.`:e<0?`: Die 1 steht an der ${-e}. Stelle nach dem Komma.`:': Hier ist die Mitte der Treppe.');
+  p.querySelector('[data-d="-1"]').disabled=e===-3;p.querySelector('[data-d="1"]').disabled=e===6};
+ knopf(p,d=>{e=Math.max(-3,Math.min(6,e+d));z()});v.querySelectorAll('.stufe').forEach(g=>g.onclick=()=>{e=+g.dataset.e;z()});z();}
+
+// 2 und 3 Kommasprung
+function sprung(id,klein){const p=$(id),v=$('svg',p);let d,s,q,last=klein?'000027':'384000';const w=72;
+ const sig=()=>{let t='';const n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++)t+=1+Math.floor(Math.random()*9);return t};
+ function neu(first){if(!first){let t;do{const g=sig(),r=2+Math.floor(Math.random()*3);t=klein?'0'.repeat(r+1)+g:g+'0'.repeat(r)}while(t===last||t.length<4||t.length>7);last=t}
+  d=last;s=klein?1:d.length;q=s;const W=d.length*w+90;v.setAttribute("viewBox",`-24 -30 ${W+64} 292`);
+  v.innerHTML=`<g class="bog"></g>`+[...d].map((c,i)=>`<g><rect class="stein" x="${47+i*w}" y="112" width="${w-4}" height="82" rx="12"/><text class="zif" x="${45+i*w+w/2}" y="172">${c}</text></g>`).join('')+`<path class="komma" d="M-7 0a8 8 0 1 1 13 6q-3 13-13 17q5-8 4-15q-4-3-4-8z"/>`+esel(.78);z()}
+ const X=i=>45+i*w;
+ function z(){const a=d.slice(0,q).replace(/^0+/,'')||'0',b=d.slice(q).replace(/0+$/,''),e=s-q,erste=d.search(/[1-9]/)+1;
+  const start=klein?'0,'+d.slice(1):grp(d),vor=(a.length>3?grp(a):a)+(b?','+b:'');
+  $('.komma',v).style.transform=`translate(${X(q)}px,170px)`;stell(v,X(q),112);
+  let o='';const r=q<s?-1:1;for(let k=0;k<Math.abs(e);k++){const x0=X(s+r*k),x1=X(s+r*(k+1)),m=(x0+x1)/2;o+=`<path d="M${x0} 202Q${m} 236 ${x1-r*4} 206"/><path class="tip" d="M${x1} 199l${-r*12} 4l${r*8} 9z"/><text x="${m}" y="250">${k+1}</text>`}
+  $('.bog',v).innerHTML=o;
+  $('.out',p).innerHTML=`${start} = `+(e?`<span class="n"><b class="v">${vor}</b> · ${ten(e)}</span>`:'?');
+  const gut=q===erste;$('.sagt',p).classList.toggle('gut',gut);
+  $('.sagt',p).textContent=gut?`Geschafft! ${Math.abs(e)} Sprünge nach ${r<0?'links':'rechts'}, also Hochzahl ${neg(e)}.`:q<erste?'Vor dem Komma steht noch eine 0. Spring nach rechts.':`Vor dem Komma stehen ${q-erste+1} Ziffern. Es darf nur eine sein: Spring nach links.`;
+  p.querySelector('[data-d="-1"]').disabled=q<=1;p.querySelector('[data-d="1"]').disabled=q>=d.length}
+ knopf(p,k=>{q=Math.max(1,Math.min(d.length,q+k));z()});$('.neu',p).onclick=()=>neu();neu(true)}
+sprung('#p2',false);sprung('#p3',true);
+
+// 4 Vorsilben-Weg
+{const p=$('#p4'),v=$('svg',p),L=[['n','Nano',-9,'nm','m','Viele Viren sind rund 100 nm groß.'],['µ','Mikro',-6,'µm','m','Bakterien sind meist nur wenige µm lang.'],['m','Milli',-3,'mm','m','Eine dicke Bleistiftmine misst etwa 2 mm.'],['k','Kilo',3,'kg','g','Ein Esel wiegt zum Beispiel 200 kg.'],['M','Mega',6,'MW','Watt','Ein großes Windrad leistet mehrere MW.'],['G','Giga',9,'GB','Byte','Ein Handy hat zum Beispiel 128 GB Speicher.'],['T','Tera',12,'TB','Byte','Eine Festplatte hat zum Beispiel 2 TB.'],['P','Peta',15,'PB','Byte','Große Rechenzentren speichern viele PB.']];
+ const X=e=>52+(e+9)*27.4;let i=3;
+ v.innerHTML=`<path class="weg" d="M0 214H800V262H0z"/><path class="mitte" d="M${X(0)} 150V214"/><text class="null" x="${X(0)}" y="140">1</text>`+L.map((l,k)=>`<g class="schild" data-i="${k}"><path class="pf" d="M${X(l[2])} 60V214"/><rect x="${X(l[2])-31}" y="22" width="62" height="52" rx="10"/><text x="${X(l[2])}" y="58" font-size="30">${l[0]}</text>${pow(l[2],X(l[2]),246,'sl',20)}</g>`).join('')+esel(.8);
+ const z=()=>{const[k,n,e,a,u,t]=L[i];v.querySelectorAll('.schild').forEach((g,j)=>g.classList.toggle('an',j===i));stell(v,X(e),216);
+  $('.out',p).innerHTML=`1 ${a} = ${ten(e)} ${u}`;$('.sagt',p).innerHTML=`<b>${n}</b> heißt: mal ${zahl(e)}.<br>${t}`;
+  p.querySelector('[data-d="-1"]').disabled=!i;p.querySelector('[data-d="1"]').disabled=i===7};
+ knopf(p,d=>{i=Math.max(0,Math.min(7,i+d));z()});v.querySelectorAll('.schild').forEach(g=>g.onclick=()=>{i=+g.dataset.i;z()});z();}
+$('#druck').onclick=()=>window.print();
 }
 </script>
 </body></html>
