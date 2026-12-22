@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>POWERBOUND – Das Reich der Zehnerpotenzen</title>
+<meta name="robots" content="noindex">
+<meta property="og:title" content="POWERBOUND – Das Reich der Zehnerpotenzen">
+<meta property="og:image" content="https://lufic0or.github.io/Unterrichtsinhalte-Mathe-9.-Klasse-M/powerbound/vorschau.jpg">
+<meta name="description" content="Rundenbasiertes Lernabenteuer zu Zehnerpotenzen für die 9. Klasse">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0c0b0a">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="welt" aria-label="Spielwelt"></canvas>
+<div id="zahlen" aria-hidden="true"></div>
+<header id="oben" hidden></header>
+<canvas id="mini" width="240" height="180" aria-hidden="true" hidden></canvas>
+<div id="hinweis" role="status" aria-live="polite"></div>
+<button id="tun" class="knopf gold" hidden></button>
+<div id="stick" hidden><i></i></div>
+<aside id="panel" hidden></aside>
+<div id="fenster" hidden></div>
+<div id="vig"></div>
+<div id="ansage" aria-hidden="true"></div>
+<div id="blende"></div>
+<div id="lt2" hidden></div>
+<div id="auftrag" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="kino" hidden><div id="kb"></div><i class="bo"></i><i class="bu"></i><div id="ktitel"></div><div id="kt" role="status" aria-live="polite"></div><button id="ks">Überspringen</button></div>
+<div id="laden"><div><h1 class="logo">POWER<span>BOUND</span></h1><div class="balken"><i id="lb"></i></div><p id="lt">Fackeln werden angezündet …</p><p id="lw"></p></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-herz" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 15.600 2 12.300 2 8.300A5.300 5.300 0 0 1 12 5.600a5.300 5.300 0 0 1 10 2.700c0 4-3 7.300-10 12.700z"/></symbol>
+<symbol id="i-schwert" viewBox="0 0 24 24"><path fill="currentColor" d="M21 2l-1 6-9.500 9.500-3-3L17 5zM6.300 13.300l4.400 4.400-1.500 1.500-1.300-1.300L5 20.800 3.200 19l2.900-2.900-1.300-1.300z"/></symbol>
+<symbol id="i-schild" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2l8 3v6c0 5.500-3.400 9.300-8 11-4.600-1.700-8-5.500-8-11V5z"/></symbol>
+<symbol id="i-stern" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.500l2.600 7.900L22.500 12l-7.900 2.600L12 22.500l-2.600-7.900L1.500 12l7.900-2.600z"/></symbol>
+<symbol id="i-blitz" viewBox="0 0 24 24"><path fill="currentColor" d="M14 1L4 14h6l-1.500 9L20 9h-7z"/></symbol>
+<symbol id="i-trank" viewBox="0 0 24 24"><path fill="currentColor" d="M9 2h6v2h-1v4.500l5.300 8.700A3.200 3.200 0 0 1 16.500 22h-9a3.200 3.200 0 0 1-2.800-4.800L10 8.500V4H9z"/></symbol>
+<symbol id="i-karte" viewBox="0 0 24 24"><path fill="currentColor" d="M9 3l6 2.200L21 3v15.500L15 21l-6-2.300L3 21V5.500zM9.800 5.300v12l4.400 1.600v-12z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></symbol>
+<symbol id="i-taler" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="currentColor"/><circle cx="12" cy="12" r="7" fill="none" stroke="#0007" stroke-width="1.6"/><path d="M9 9h6M12 9v7" stroke="#000a" stroke-width="2.200" stroke-linecap="round"/></symbol>
+<symbol id="i-key" viewBox="0 0 24 24"><path fill="currentColor" d="M7.500 3a5.500 5.500 0 1 0 4.900 8H14l1.500 1.500L17 11l1.500 1.500L20 11l2-2-1.600-2h-8A5.500 5.500 0 0 0 7.500 3zm0 3.500a2 2 0 1 1 0 4 2 2 0 0 1 0-4z"/></symbol>
+<symbol id="i-weg" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" d="M21 5H9L3 12l6 7h12zM12 9.500l5 5M17 9.500l-5 5"/></symbol>
+<symbol id="kopf" viewBox="0 0 120 130">
+<path d="M40 46C22 34 14 12 22 4C34 2 50 20 54 40z" fill="#c58a55"/><path d="M40 38C29 29 23 15 26 11C34 13 44 26 47 37z" fill="#f0b69a"/>
+<path d="M80 46C98 34 106 12 98 4C86 2 70 20 66 40z" fill="#c58a55"/><path d="M80 38C91 29 97 15 94 11C86 13 76 26 73 37z" fill="#f0b69a"/>
+<path d="M32 60C32 40 44 32 60 32C76 32 88 40 88 60C88 82 82 112 60 112C38 112 32 82 32 60z" fill="#c58a55"/>
+<path d="M50 34C48 22 56 18 60 24C64 16 73 22 70 34C67 44 62 40 60 50C57 41 52 44 50 34z" fill="#4a2f22"/>
+<path d="M30 92C30 78 44 74 60 74C76 74 90 78 90 92C90 108 76 116 60 116C44 116 30 108 30 92z" fill="#f2dcc0"/>
+<g fill="#fff" stroke="#10214a" stroke-width="3"><circle cx="46" cy="61" r="11"/><circle cx="74" cy="61" r="11"/></g><path d="M57 60Q60 57 63 60" fill="none" stroke="#10214a" stroke-width="3"/>
+<circle cx="47" cy="62" r="4" fill="#10214a"/><circle cx="73" cy="62" r="4" fill="#10214a"/>
+<ellipse cx="49" cy="88" rx="3" ry="4" fill="#4a2f22"/><ellipse cx="71" cy="88" rx="3" ry="4" fill="#4a2f22"/>
+<path d="M46 100Q60 110 74 100" fill="none" stroke="#4a2f22" stroke-width="3.500" stroke-linecap="round"/>
+<path d="M34 114Q60 124 86 114L92 124Q60 136 28 124z" fill="#ffe14d"/>
+</symbol>
+</defs></svg>
+<script type="module" src="js/spiel.js"></script>
+</body>
+</html>
