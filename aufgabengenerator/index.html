@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aufgabengenerator Zehnerpotenzen</title>
+<meta name="description" content="Übungsaufgaben zu Zehnerpotenzen in drei Niveaus mit Tipps, Lösungswegen, Sachaufgaben, Fehlersuche und druckbarem Arbeitsblatt">
+<style>
+:root{color-scheme:light;--blau:#1d62c9;--dunkel:#134a9d;--ink:#10214a;--rot:#c62222;--gruen:#0a7444;--gelb:#ffe14d;--hell:#e8f1ff;--stein:#dfeafb;--wasser:#8fc0ff;--rund:ui-rounded,"Arial Rounded MT Bold","Avenir Next","Segoe UI","Trebuchet MS",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:18px/1.5 "Avenir Next","Segoe UI","Trebuchet MS",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;background-color:#1d62c9;background-image:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.5px),linear-gradient(180deg,#2674e0 0,#1d62c9 420px,#1a58b6 100%);background-size:30px 30px,auto;background-attachment:scroll}
+h1,h2,h3,button,.chip,.nr,.badge{font-family:var(--rund)}
+.deko{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.deko span{position:absolute;color:rgba(255,255,255,.11);font:800 clamp(44px,9vw,120px)/1 var(--rund);user-select:none}
+.deko sup{font-size:.55em}
+.wrap{position:relative;z-index:1;max-width:900px;margin:auto;padding:0 16px}
+.back{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;text-decoration:none;font:700 16px var(--rund);background:rgba(255,255,255,.16);border-radius:99px;padding:8px 16px 8px 10px;min-height:44px}
+.back:hover{background:rgba(255,255,255,.28)}
+.back svg,.zur svg{width:22px;height:22px;flex:none}
+.hero{position:relative;color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:6px 14px;padding-top:6px}
+.hero h1{font-size:clamp(34px,7.4vw,60px);line-height:1;margin:8px 0 12px;text-shadow:0 3px 0 rgba(0,0,0,.12)}
+.badge{display:inline-block;background:var(--gelb);color:var(--ink);font-weight:800;border-radius:14px;padding:6px 16px;font-size:clamp(15px,2.6vw,20px);box-shadow:0 3px 0 #c9a800;transform:rotate(-1.2deg)}
+.formel{margin:16px 0 8px;font:800 clamp(24px,5vw,38px)/1.1 var(--rund)}.formel sup{color:var(--gelb)}
+.hero svg.szene{width:100%;height:auto;display:block;margin-bottom:-1px}
+.bob{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.card{background:#fff;border-radius:22px;padding:clamp(16px,3.5vw,28px);margin:16px 0;box-shadow:0 6px 0 rgba(8,34,92,.28)}
+h2{font-size:clamp(22px,4vw,28px);line-height:1.15;margin:0 0 4px;color:var(--blau)}
+.lead{margin:0 0 10px;color:#4a5a82;font-size:16px}
+h3{font-size:18px;margin:20px 0 10px;display:flex;align-items:center;gap:10px;color:var(--ink)}
+h3 .st{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gelb);color:var(--ink);font-size:16px;box-shadow:0 2px 0 #c9a800;flex:none}
+button,input,select{font:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:3px solid #cfe0f7;background:#fff;color:var(--blau);font-weight:800;font-size:20px;border-radius:99px;min-width:60px;min-height:52px;padding:6px 20px;line-height:1.1;box-shadow:0 3px 0 #cfe0f7}
+.chip[aria-pressed=true]{background:var(--blau);color:#fff;border-color:var(--blau);box-shadow:0 3px 0 var(--dunkel)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:3px solid #cfe0f7;border-radius:20px;padding:12px 14px 12px;min-height:128px;color:var(--ink);box-shadow:0 4px 0 #cfe0f7;transition:transform .12s,box-shadow .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-pressed=true]{border-color:var(--blau);background:var(--hell);box-shadow:0 4px 0 var(--blau)}
+.tile[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--blau);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.tile .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tc,#dbe9ff);font:800 17px/1 var(--rund);color:var(--ink);flex:none}
+.tile .ic svg{width:34px;height:34px}.tile .ic sup{font-size:.62em}
+.tile b{font:800 18px/1.15 var(--rund)}
+.tile small{display:block;font-size:14px;line-height:1.25;color:#4a5a82}
+.stufen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stufen .tile{min-height:120px;align-items:center;text-align:center}
+.stufen .tile svg.tr{width:62px;height:42px}
+.stufen .tile b{font-size:17px}
+.btn{border:0;background:var(--blau);color:#fff;font-weight:800;font-size:17px;border-radius:14px;padding:10px 22px;min-height:50px;box-shadow:0 4px 0 var(--dunkel);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--dunkel)}
+.btn.gelb{background:var(--gelb);color:var(--ink);box-shadow:0 4px 0 #c9a800}
+.btn.gelb:active{box-shadow:0 1px 0 #c9a800}
+.btn.hell{background:var(--hell);color:var(--blau);box-shadow:0 4px 0 #b9cdee}
+.btn.hell:active{box-shadow:0 1px 0 #b9cdee}
+.btn.gross{font-size:22px;min-height:64px;padding:12px 32px;border-radius:18px}
+.btn:disabled{background:#dbe5f5;color:#64739a;cursor:default;box-shadow:none;transform:none;filter:none}
+.btn svg{width:30px;height:32px}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
+.code{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+details.mini{margin-top:20px;border-top:2px dashed #cfe0f7;padding-top:12px}
+details.mini summary,.lehr summary{cursor:pointer;font:800 17px var(--rund);color:var(--blau);list-style:none;display:flex;align-items:center;gap:8px;min-height:46px}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:"▸";transition:transform .2s;display:inline-block}
+details[open]>summary::before{transform:rotate(90deg)}
+input[type=text]{border:3px solid #a9c8f3;border-radius:12px;padding:8px 12px;min-height:50px;background:#fff;color:var(--ink);font-size:20px}
+input[type=text]:focus{border-color:var(--blau);outline:none;box-shadow:0 0 0 3px #a9c8f3}
+.muted{color:#4a5a82;font-size:15px}
+#bWeiter{margin-top:14px}
+/* Übungsansicht */
+body[data-view=auswahl] #bar,body[data-view=auswahl] #liste,body[data-view=auswahl] #fin{display:none}
+body[data-view=ueben] #auswahl,body[data-view=ueben] #lehr,body[data-view=ueben] .hero,body[data-view=ueben] .back{display:none}
+#bar{position:sticky;top:0;z-index:5;background:linear-gradient(#1d62c9 82%,rgba(29,98,201,0));padding:10px 0 12px}
+.prog{background:#fff;border-radius:18px;padding:8px 14px 10px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:end;box-shadow:0 4px 0 rgba(8,34,92,.28)}
+.zur{border:0;background:var(--hell);color:var(--blau);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;box-shadow:0 3px 0 #b9cdee;align-self:center}
+.zur:active{transform:translateY(2px);box-shadow:0 1px 0 #b9cdee}
+.weg{position:relative;height:50px;margin-top:2px}
+.weg .spur{position:absolute;left:0;right:0;bottom:2px;height:14px;border-radius:99px;background:var(--hell);overflow:hidden}
+.weg .spur i{display:block;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#27b26c,#0a7444);border-radius:99px;transition:width .5s}
+.weg .eselW{position:absolute;bottom:8px;left:calc((100% - 56px)*var(--p,0));width:56px;height:46px;transition:left .5s cubic-bezier(.3,1.4,.5,1)}
+.weg .ziel{position:absolute;right:0;bottom:12px;width:20px;height:28px}
+.zaehl{font:800 18px var(--rund);color:var(--blau);align-self:center;text-align:right;line-height:1.1}
+.zaehl small{display:block;font:600 13px/1.2 system-ui;color:#4a5a82}
+.task{position:relative;background:#fff;border-radius:22px;padding:clamp(16px,3.5vw,26px);margin:20px 0;border:4px solid transparent;box-shadow:0 6px 0 rgba(8,34,92,.28);--ak:var(--blau);--tint:var(--hell)}
+.task.th-G{--ak:#b25000;--tint:#ffe9d2}.task.th-K{--ak:#0b7a66;--tint:#d8f3ec}.task.th-V{--ak:#6a3fc1;--tint:#ece2ff}.task.th-S{--ak:#0a7444;--tint:#d9f3e5}.task.th-F{--ak:#b81f45;--tint:#ffdde4}
+.task.ok{border-color:var(--gruen)}.task.zeig{border-color:#a9c8f3}
+.task.ok::after{content:"geschafft ✓";position:absolute;top:-13px;right:16px;background:var(--gruen);color:#fff;font:800 14px var(--rund);border-radius:99px;padding:3px 14px;transform:rotate(3deg);box-shadow:0 2px 0 #06512f}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.nr{width:42px;height:42px;border-radius:50%;background:var(--ak);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.task.ok .nr{background:var(--gruen)}
+.tag{font:800 14px var(--rund);color:var(--ak);background:var(--tint);border-radius:99px;padding:4px 14px}
+.q{font-size:20px;margin:6px 0 12px}
+.q .n{white-space:nowrap}sup{font-size:.68em;line-height:0}
+.heft{display:block;margin:12px 0;padding:12px 16px 12px 22px;border:2px solid #d9d2a6;border-left:6px solid #e46a6a;border-radius:6px 14px 14px 6px;background-color:#fffef5;background-image:linear-gradient(#d3e3f6 1px,transparent 1px),linear-gradient(90deg,#d3e3f6 1px,transparent 1px);background-size:22px 22px;font:600 22px/1.6 "Bradley Hand","Segoe Print","Comic Sans MS","Chalkboard SE",var(--rund);color:#14307a;transform:rotate(-.4deg)}
+.heft b{font-family:var(--rund);font-size:15px;color:#7a5a00;margin-right:6px}
+.ans{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.ans input[type=text]{width:9.5em}.ans input.ex{width:3.6em;text-align:center}.ans input.vor{width:6.5em}
+.ans .op{font-size:22px;font-weight:700}.ans .pw{font-size:22px;font-weight:700;display:flex;align-items:center;gap:4px}
+.ans .ex-grp{display:flex;align-items:flex-start;gap:4px}
+.vz{border:3px solid var(--blau);background:#fff;color:var(--blau);width:48px;height:50px;border-radius:12px;font-size:26px;font-weight:800;line-height:1}
+.vz[aria-pressed=true]{background:var(--rot);border-color:var(--rot);color:#fff}
+.opts{display:flex;flex-direction:column;gap:10px;margin:2px 0 12px;counter-reset:o}
+.opt{counter-increment:o;display:flex;gap:12px;align-items:center;text-align:left;border:3px solid #cfe0f7;background:#fff;color:var(--ink);border-radius:16px;padding:10px 16px 10px 10px;font-size:19px;line-height:1.3;min-height:54px;box-shadow:0 3px 0 #cfe0f7}
+.opt::before{content:counter(o,upper-alpha);flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--ak);display:grid;place-items:center;font:800 16px var(--rund)}
+.opt[aria-pressed=true]{border-color:var(--ak);background:var(--tint);font-weight:700;box-shadow:0 3px 0 var(--ak)}
+.opt[aria-pressed=true]::before{background:var(--ak);color:#fff}
+.opt:disabled{opacity:1;cursor:default}
+.fb{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;margin:14px 0 0;padding:8px 16px 8px 10px;border-radius:16px;font-weight:700;line-height:1.35}
+.fb svg{width:38px;height:41px}
+.fb.gut{background:#d9f3e5;color:#075f37}.fb.schlecht{background:#ffe7e3;color:#a11d12}.fb.info{background:var(--hell);color:var(--dunkel)}
+.fb:empty,.hilfen:empty{display:none}
+.hilfen{margin-top:12px;display:grid;gap:10px}
+.bubble{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;background:var(--gelb);border-radius:18px;padding:12px 16px;animation:pop .35s}
+.bubble svg{width:54px;height:58px}.bubble .bt{display:block;font:800 15px var(--rund)}
+.bubble.weg2{background:var(--hell)}.bubble.sol{background:#d9f3e5}
+.bubble ol{margin:4px 0 0;padding-left:20px}.bubble ol li{margin:2px 0}
+@keyframes pop{from{transform:scale(.94);opacity:0}}
+.hbtn{margin-top:12px}
+.konf{position:absolute;left:34px;top:34px;width:0;height:0;pointer-events:none;z-index:2}
+.kf{position:absolute;width:10px;height:10px;border-radius:3px;background:var(--c);animation:kf .95s ease-out forwards}
+@keyframes kf{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.fin{background:#fff;border-radius:24px;padding:22px 20px 26px;text-align:center;margin:22px 0;box-shadow:0 6px 0 rgba(8,34,92,.28)}
+.fin .grossE{width:min(240px,60%);height:auto;display:block;margin:0 auto -4px}
+.fin .sterne{display:flex;justify-content:center;gap:6px;margin:6px 0 4px}
+.fin .sterne svg{width:52px;height:52px;fill:#e1e8f5}.fin .sterne svg.an{fill:#ffc61a;stroke:#e29e00;stroke-width:1;animation:pop .5s backwards}
+.fin .sterne svg:nth-child(2){animation-delay:.15s!important}.fin .sterne svg:nth-child(3){animation-delay:.3s!important}
+.fin .big{font:800 clamp(26px,5vw,38px)/1.1 var(--rund);color:var(--blau);margin:6px 0}
+.lehr summary{font-size:19px}
+.lehr p{margin:6px 0 4px;color:#33466f}
+.opts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;margin-top:12px}
+.opts2 label{display:flex;gap:10px;align-items:center;min-height:40px}.opts2 input{width:22px;height:22px}
+.opts2 select{border:3px solid #a9c8f3;border-radius:12px;padding:8px;min-height:46px;background:#fff;color:var(--ink)}
+.fussS{position:relative;z-index:1;margin-top:34px;background:var(--wasser);color:var(--ink)}
+.fussS svg{display:block;width:100%;height:auto;margin-top:-1px}
+.fussS p{margin:0;padding:6px 16px 28px;text-align:center;font-size:14px}
+#vorschau{display:none}
+#vorschau.an{display:block}
+.vtop{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.seite{background:#fff;border-radius:6px;padding:12mm;margin:0 auto 18px;max-width:210mm;box-shadow:0 2px 12px #0004}
+/* Arbeitsblatt: nur Aufgaben (Bildschirm und Druck) */
+.bl h2{color:#000;font-size:19pt;margin:0}.bl .kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;border-bottom:2px solid #000;padding-bottom:5px;margin-bottom:7mm}
+.bl .stern{font-size:13pt;white-space:nowrap;font-family:var(--rund)}
+.bl .a{break-inside:avoid;display:flex;gap:3.5mm;margin:0 0 6.5mm;font-size:13pt;line-height:1.4}
+.bl .a .nm{font-weight:700;min-width:7mm;font-size:13pt}.bl .a .t{flex:1}
+.bl .bx{display:inline-block;width:8mm;height:6mm;border:1.5px solid #000;margin:0 1mm;vertical-align:-1mm}
+.bl .leg{border:1.2px solid #000;border-radius:2mm;padding:2.5mm 4mm;margin:0 0 6mm;font-size:11pt;line-height:1.35}.bl .leg>b{display:block;margin-bottom:1mm}.bl .leg div{margin:.6mm 0}.bl .po{margin-top:2mm}.bl .po div{margin:1.2mm 0}
+.bl .heft{display:block;margin:2mm 0;padding:2mm 3.5mm;border:1.2px solid #000;border-radius:2mm;background:#fff;font:inherit;transform:none;color:#000}
+.bl .heft b{font-size:inherit;color:#000}
+.bl .hk{break-inside:avoid;border:1.5px dashed #000;border-radius:8px;padding:6px 12px;margin:8mm 0 0;font-size:10pt}
+.bl .hk b.t{font-size:11pt;display:block}.bl .hk p{margin:3px 0}
+.bl .fuss{font-size:9pt;color:#333;margin-top:8mm;display:flex;justify-content:space-between;gap:10px}
+.bl.lo .a{display:block;margin:0 0 3mm;font-size:11pt}.bl.lo .ans2{font-weight:700;margin-top:1mm}.bl.lo .wg{font-size:10pt;color:#222;margin-top:1mm}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg.szene{max-width:520px;margin:0 auto}}
+@media(max-width:560px){.stufen{grid-template-columns:1fr}.stufen .tile{flex-direction:row;text-align:left;min-height:84px;gap:14px}.ans input[type=text]{width:8em}.prog{grid-template-columns:auto minmax(0,1fr)}.zaehl{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{
+@page{size:A4;margin:14mm}
+body{background:#fff!important;background-image:none!important;font-size:12pt}
+.deko,.fussS{display:none!important}
+.wrap>*:not(#vorschau){display:none!important}
+#vorschau{display:block!important}.vtop{display:none!important}
+.seite{box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none}
+.blatt{break-after:page}.blatt:last-child{break-after:auto}
+}
+</style></head><body data-view="auswahl">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="esel" viewBox="0 0 150 125">
+<path d="M22 56C10 60 9 74 12 84" fill="none" stroke="#a86f40" stroke-width="5" stroke-linecap="round"/><path d="M12 80c6 4 6 14 0 20c-6-6-7-14 0-20z" fill="#4a2f22"/>
+<g fill="#99633a"><path d="M40 78h11v36h-11zM86 78h11v36h-11z"/></g>
+<path d="M22 62C22 48 34 43 48 45C62 48 74 47 84 42L98 60C100 78 94 86 84 87H40C28 87 22 78 22 62z" fill="#c58a55"/>
+<path d="M36 87C46 78 74 78 88 86C86 87 85 87 84 87z" fill="#f2dcc0"/>
+<path d="M27 76h12v38h-12zM75 76h12v38h-12z" fill="#c58a55"/>
+<g fill="#4a2f22"><path d="M26 109h14v8q0 3-3 3h-8q-3 0-3-3zM74 109h14v8q0 3-3 3h-8q-3 0-3-3zM39 109h13v8q0 3-3 3h-7q-3 0-3-3zM85 109h13v8q0 3-3 3h-7q-3 0-3-3z"/></g>
+<path d="M76 52C80 38 86 28 96 22L116 40C110 50 104 60 98 68C90 70 80 64 76 52z" fill="#c58a55"/>
+<path d="M95 20C84 26 77 36 73 49L80 51C83 40 90 31 99 25z" fill="#4a2f22"/>
+<path d="M97 26C88 14 84 4 88 1C94 0 104 10 107 22z" fill="#99633a"/>
+<path d="M95 23C98 16 110 14 119 21L137 36C143 42 142 53 134 56C126 59 118 54 111 48C101 45 93 34 95 23z" fill="#c58a55"/>
+<path d="M124 30L137 36C143 42 142 53 134 56C127 58 121 55 117 51C117 42 119 35 124 30z" fill="#f2dcc0"/>
+<path d="M104 24C101 10 104 -1 109 0C116 2 117 14 114 24z" fill="#c58a55"/><path d="M107 21C105 12 107 4 109 5C112 7 113 15 111 21z" fill="#f0b69a"/>
+<circle cx="114" cy="31" r="7" fill="#fff" stroke="#10214a" stroke-width="2.4"/><circle cx="115.500" cy="31.500" r="2.600" fill="#10214a"/><path d="M107 30L98 27" stroke="#10214a" stroke-width="2.4"/>
+<circle cx="134" cy="42" r="2" fill="#4a2f22"/><path d="M137 50C133 53 128 52 125 49" fill="none" stroke="#4a2f22" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M75 54C82 62 91 66 101 64L99 72C89 74 78 69 72 61z" fill="#ffe14d"/><path d="M84 66L97 71L87 86z" fill="#f2c81d"/>
+</symbol>
+<symbol id="kopf" viewBox="0 0 120 130">
+<path d="M40 46C22 34 14 12 22 4C34 2 50 20 54 40z" fill="#c58a55"/><path d="M40 38C29 29 23 15 26 11C34 13 44 26 47 37z" fill="#f0b69a"/>
+<path d="M80 46C98 34 106 12 98 4C86 2 70 20 66 40z" fill="#c58a55"/><path d="M80 38C91 29 97 15 94 11C86 13 76 26 73 37z" fill="#f0b69a"/>
+<path d="M32 60C32 40 44 32 60 32C76 32 88 40 88 60C88 82 82 112 60 112C38 112 32 82 32 60z" fill="#c58a55"/>
+<path d="M50 34C48 22 56 18 60 24C64 16 73 22 70 34C67 44 62 40 60 50C57 41 52 44 50 34z" fill="#4a2f22"/>
+<path d="M30 92C30 78 44 74 60 74C76 74 90 78 90 92C90 108 76 116 60 116C44 116 30 108 30 92z" fill="#f2dcc0"/>
+<g fill="#fff" stroke="#10214a" stroke-width="3"><circle cx="46" cy="61" r="11"/><circle cx="74" cy="61" r="11"/></g><path d="M57 60Q60 57 63 60" fill="none" stroke="#10214a" stroke-width="3"/>
+<circle cx="47" cy="62" r="4" fill="#10214a"/><circle cx="73" cy="62" r="4" fill="#10214a"/>
+<ellipse cx="49" cy="88" rx="3" ry="4" fill="#4a2f22"/><ellipse cx="71" cy="88" rx="3" ry="4" fill="#4a2f22"/>
+<path d="M46 100Q60 110 74 100" fill="none" stroke="#4a2f22" stroke-width="3.500" stroke-linecap="round"/>
+<path d="M34 114Q60 124 86 114L92 124Q60 136 28 124z" fill="#ffe14d"/>
+</symbol>
+
+</defs></svg>
+<div class="deko" aria-hidden="true"><span style="left:3%;top:30%;transform:rotate(-8deg)">10<sup>3</sup></span><span style="right:4%;top:52%;transform:rotate(6deg)">10<sup>−6</sup></span><span style="left:8%;top:76%;transform:rotate(5deg)">·10</span><span style="right:12%;top:86%;transform:rotate(-5deg)">10<sup>9</sup></span></div>
+<div class="wrap">
+<a class="back" href="../"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#fff" opacity=".9"/><path d="M13.5 7.5L9 12l4.5 4.5M9.5 12H17" fill="none" stroke="#1d62c9" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Startseite</a>
+<header class="hero">
+ <div><h1>Aufgaben&shy;generator</h1><span class="badge">Zehnerpotenzen üben mit dem Esel</span><p class="formel">10<sup>4</sup> = 10 000</p></div>
+ <svg class="szene" viewBox="0 -72 580 222" aria-hidden="true"><path d="M0 60Q290 24 580 60V150H0z" fill="#dfeafb"/><path d="M0 60Q290 24 580 60" fill="none" stroke="#fff" stroke-width="9"/><path d="M70 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M190 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M310 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M430 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M20 72h26M150 64h30M172 82h22M272 62h34M392 64h28M300 80h18M540 74h24M416 84h18" stroke="#b9cbe8" stroke-width="3"/><path d="M0 138q29-9 58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0V150H0z" fill="#8fc0ff"/><g class="bob"><use href="#esel" x="215" y="-73" width="142" height="118.3"/></g></svg>
+</header>
+
+<section class="card" id="auswahl" aria-labelledby="hs">
+ <h2 id="hs">Was möchtest du üben?</h2>
+ <p class="lead">Such dir ein Thema und ein Niveau aus. Der Esel hilft dir mit Tipps, wenn du nicht weiterkommst.</p>
+ <h3><span class="st">1</span>Thema</h3>
+ <div class="tiles" id="cThema" role="group" aria-label="Thema"></div>
+ <h3><span class="st">2</span>Niveau</h3>
+ <div class="stufen" id="cStufe" role="group" aria-label="Niveau"></div>
+ <h3><span class="st">3</span>Wie viele Aufgaben?</h3>
+ <div class="chips" id="cAnz" role="group" aria-label="Anzahl"></div>
+ <div class="row"><button class="btn gelb gross" id="bNeu"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg>Los geht’s!</button><button class="btn hell" id="bWeiter" hidden>Weiter mit meinen Aufgaben</button></div>
+ <details class="mini"><summary>Du hast einen Code?</summary>
+  <form class="code" id="fCode" style="margin-top:8px"><input type="text" id="iCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. G2-08-K7M2Q" aria-label="Aufgabencode"><button class="btn hell" type="submit">Code laden</button></form>
+  <p class="muted">Mit dem gleichen Code bekommen alle genau die gleichen Aufgaben, zum Beispiel wie auf dem Arbeitsblatt.</p>
+ </details>
+</section>
+
+<div id="bar" hidden><div class="prog">
+ <button class="zur" id="bZurueck" type="button" aria-label="Zurück zur Auswahl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6M8.5 12H20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+ <div class="weg" aria-hidden="true"><div class="spur"><i></i></div><svg class="eselW" viewBox="0 0 150 125"><use href="#esel"/></svg><svg class="ziel" viewBox="0 0 20 28"><path d="M3 2v25" stroke="#134a9d" stroke-width="3" stroke-linecap="round"/><path d="M4 3h14l-4 5 4 5H4z" fill="#ffc61a" stroke="#e29e00" stroke-width="1"/></svg></div>
+ <div class="zaehl"><span id="pDone">0</span> von <span id="pAll">0</span><small id="pCode"></small></div>
+</div></div>
+<main id="liste" aria-live="off"></main>
+<section class="fin" id="fin" hidden>
+ <svg class="grossE" viewBox="0 0 150 125" aria-hidden="true"><use href="#esel"/></svg>
+ <div class="sterne" id="finSt" aria-hidden="true"></div>
+ <p class="big" id="finT"></p><p id="finS"></p>
+ <div class="row" style="justify-content:center"><button class="btn gelb" id="bNeu2">Neue Aufgaben</button><button class="btn hell" id="bGleich">Gleiche Aufgaben nochmal</button><button class="btn hell" id="bAuswahl">Zur Auswahl</button></div>
+</section>
+
+<details class="card lehr" id="lehr">
+ <summary>Für Lehrkräfte: Arbeitsblatt zum Ausdrucken</summary>
+ <p>Erzeugt ein Blatt nur mit den Aufgaben für Schülerinnen und Schüler ohne iPad. Bearbeitet wird im Heft. Thema und Niveau nimmst du von oben, mit dem Code auf dem Blatt laden alle die gleichen Aufgaben auch am iPad.</p>
+ <div class="opts2">
+  <label>Niveau <select id="oNiv"><option value="eins">nur das gewählte Niveau</option><option value="drei">alle drei Niveaus (A, B, C)</option></select></label>
+  <label><input type="checkbox" id="oLoes" checked> Lösungsblatt anhängen</label>
+  <label><input type="checkbox" id="oHilf"> Hilfe-Ecke mit Tipps drucken</label>
+  <label><input type="checkbox" id="oSeed" checked> gleiche Aufgaben wie am Bildschirm</label>
+  <label><input type="checkbox" id="oCode" checked> Code in der Fußzeile</label>
+ </div>
+ <div class="row"><button class="btn" id="bBlatt">Arbeitsblatt erstellen</button></div>
+</details>
+
+<section id="vorschau" aria-label="Druckvorschau">
+ <div class="vtop"><b>Vorschau Arbeitsblatt</b><span class="row" style="margin:0"><button class="btn" id="bDruck">Drucken oder als PDF speichern</button><button class="btn hell" id="bZu">Schließen</button></span></div>
+ <div id="seiten"></div>
+</section>
+</div>
+<div class="fussS"><svg viewBox="0 0 580 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 40Q290 6 580 40V110H0z" fill="#dfeafb"/><path d="M0 40Q290 6 580 40" fill="none" stroke="#fff" stroke-width="9"/><path d="M70 110V76a42 42 0 0 1 84 0V110z M190 110V76a42 42 0 0 1 84 0V110z M310 110V76a42 42 0 0 1 84 0V110z M430 110V76a42 42 0 0 1 84 0V110z" fill="#1d62c9"/><path d="M20 52h26M150 44h30M272 42h34M392 44h28M540 54h24" stroke="#b9cbe8" stroke-width="3"/><path d="M0 98q29-9 58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0V110H0z" fill="#8fc0ff"/></svg><p>Mathe M9 · Zehnerpotenzen · Die Aufgaben entstehen auf deinem Gerät, es werden keine Daten gespeichert.</p></div>
+
+<script>
+'use strict';
+/* ===== Zufall mit Startwert: gleicher Code = gleiche Aufgaben ===== */
+function xmur3(s){let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return(h^=h>>>16)>>>0}}
+function mulberry(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function mkRng(seed){const f=mulberry(xmur3(String(seed))());return{f,int:(a,b)=>a+Math.floor(f()*(b-a+1)),pick:a=>a[Math.floor(f()*a.length)],chance:p=>f()<p,shuffle:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(f()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}}}
+const SEEDCH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function neuerSeed(){let s='';for(let i=0;i<5;i++)s+=SEEDCH[Math.floor(Math.random()*SEEDCH.length)];return s}
+
+/* ===== Zahlen exakt als Ziffernfolge d und Exponent e der letzten Ziffer (Wert = d · 10^e) ===== */
+const MINUS='\u2212',NB='\u00a0';
+function N(d,e){d=String(d).replace(/^0+/,'');if(!d)return{d:'0',e:0};const m=d.match(/0+$/);if(m){d=d.slice(0,-m[0].length);e+=m[0].length}return{d,e}}
+const eq=(a,b)=>a.d===b.d&&a.e===b.e;
+const exp10=n=>n.e+n.d.length-1;
+const vorz=n=>N(n.d,-(n.d.length-1));
+const grp=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,NB);
+function plain(n){const{d,e}=n;if(d==='0')return'0';let ip,fp='';if(e>=0)ip=d+'0'.repeat(e);else{const L=d.length;if(L>-e){ip=d.slice(0,L+e);fp=d.slice(L+e)}else{ip='0';fp='0'.repeat(-e-L)+d}}return grp(ip)+(fp?','+fp:'')}
+const vorS=n=>n.d[0]+(n.d.length>1?','+n.d.slice(1):'');
+const iS=x=>x<0?MINUS+(-x):String(x);
+const P10=x=>`10<sup>${iS(x)}</sup>`;
+const sciH=n=>`<span class="n">${vorS(n)} · ${P10(exp10(n))}</span>`;
+const pl=n=>`<span class="n">${plain(n)}</span>`;
+function cmpNum(a,b){const ea=exp10(a),eb=exp10(b);if(ea!==eb)return ea>eb?1:-1;const L=Math.max(a.d.length,b.d.length);const x=a.d.padEnd(L,'0'),y=b.d.padEnd(L,'0');return x>y?1:x<y?-1:0}
+function parseZahl(s){s=String(s).trim().replace(/[\s\u00a0\u202f]/g,'');if(!s)return null;if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');s=s.replace(',','.');if(!/^\d+(\.\d+)?$/.test(s))return null;const[i,f='']=s.split('.');return N(i+f,-f.length)}
+function ziffern(R,len){let s=String(R.int(1,9));for(let i=1;i<len;i++)s+=R.int(0,9);if(s[len-1]==='0'&&len>1)s=s.slice(0,-1)+R.int(1,9);return s}
+const randSci=(R,len,x)=>N(ziffern(R,len),x-(len-1));
+
+/* ===== Texte ===== */
+const TH={A:'Gemischt',P:'1 Zehnerpotenz',G:'2 Große Zahlen',K:'3 Kleine Zahlen',V:'4 Vorsilben',S:'Sachaufgaben',F:'Fehler finden'};
+const STUFE={1:'Niveau 1',2:'Niveau 2',3:'Niveau 3'};
+const STUFE_T={1:'leicht',2:'mittel',3:'schwer'};
+const STERN={1:'★☆☆',2:'★★☆',3:'★★★'};
+const BRU={gross:'Große Zahl, Hochzahl plus.',klein:'Minus heißt mini, nicht negativ.',nullen:'Die kleine Zahl oben zählt die Nullen unten.',vor:'Großer Buchstabe, große Einheit. Nur das kleine k tanzt aus der Reihe.'};
+const PRE=[['Peta','P',15,'Billiarde'],['Tera','T',12,'Billion'],['Giga','G',9,'Milliarde'],['Mega','M',6,'Million'],['Kilo','k',3,'Tausend'],['Milli','m',-3,'Tausendstel'],['Mikro','µ',-6,'Millionstel'],['Nano','n',-9,'Milliardstel']];
+const preBy=k=>k===''?['Grundeinheit','',0,'']:PRE.find(p=>p[1]===k);
+const EINH={k:['m','g','W'],m:['m','g','s'],M:['W','Hz','B'],G:['B','Hz','W'],T:['B','Hz'],P:['B'],'µ':['m','s','g'],n:['m','s']};
+const EINHN={m:'Meter',g:'Gramm',W:'Watt',s:'Sekunden',Hz:'Hertz',B:'Byte'};
+
+/* ===== Aufgabentypen ===== */
+const base=o=>Object.assign({sach:false,tag:'',einheit:'',pre:'',neg:false,tipp:['',''],weg:[]},o);
+const sciTask=o=>base({...o,typ:'sci',ans:o.n,ansH:sciH(o.n)+(o.einheit?' '+o.einheit:'')});
+const zahlTask=o=>base({...o,typ:'zahl',ans:o.n,ansH:pl(o.n)+(o.einheit?' '+o.einheit:'')});
+const ganzTask=o=>base({...o,typ:'ganz',ansH:o.pre?P10(o.ans):`<b>${iS(o.ans)}</b>`});
+const wahlTask=o=>base({...o,typ:'wahl',ansH:o.opts[o.korrekt]});
+function vglTask(R,{tag,sach,items,frage,groesser,stufe}){
+ const[A,B]=items;const c=cmpNum(A.n,B.n);const best=groesser?(c>0?A:B):(c<0?A:B);
+ const order=R.chance(.5)?[A,B]:[B,A];const korrekt=order.indexOf(best);
+ const ea=exp10(A.n),eb=exp10(B.n);
+ const weg=ea!==eb?[`Vergleiche die Hochzahlen: <b>${iS(ea)}</b> und <b>${iS(eb)}</b>.`,`Die Zahl mit der größeren Hochzahl ist die größere Zahl.`,`Gesucht ist die ${groesser?'größere':'kleinere'} Zahl: ${best.h}`]:[`Beide haben die Hochzahl <b>${iS(ea)}</b>. Dann entscheidet die Vorzahl: <b>${vorS(A.n)}</b> und <b>${vorS(B.n)}</b>.`,`Gesucht ist die ${groesser?'größere':'kleinere'} Zahl: ${best.h}`];
+ return wahlTask({tag,sach,stufe,text:`${frage}`,opts:order.map(x=>x.h),korrekt,tipp:[`Vergleiche zuerst die Hochzahlen. Die größere Hochzahl gehört zur größeren Zahl, auch bei Minus: ${MINUS}2 ist größer als ${MINUS}5.`,'Haben beide dieselbe Hochzahl, entscheidet die Vorzahl.'],weg,dbg:{A:A.n,B:B.n,groesser}});
+}
+
+/* ===== Lösungswege und Tipps ===== */
+function wegSci(n){const x=exp10(n);if(x>=0)return[`Setze das Komma hinter die erste Ziffer: <b>${vorS(n)}</b>.`,`Das Komma springt dabei <b>${x}</b> Stellen nach links. Das ist die Hochzahl.`,`Ergebnis: ${sciH(n)}`];return[`Setze das Komma hinter die erste Ziffer, die keine 0 ist: <b>${vorS(n)}</b>.`,`Das Komma springt dabei <b>${-x}</b> Stellen nach rechts. Die Zahl ist kleiner als 1, also ist die Hochzahl negativ: <b>${iS(x)}</b>.`,`Ergebnis: ${sciH(n)}`]}
+function wegZurueck(n){const x=exp10(n);return[`Die Hochzahl ist <b>${iS(x)}</b>. Das Komma springt <b>${Math.abs(x)}</b> Stellen nach ${x>=0?'rechts':'links'}.`,'Leere Stellen füllst du mit Nullen auf.',`Ergebnis: ${pl(n)}`]}
+const tippSci=n=>exp10(n)>=0?[BRU.gross,`Setze das Komma hinter die erste Ziffer: <b>${vorS(n)}</b>. Zähle dann, wie viele Stellen das Komma nach links springt.`]:[BRU.klein,`Setze das Komma hinter die erste Ziffer, die keine 0 ist: <b>${vorS(n)}</b>. Zähle, wie viele Stellen das Komma nach rechts springt. Bei einer Zahl kleiner als 1 ist die Hochzahl negativ.`];
+const tippZurueck=n=>{const x=exp10(n);return x>=0?['Die Hochzahl sagt dir, wie viele Stellen das Komma springt.',`Die Hochzahl ist ${x}, also springt das Komma ${x} Stellen nach rechts. Leere Stellen füllst du mit Nullen auf.`]:[BRU.klein,`Die Hochzahl ist ${iS(x)}, also springt das Komma ${-x} Stellen nach links. Leere Stellen füllst du mit Nullen auf.`]};
+const wegUnnorm=(v,k,n)=>[`Bringe die Vorzahl in Form: ${plain(v)} = ${sciH(v)}.`,`Beide Zehnerpotenzen zusammen: ${P10(exp10(v))} · ${P10(k)} = ${P10(exp10(v)+k)}.`,`Ergebnis: ${sciH(n)}`];
+const tippUnnorm=(v)=>['Die Vorzahl muss immer zwischen 1 und 10 liegen.',`Forme zuerst die Vorzahl um: ${plain(v)} = ${sciH(v)}. Rechne dann die Hochzahlen zusammen.`];
+
+/* ===== Thema 1: Zehnerpotenz ===== */
+function genP(R,s){
+ const t='Zehnerpotenz';
+ const typ=R.pick(s===1?['a','b','c']:s===2?['d','e','f']:['g','h','i','j']);
+ if(typ==='a'){const k=R.int(1,6);const n=N('1',k);return ganzTask({tag:t,text:`Schreibe die große Zahl als Zehnerpotenz: ${pl(n)} = 10<sup>☐</sup>`,pre:'10',ans:k,neg:false,tipp:[BRU.nullen,`${plain(n)} ist eine 1 mit Nullen dahinter. Zähle die Nullen.`],weg:[`Zähle die Nullen hinter der 1: <b>${k}</b>.`,'Die Anzahl der Nullen ist die Hochzahl.',`${plain(n)} = ${P10(k)}`]})}
+ if(typ==='b'){const k=R.int(2,6);const n=N('1',k);return zahlTask({tag:t,text:`Schreibe die große Zahl ohne Hochzahl: ${P10(k)} =`,n,tipp:[BRU.nullen,`${P10(k)} ist eine 1 mit ${k} Nullen.`],weg:[`Die Hochzahl ist ${k}, also folgen ${k} Nullen auf die 1.`,`${P10(k)} = ${pl(n)}`]})}
+ if(typ==='c'){const k=R.int(2,7);return ganzTask({tag:t,text:`Wie viele Nullen folgen bei ${P10(k)} auf die 1?`,ans:k,tipp:[BRU.nullen,'Die Hochzahl verrät dir die Anzahl.'],weg:[BRU.nullen,`${P10(k)} hat <b>${k}</b> Nullen.`]})}
+ if(typ==='d'){const k=R.int(1,4);const n=N('1',-k);return zahlTask({tag:t,text:`Schreibe die kleine Zahl ohne Hochzahl: ${P10(-k)} =`,n,tipp:[BRU.klein,`Bei ${P10(-k)} steht die 1 an der ${k}. Stelle nach dem Komma.`],weg:['Eine negative Hochzahl macht die Zahl klein, nicht negativ.',`Die 1 steht an der <b>${k}.</b> Stelle nach dem Komma.`,`${P10(-k)} = ${pl(n)}`]})}
+ if(typ==='e'){const k=R.int(2,6);const n=N('1',-k);return ganzTask({tag:t,text:`Schreibe die kleine Zahl als Zehnerpotenz: ${pl(n)} = 10<sup>☐</sup>`,pre:'10',neg:true,ans:-k,tipp:[BRU.klein,'An welcher Stelle nach dem Komma steht die 1? Das ist die Hochzahl, nur mit Minus.'],weg:[`Die 1 steht an der <b>${k}.</b> Stelle nach dem Komma.`,`Die Zahl ist kleiner als 1, die Hochzahl ist also negativ: <b>${iS(-k)}</b>.`,`${plain(n)} = ${P10(-k)}`]})}
+ if(typ==='f'){const ex=R.pick([0,0,R.int(1,5)]);return zahlTask({tag:t,text:`Schreibe ohne Hochzahl: ${P10(ex)} =`,n:N('1',ex),tipp:ex===0?['Auf der Zehner-Treppe teilst du bei jeder Stufe nach unten durch 10.','10<sup>1</sup> = 10. Was ist 10 : 10?']:[BRU.nullen,`Die Hochzahl ist ${ex}.`],weg:ex===0?['Auf der Zehner-Treppe teilst du bei jeder Stufe nach unten durch 10.','10<sup>1</sup> = 10 und 10 : 10 = 1.','Also ist 10<sup>0</sup> = <b>1</b>.']:[`Die Hochzahl ist ${ex}, also folgen ${ex} Nullen auf die 1.`,`${P10(ex)} = ${pl(N('1',ex))}`]})}
+ if(typ==='g'){const q=R.pick(PRE.filter(p=>p[2]>=6));return ganzTask({tag:t,text:`Eine <b>${q[3]}</b> ist eine Zehnerpotenz: ${q[3]} = 10<sup>☐</sup>`,pre:'10',ans:q[2],tipp:['Große Stufenzahlen: Million, Milliarde, Billion, Billiarde.','Eine Million hat 6 Nullen. Von Stufe zu Stufe kommen 3 Nullen dazu.'],weg:['Million = 10<sup>6</sup>, Milliarde = 10<sup>9</sup>, Billion = 10<sup>12</sup>, Billiarde = 10<sup>15</sup>.',`${q[3]} = ${P10(q[2])}`]})}
+ if(typ==='h'){let a=R.int(1,6),b=R.int(1,6);while(a===b)b=R.int(1,6);const ng=R.chance(.6);const x=ng?-a:a,y=ng?-b:b;const gr=R.chance(.5);
+  return vglTask(R,{tag:t,stufe:s,items:[{h:P10(x),n:N('1',x)},{h:P10(y),n:N('1',y)}],groesser:gr,frage:`Welche Zahl ist <b>${gr?'größer':'kleiner'}</b>?`})}
+ if(typ==='i'){const k=R.int(2,6);return ganzTask({tag:t,text:`Wie viele Nullen stehen bei ${P10(-k)} = ${pl(N('1',-k))} zwischen dem Komma und der 1?`,ans:k-1,tipp:[BRU.klein,`Die 1 steht an der ${k}. Stelle nach dem Komma. Wie viele Stellen liegen davor?`],weg:[`Die 1 steht an der ${k}. Stelle nach dem Komma.`,`Davor stehen ${k} − 1 = <b>${k-1}</b> Nullen.`]})}
+ const k=R.int(2,6);const q=R.pick([['Tausendstel',3],['Zehntel',1],['Hundertstel',2],['Millionstel',6]]);
+ return ganzTask({tag:t,text:`Ein ${q[0]} ist ${pl(N('1',-q[1]))}. Schreibe die kleine Zahl als Zehnerpotenz: 10<sup>☐</sup>`,pre:'10',neg:true,ans:-q[1],tipp:[BRU.klein,'Zähle die Stellen nach dem Komma bis zur 1.'],weg:[`Die 1 steht an der ${q[1]}. Stelle nach dem Komma.`,`Die Hochzahl ist <b>${iS(-q[1])}</b>.`]});
+}
+
+/* ===== Thema 2 und 3: Große und kleine Zahlen ===== */
+function genGK(R,s,gross){
+ const t=gross?'Große Zahlen':'Kleine Zahlen';const sg=gross?1:-1;
+ const wertX=x=>gross?x:-x;
+ const vorwaerts=(len,x)=>{const n=randSci(R,len,wertX(x));return sciTask({tag:t,text:`Schreibe die ${gross?'große':'kleine'} Zahl mit einer Zehnerpotenz: ${pl(n)} =`,n,tipp:tippSci(n),weg:wegSci(n)})};
+ const zurueck=(len,x)=>{const n=randSci(R,len,wertX(x));return zahlTask({tag:t,text:`Schreibe die ${gross?'große':'kleine'} Zahl ohne Hochzahl: ${sciH(n)} =`,n,tipp:tippZurueck(n),weg:wegZurueck(n)})};
+ const unnorm=kx=>{let v;const formA=R.chance(gross?.3:.6);if(formA){const len=R.int(1,2);v=N(ziffern(R,len),-(len+R.int(0,1)))}else v=N(ziffern(R,R.int(2,3)),0);let k=gross?kx:-kx;let n=N(v.d,v.e+k);if(exp10(n)===0){k+=gross?1:-1;n=N(v.d,v.e+k)}
+  return sciTask({tag:t,text:`Bringe die ${exp10(n)<0?'kleine':'große'} Zahl in die richtige Form: <span class="n">${plain(v)} · ${P10(k)}</span> =`,n,tipp:tippUnnorm(v),weg:wegUnnorm(v,k,n)})};
+ const vergl=(len,x)=>{const gr=R.chance(.5);const x1=wertX(x);const x2=x1+sg*R.pick([-1,0,0,1]);const a=randSci(R,len,x1);let b=randSci(R,len,x2);if(cmpNum(a,b)===0)b=randSci(R,len+1,x2);return vglTask(R,{tag:t,stufe:s,items:[{h:sciH(a),n:a},{h:sciH(b),n:b}],groesser:gr,frage:`Welche Zahl ist <b>${gr?'größer':'kleiner'}</b>?`})};
+ const gx=a=>R.int(a[0],a[1]);
+ if(s===1)return R.chance(.72)?vorwaerts(R.chance(.65)?1:2,gross?gx([3,6]):gx([2,5])):zurueck(R.chance(.5)?1:2,gross?gx([3,6]):gx([2,5]));
+ if(s===2){const r=R.f();if(r<.62)return vorwaerts(R.chance(.5)?2:3,gross?gx([3,8]):gx([3,6]));return zurueck(R.chance(.5)?2:3,gross?gx([3,7]):gx([3,6]))}
+ const r=R.f();
+ if(r<.36)return vorwaerts(R.int(3,4),gross?gx([4,9]):gx([4,9]));
+ if(r<.56)return zurueck(R.int(3,4),gross?gx([5,9]):gx([5,9]));
+ if(r<.78)return unnorm(gx([2,7]));
+ return vergl(R.int(1,3),gross?gx([3,8]):gx([3,8]));
+}
+
+/* ===== Thema 4: Vorsilben ===== */
+const sym=(p,u)=>p+u;
+function wegVor(D,q,u,n){const m=D.length;const steps=[`${q[0]} (${q[1]}) bedeutet ${P10(q[2])}.`,`${D} ${q[1]}${u} = ${D} · ${P10(q[2])} ${u}`];const vn=N(D,0);if(exp10(vn)!==0)steps.push(`Bringe die Vorzahl in Form: ${D} = ${sciH(vn)}, deshalb wird die Hochzahl um ${exp10(vn)} größer.`);steps.push(`Ergebnis: ${sciH(n)} ${u}`);return steps}
+function genV(R,s){
+ const t='Vorsilben';
+ if(s===1){
+  if(R.chance(.6)){const q=R.pick(PRE.filter(p=>['k','M','G','m','µ','n'].includes(p[1])));return ganzTask({tag:t,text:`${q[0]} (${q[1]}) bedeutet 10<sup>☐</sup>.`,pre:'10',neg:q[2]<0,ans:q[2],tipp:q[2]>0?[BRU.vor,`Kilo ist 10<sup>3</sup>. Von Stufe zu Stufe ändert sich die Hochzahl um 3.`]:['Die Vorsilben Milli, Mikro und Nano sind kleiner als 1, die Hochzahl ist also negativ.','Milli ist 10<sup>−3</sup>. Von Stufe zu Stufe ändert sich die Hochzahl um 3.'],weg:[`${q[0]} (${q[1]}) = ${P10(q[2])} = ${plain(N('1',q[2]))}`]})}
+  const q=R.pick(PRE);const rest=R.shuffle(PRE.filter(p=>p!==q)).slice(0,3);const all=R.shuffle([q,...rest]);
+  return wahlTask({tag:t,text:`Welche Vorsilbe gehört zu ${P10(q[2])}?`,opts:all.map(p=>`${p[0]} (${p[1]})`),korrekt:all.indexOf(q),tipp:[BRU.vor,'Von Stufe zu Stufe ändert sich die Hochzahl um 3: Kilo 3, Mega 6, Giga 9, Tera 12.'],weg:[`${q[0]} (${q[1]}) bedeutet ${P10(q[2])}.`]});
+ }
+ if(s===2){
+  const q=R.pick(PRE);const u=R.pick(EINH[q[1]]);const D=R.int(2,9);const n=N(String(D),q[2]);
+  const lab=`${D} ${q[1]}${u}`;const klein=['k','M','m'].includes(q[1]);
+  if(klein&&R.chance(.7))return zahlTask({tag:t,text:`Wandle um in ${EINHN[u]}: ${lab} =`,n,einheit:u,tipp:[BRU.vor,`Ersetze die Vorsilbe durch ihre Zehnerpotenz: ${q[0]} = ${P10(q[2])}.`],weg:[`${q[0]} (${q[1]}) = ${P10(q[2])} = ${plain(N('1',q[2]))}`,`${lab} = ${D} · ${pl(N('1',q[2]))} ${u}`,`Ergebnis: ${pl(n)} ${u}`]});
+  return sciTask({tag:t,text:`Schreibe mit einer Zehnerpotenz in ${EINHN[u]}: ${lab} =`,n,einheit:u,tipp:[BRU.vor,`Ersetze die Vorsilbe durch ihre Zehnerpotenz: ${q[0]} = ${P10(q[2])}.`],weg:wegVor(String(D),q,u,n)});
+ }
+ const r=R.f();
+ if(r<.62){const q=R.pick(PRE);const u=R.pick(EINH[q[1]]);const D=String(R.int(11,999));const n=N(D,q[2]);const lab=`${D} ${q[1]}${u}`;
+  return sciTask({tag:t,text:`Schreibe mit einer Zehnerpotenz in ${EINHN[u]}: ${lab} =`,n,einheit:u,tipp:[`Ersetze die Vorsilbe durch ihre Zehnerpotenz: ${q[0]} = ${P10(q[2])}.`,'Die Vorzahl muss danach zwischen 1 und 10 liegen. Bringe sie in Form und passe die Hochzahl an.'],weg:wegVor(D,q,u,n)})}
+ const pr=R.pick([['G','M',['B','Hz','W']],['M','k',['W','Hz','B']],['T','G',['B','Hz']],['G','k',['B','Hz']],['k','',['m','g','W']],['','k',['m','g','W']],['M','',['W','Hz','B']],['m','',['m','g','s']]]);
+ const u=R.pick(pr[2]);const pa=preBy(pr[0])[2],pb=preBy(pr[1])[2];const Dn=N(ziffern(R,R.int(1,2)),R.int(-1,0));const n2=N(Dn.d,Dn.e+pa-pb);const f=N('1',pa-pb);
+ const nameB=pr[1]===''?'':`${pr[1]}${u}`;
+ return zahlTask({tag:t,text:`Wandle um: ${pl(Dn)} ${pr[0]}${u} = ☐ ${pr[1]}${u}`,n:n2,einheit:`${pr[1]}${u}`,tipp:['Von Stufe zu Stufe ändert sich die Hochzahl um 3.',`1 ${pr[0]}${u} sind ${pl(f)} ${pr[1]}${u}.`],weg:[`1 ${pr[0]}${u} = ${pl(f)} ${pr[1]}${u}, denn ${P10(pa)} : ${P10(pb)} = ${P10(pa-pb)}.`,`${pl(Dn)} · ${pl(f)} = ${pl(n2)}`,`Ergebnis: ${pl(n2)} ${pr[1]}${u}`]});
+}
+
+/* ===== Thema 5: Sachaufgaben ===== */
+const SONNE=(nm,n,l)=>['Sonnensystem',nm,n,'km',l,v=>`Der Planet ${nm} ist im Mittel etwa ${v} km von der Sonne entfernt.`];
+const SACH=[
+ SONNE('Merkur',N('58',6),1),SONNE('Venus',N('108',6),2),SONNE('Erde',N('15',7),1),SONNE('Mars',N('228',6),2),SONNE('Jupiter',N('779',6),2),SONNE('Saturn',N('143',7),2),SONNE('Uranus',N('287',7),2),SONNE('Neptun',N('45',8),1),
+ ['Weltall','Mond',N('384',3),'km',2,v=>`Der Mond ist etwa ${v} km von der Erde entfernt.`],
+ ['Weltall','Licht',N('3',5),'km',1,v=>`Das Licht legt in einer Sekunde etwa ${v} km zurück.`],
+ ['Weltall','Erdumfang',N('4',4),'km',1,v=>`Der Umfang der Erde beträgt etwa ${v} km.`],
+ ['Weltall','Sonne',N('14',5),'km',2,v=>`Die Sonne hat einen Durchmesser von etwa ${v} km.`],
+ ['Weltall','Menschen',N('8',9),'',1,v=>`Auf der Erde leben etwa ${v} Menschen.`],
+ ['Mikroskop','Sandkorn',N('5',-4),'m',1,v=>`Ein Sandkorn ist etwa ${v} m groß.`],
+ ['Mikroskop','Birkenpollen',N('23',-6),'m',2,v=>`Ein Birkenpollen ist etwa ${v} m groß.`],
+ ['Mikroskop','Blutkörperchen',N('75',-7),'m',2,v=>`Ein rotes Blutkörperchen ist etwa ${v} m groß.`],
+ ['Mikroskop','Bakterium',N('2',-6),'m',1,v=>`Ein Bakterium ist etwa ${v} m lang.`],
+ ['Mikroskop','Virus',N('1',-7),'m',1,v=>`Ein Virus ist etwa ${v} m groß.`],
+ ['Mikroskop','DNA',N('2',-9),'m',1,v=>`Ein DNA-Strang ist etwa ${v} m dick.`],
+ ['Mikroskop','Haar',N('7',-5),'m',1,v=>`Ein menschliches Haar ist etwa ${v} m dick.`],
+ ['Mikroskop','Atom',N('1',-10),'m',1,v=>`Ein Atom hat einen Durchmesser von etwa ${v} m.`]
+];
+function vSach(R){
+ const k=R.int(0,6);
+ if(k===0){const D=R.pick([32,64,128,256,512]);const dev=R.pick(['Ein Smartphone','Ein Tablet','Ein Laptop']);return{tag:'Speicher',t:`${dev} hat ${D} GB Speicher. Wie viele Byte sind das?`,n:N(String(D),9),u:'Byte',D:String(D),q:preBy('G')}}
+ if(k===1){const D=R.pick([1,2,4,5,8]);return{tag:'Speicher',t:`Eine externe Festplatte fasst ${D} TB. Wie viele Byte sind das?`,n:N(String(D),12),u:'Byte',D:String(D),q:preBy('T')}}
+ if(k===2){const D=R.pick([2,3,4,5,8]);return{tag:'Speicher',t:`Ein Foto ist etwa ${D} MB groß. Wie viele Byte sind das?`,n:N(String(D),6),u:'Byte',D:String(D),q:preBy('M')}}
+ if(k===3){const c=R.pick([['Ein Marathon ist 42 km lang.',42],['Die Strecke von Berlin nach München beträgt etwa 580 km.',580],['Ein Wanderweg ist 15 km lang.',15]]);return{tag:'Länge',t:`${c[0]} Wie viele Meter sind das?`,n:N(String(c[1]),3),u:'m',D:String(c[1]),q:preBy('k')}}
+ if(k===4){const c=R.pick([['Ein Virus ist etwa {D} nm groß.',R.pick([80,100,120,150]),'n',-9],['Ein Bakterium misst etwa {D} µm.',R.pick([2,3,5]),'µ',-6],['Ein Haar ist etwa {D} µm dick.',R.pick([50,70,80]),'µ',-6]]);return{tag:'Mikroskop',t:c[0].replace('{D}',c[1])+' Wie viele Meter sind das?',n:N(String(c[1]),c[3]),u:'m',D:String(c[1]),q:preBy(c[2])}}
+ const c=R.pick([['Ein Windrad leistet',R.pick([2,3,5])],['Ein Kraftwerk leistet',R.pick([600,800,1200])]]);
+ return{tag:'Energie',t:`${c[0]} ${c[1]} MW. Wie viele Watt sind das?`,n:N(String(c[1]),6),u:'W',D:String(c[1]),q:preBy('M')}
+}
+function genS(R,s){
+ if(s===3){
+  const r=R.f();
+  if(r<.58){const o=vSach(R);return sciTask({tag:o.tag,sach:true,text:o.t+` Schreibe die ${exp10(o.n)<0?'kleine':'große'} Zahl mit einer Zehnerpotenz.`,n:o.n,einheit:o.u,tipp:[`Ersetze die Vorsilbe durch ihre Zehnerpotenz: ${o.q[0]} = ${P10(o.q[2])}.`,'Die Vorzahl muss zwischen 1 und 10 liegen. Bringe sie in Form und passe die Hochzahl an.'],weg:wegVor(o.D,o.q,o.u,o.n)})}
+  const grp=R.chance(.5)?'Sonnensystem':'Mikroskop';const L=SACH.filter(x=>x[0]===grp);const a=R.pick(L);let b=R.pick(L.filter(x=>x!==a));const gr=R.chance(.5);
+  const fr=grp==='Sonnensystem'?`Welcher Planet ist <b>${gr?'weiter weg von':'näher an'}</b> der Sonne?`:`Was ist <b>${gr?'größer':'kleiner'}</b>?`;
+  return vglTask(R,{tag:grp,sach:true,stufe:s,items:[{h:`${a[1]}: ${sciH(a[2])} ${a[3]}`,n:a[2]},{h:`${b[1]}: ${sciH(b[2])} ${b[3]}`,n:b[2]}],groesser:gr,frage:fr});
+ }
+ const L=SACH.filter(x=>s===1?x[4]===1:true);const a=R.pick(L);
+ if(s===2&&R.chance(.35)){return zahlTask({tag:a[0],sach:true,text:`${a[5](sciH(a[2]))} Schreibe die ${exp10(a[2])<0?'kleine':'große'} Zahl ohne Hochzahl.`,n:a[2],einheit:a[3],tipp:tippZurueck(a[2]),weg:wegZurueck(a[2])})}
+ return sciTask({tag:a[0],sach:true,text:`${a[5](pl(a[2]))} Schreibe die ${exp10(a[2])<0?'kleine':'große'} Zahl mit einer Zehnerpotenz.`,n:a[2],einheit:a[3],tipp:tippSci(a[2]),weg:wegSci(a[2])});
+}
+
+/* ===== Alles zusammen ===== */
+const ORDER=['P','G','K','V','S'];
+function genEin(R,th,s){let t;if(th==='P')t=genP(R,s);else if(th==='G')t=genGK(R,s,true);else if(th==='K')t=genGK(R,s,false);else if(th==='V')t=genV(R,s);else if(th==='F')t=genF(R,s);else t=genS(R,s);t.stufe=s;t.thema=th;return t}
+function erzeuge(th,s,n,seed){
+ const reihe=th==='A'?mkRng(seed+'#o').shuffle(ORDER):null;const res=[];const seen=new Set();
+ for(let i=0;i<n;i++){const tt=th==='A'?reihe[i%5]:th;let t=null;
+  for(let salt=0;salt<40;salt++){const R=mkRng(`${seed}|${th}${s}|${i}|${salt}`);t=genEin(R,tt,s);if(!seen.has(t.text+t.ansH))break}
+  seen.add(t.text+t.ansH);res.push(t)}
+ return res;
+}
+const mkCode=(th,s,n,seed)=>`${th}${s}-${String(n).padStart(2,'0')}-${seed}`;
+function lies(code){const m=String(code).trim().toUpperCase().replace(/\s+/g,'').match(/^([APGKVSF])([123])-?(\d{1,2})-?([A-Z0-9]{3,8})$/);if(!m)return null;const n=+m[3];if(n<1||n>30)return null;return{th:m[1],s:+m[2],n,seed:m[4]}}
+
+/* ===== Prüfen ===== */
+function chkSci(t,vs,x){
+ const v=parseZahl(vs);if(!v||x===null)return{ok:false,kind:'info',msg:'Fülle beide Felder aus: Vorzahl und Hochzahl.'};
+ const val=N(v.d,v.e+x),ans=t.ans,ea=exp10(ans),va=vorz(ans);
+ if(eq(val,ans)){if(exp10(v)===0)return{ok:true};return{ok:false,kind:'info',msg:'Der Wert stimmt schon! Aber die Vorzahl muss zwischen 1 und 10 liegen. Forme sie noch um.'}}
+ if(eq(v,va)){if(x===-ea)return{ok:false,kind:'schlecht',msg:`Prüfe das Vorzeichen der Hochzahl: ${ea>0?'Eine große Zahl bekommt ein Plus.':'Eine Zahl kleiner als 1 bekommt ein Minus.'}`};if(Math.abs(x-ea)===1)return{ok:false,kind:'schlecht',msg:'Fast! Zähle die Sprünge des Kommas noch einmal genau.'};return{ok:false,kind:'schlecht',msg:'Die Vorzahl stimmt. Bei der Hochzahl hilft das Zählen der Kommasprünge.'}}
+ if(x===ea)return{ok:false,kind:'schlecht',msg:'Die Hochzahl stimmt. Schau noch einmal auf die Vorzahl: Welche Ziffern gehören dazu?'};
+ if(val.d===ans.d)return{ok:false,kind:'schlecht',msg:'Die Ziffern stimmen, aber das Komma springt an die falsche Stelle.'};
+ return{ok:false,kind:'schlecht',msg:'Das passt noch nicht. Versuche es noch einmal oder hol dir einen Tipp.'}
+}
+function chkZahl(t,s){
+ const p=parseZahl(s);if(!p)return{ok:false,kind:'info',msg:'Gib eine Zahl ein, zum Beispiel 4 500 oder 0,003.'};
+ if(eq(p,t.ans))return{ok:true};
+ if(p.d===t.ans.d)return{ok:false,kind:'schlecht',msg:'Die Ziffern stimmen, aber das Komma oder die Nullen sitzen an der falschen Stelle. Zähle die Stellen noch einmal.'};
+ return{ok:false,kind:'schlecht',msg:'Das passt noch nicht. Versuche es noch einmal oder hol dir einen Tipp.'}
+}
+function chkGanz(t,x){
+ if(x===null)return{ok:false,kind:'info',msg:'Trage eine ganze Zahl ein.'};
+ if(x===t.ans)return{ok:true};
+ if(x===-t.ans&&t.ans!==0)return{ok:false,kind:'schlecht',msg:'Prüfe das Vorzeichen.'};
+ return{ok:false,kind:'schlecht',msg:'Das passt noch nicht. Versuche es noch einmal oder hol dir einen Tipp.'}
+}
+function chkWahl(t,sel){if(sel===null||sel===undefined)return{ok:false,kind:'info',msg:'Wähle zuerst eine Antwort.'};return sel===t.korrekt?{ok:true}:{ok:false,kind:'schlecht',msg:t.fmsg||'Das ist es noch nicht. Hol dir einen Tipp oder probiere die andere Antwort.'}}
+
+/* ===== Thema 5: Fehler finden ===== */
+const NAMEN=['Lena','Mehmet','Ayşe','Tim','Sophia','Jonas','Emre','Mia','Luca','Nele','Aylin','Paul','Zoe','Ben','Amelie','Karim'];
+const FTXT={
+ sprung:'Die Hochzahl ist um 1 daneben: Die Kommasprünge wurden falsch gezählt.',
+ vz:'Das Vorzeichen der Hochzahl ist falsch.',
+ form:'Der Wert stimmt, aber die Vorzahl liegt nicht zwischen 1 und 10.',
+ ziff:'Eine Ziffer wurde falsch abgeschrieben.',
+ nullen:'Es wurden einfach Nullen angehängt, statt das Komma zu verschieben.',
+ richtung:'Das Komma ist in die falsche Richtung gesprungen.',
+ hz:'Die Vorzahl wurde umgeformt, aber die Hochzahl wurde nicht angepasst.',
+ hzR:'Die Hochzahl wurde in die falsche Richtung angepasst.',
+ verw:'Die Vorsilbe wurde verwechselt: Die Hochzahl gehört zu einer anderen Vorsilbe.',
+ ok:'Die Rechnung ist richtig. Es steckt kein Fehler drin.'
+};
+const sciS=(d,x)=>`<span class="n">${vorS({d})} · ${P10(x)}</span>`;
+/* verändert genau eine Ziffer; erste Ziffer bleibt ≠ 0, letzte bleibt ≠ 0 */
+function ziffFehler(R,d){
+ const a=d.split(''),L=a.length;
+ for(let k=0;k<40;k++){const i=R.int(0,L-1);const c=String(R.int(i===0?1:0,9));if(c===a[i])continue;if(i===L-1&&c==='0')continue;const b=a.slice();b[i]=c;return b.join('')}
+ const b=a.slice();b[0]=a[0]==='9'?'8':String(+a[0]+1);return b.join('')
+}
+const okP=s=>s===1?.12:s===2?.18:.2;
+function waehleKey(R,s,pool){const nonok=pool.filter(k=>k!=='ok');return R.chance(okP(s))?'ok':R.pick(nonok)}
+
+/* Familie 1: in Zehnerpotenz-Schreibweise umwandeln */
+function famUmw(R,s){
+ const gross=R.chance(.5);
+ const len=s===1?(R.chance(.55)?1:2):R.int(2,3);
+ const x=gross?(s===1?R.int(3,6):R.int(3,8)):-(s===1?R.int(2,5):R.int(3,6));
+ const n=randSci(R,len,x);const va=vorz(n),ea=exp10(n);
+ const pool=s===1?['sprung','vz','form','ok']:['sprung','vz','form','ziff','ok'];
+ const key=waehleKey(R,s,pool);
+ let zeigt,m=va,xx=ea;
+ if(key==='ok'){zeigt=sciS(n.d,ea)}
+ else if(key==='sprung'){xx=ea+R.pick([-1,1]);zeigt=sciS(n.d,xx)}
+ else if(key==='vz'){xx=-ea;zeigt=sciS(n.d,xx)}
+ else if(key==='form'){const sh=R.pick([1,-1]);m=N(va.d,va.e+sh);xx=ea-sh;zeigt=`<span class="n">${plain(m)} · ${P10(xx)}</span>`}
+ else{const d2=ziffFehler(R,n.d);m=N(d2,-(d2.length-1));zeigt=sciS(d2,ea)}
+ const erkl={ok:`Die Vorzahl ${vorS(n)} liegt zwischen 1 und 10, das Komma ist ${Math.abs(ea)} Stellen gesprungen und das Vorzeichen passt.`,
+  sprung:`Die Vorzahl stimmt. Das Komma springt aber ${Math.abs(ea)} Stellen, die Hochzahl muss ${iS(ea)} sein und nicht ${iS(xx)}.`,
+  vz:`Die Zahl ist ${ea>0?'groß, die Hochzahl bekommt ein Plus':'kleiner als 1, die Hochzahl bekommt ein Minus'}. Es steht aber ${iS(xx)} da.`,
+  form:`Der Wert ist richtig, aber die Vorzahl muss zwischen 1 und 10 liegen: <b>${vorS(n)}</b>. Dann stimmt auch die Hochzahl ${iS(ea)}.`,
+  ziff:`Die Vorzahl hat eine falsche Ziffer. Aus ${plain(n)} wird die Vorzahl <b>${vorS(n)}</b>.`}[key];
+ return{frage:`Schreibe die ${gross?'große':'kleine'} Zahl mit einer Zehnerpotenz: ${pl(n)}`,zeigt:`${pl(n)} = ${zeigt}`,key,pool,richtig:`${pl(n)} = ${sciH(n)}`,erkl,fv:{fam:'umw',n,m,x:xx,key}};
+}
+/* Familie 2: ohne Hochzahl ausschreiben */
+function famZur(R,s){
+ const gross=R.chance(.5);const len=R.int(2,3);
+ const x=gross?R.int(3,6):-R.int(3,5);
+ const n=randSci(R,len,x);const D=n.d,L=D.length;
+ const pool=gross&&L>=3?['sprung','richtung','nullen','ziff','ok']:['sprung','richtung','ziff','ok'];
+ const key=waehleKey(R,s,pool);
+ let val=n;
+ if(key==='sprung'){val=N(D,n.e+R.pick([-1,1]))}
+ else if(key==='richtung')val=N(D,-x-(L-1));
+ else if(key==='nullen')val=N(D,x);
+ else if(key==='ziff')val=N(ziffFehler(R,D),n.e);
+ const erkl={ok:`Die Hochzahl ${iS(x)} sagt: Das Komma springt ${Math.abs(x)} Stellen nach ${x>0?'rechts':'links'}. Das Ergebnis stimmt.`,
+  sprung:`Das Komma muss genau ${Math.abs(x)} Stellen nach ${x>0?'rechts':'links'} springen, ein Sprung zu viel oder zu wenig führt zu einem falschen Wert.`,
+  richtung:`Bei ${x>0?'einer positiven Hochzahl':'einer negativen Hochzahl'} springt das Komma nach ${x>0?'rechts':'links'}, nicht nach ${x>0?'links':'rechts'}.`,
+  nullen:`Die Hochzahl ${x} sagt, wie weit das Komma springt, nicht wie viele Nullen angehängt werden. Das Komma wandert erst über die Ziffern der Vorzahl, danach füllst du mit Nullen auf.`,
+  ziff:`Die Ziffern ${vorS(n)} müssen unverändert übernommen werden. Nur das Komma wandert.`}[key];
+ return{frage:`Schreibe die ${gross?'große':'kleine'} Zahl ohne Hochzahl: ${sciH(n)}`,zeigt:`${sciH(n)} = ${pl(val)}`,key,pool,richtig:`${sciH(n)} = ${pl(n)}`,erkl,fv:{fam:'zur',n,val,x,L,key,gross}};
+}
+/* Familie 3: Vorzahl in die richtige Form bringen */
+function famForm(R,s){
+ const gross=R.chance(.55);let k=gross?R.int(2,7):-R.int(2,7);
+ let v;if(R.chance(gross?.3:.6)){const len=R.int(1,2);v=N(ziffern(R,len),-(len+R.int(0,1)))}else v=N(ziffern(R,R.int(2,3)),0);
+ let n=N(v.d,v.e+k);if(exp10(n)===0){k+=gross?1:-1;n=N(v.d,v.e+k)}const ev=exp10(v),ea=exp10(n);
+ const pool=['hz','hzR','ziff','ok'];const key=waehleKey(R,s,pool);
+ let zeigt,xx=ea,dd=n.d;
+ if(key==='ok')zeigt=sciS(n.d,ea);
+ else if(key==='hz'){xx=k;zeigt=sciS(n.d,xx)}
+ else if(key==='hzR'){xx=k-ev;zeigt=sciS(n.d,xx)}
+ else{dd=ziffFehler(R,n.d);zeigt=sciS(dd,ea)}
+ const erkl={ok:`Die Vorzahl ${plain(v)} wird zu ${vorS(n)}. Die Hochzahlen werden zusammengerechnet: ${iS(ev)} + ${iS(k)} = ${iS(ea)}.`,
+  hz:`Wird die Vorzahl ${plain(v)} zu ${vorS(n)}, steckt in ${plain(v)} schon ${P10(ev)}. Diese Hochzahl muss zu ${iS(k)} dazugerechnet werden: ${iS(ev)} + ${iS(k)} = <b>${iS(ea)}</b>.`,
+  hzR:`Die Hochzahlen werden addiert: ${iS(ev)} + ${iS(k)} = <b>${iS(ea)}</b>. Gerechnet wurde in die falsche Richtung.`,
+  ziff:`Die Ziffern der Vorzahl müssen gleich bleiben: aus ${plain(v)} wird <b>${vorS(n)}</b>.`}[key];
+ return{frage:`Bringe die ${exp10(n)<0?'kleine':'große'} Zahl in die richtige Form: <span class="n">${plain(v)} · ${P10(k)}</span>`,zeigt:`${plain(v)} · ${P10(k)} = ${zeigt}`,key,pool,richtig:`${plain(v)} · ${P10(k)} = ${sciH(n)}`,erkl,fv:{fam:'form',n,v,k,ev,d:dd,x:xx,key}};
+}
+/* Familie 4: Vorsilben */
+function famVor(R,s){
+ const q=R.pick(PRE);const u=R.pick(EINH[q[1]]);const e=q[2];
+ const D=ziffern(R,R.int(1,2));
+ const pool=['vz','verw','ziff','ok'];const key=waehleKey(R,s,pool);
+ let dd=D,xx=e;
+ if(key==='vz')xx=-e;
+ else if(key==='verw'){const andere=PRE.map(p=>p[2]).filter(z=>z!==e&&Math.sign(z)===Math.sign(e));xx=R.pick(andere)}
+ else if(key==='ziff')dd=ziffFehler(R,D);
+ const seite=`${D} ${q[1]}${u}`;
+ const richtig=`${seite} = ${D} · ${P10(e)} ${u}`;
+ const erkl={ok:`${q[0]} bedeutet ${P10(e)}. Also ist ${seite} = ${D} · ${P10(e)} ${u}.`,
+  vz:`${q[0]} bedeutet ${P10(e)}. ${e<0?'Eine kleine Einheit hat eine negative Hochzahl.':'Eine große Einheit hat eine positive Hochzahl.'}`,
+  verw:`${q[0]} bedeutet ${P10(e)} und nicht ${P10(xx)}. Die Hochzahl ${iS(xx)} gehört zu ${(PRE.find(p=>p[2]===xx)||['einer anderen Vorsilbe'])[0]}.`,
+  ziff:`Die Zahl vor der Vorsilbe bleibt gleich: ${D}.`}[key];
+ return{frage:`Schreibe mit der Grundeinheit und einer Zehnerpotenz: ${seite}`,zeigt:`${seite} = ${dd} · ${P10(xx)} ${u}`,key,pool,richtig,erkl,fv:{fam:'vor',D,dd,e,x:xx,key}};
+}
+function genF(R,s){
+ const r=R.f();
+ const d=s===1?famUmw(R,1):s===2?(r<.45?famUmw(R,2):famZur(R,2)):(r<.25?famZur(R,3):r<.65?famForm(R,3):famVor(R,3));
+ const name=R.pick(NAMEN);
+ const opts=d.pool.map(k=>FTXT[k]);const korrekt=d.pool.indexOf(d.key);
+ const text=`${d.frage}<span class="heft"><b>${name} rechnet:</b> ${d.zeigt}</span>Welcher Fehler steckt in der Rechnung? Vielleicht ist sie auch richtig.`;
+ const t=wahlTask({tag:'Fehler finden',text,opts,korrekt,
+  tipp:[`Rechne die Aufgabe zuerst selbst und lege dein Ergebnis neben das von ${name}.`,'Vergleiche Schritt für Schritt: Was ist gleich, was ist anders? Schau auf die Ziffern, auf die Hochzahl und auf das Komma.'],
+  weg:[`Richtig gerechnet: ${d.richtig}`,`${name} hat gerechnet: ${d.zeigt}`,d.key==='ok'?`Beides ist gleich. ${d.erkl}`:`Der Fehler: ${d.erkl}`],
+  fmsg:'Das ist es noch nicht. Rechne die Aufgabe selbst nach und vergleiche dein Ergebnis Schritt für Schritt mit dem Ergebnis in der Aufgabe.'});
+ t.ansH=`<b>${FTXT[d.key]}</b><br>${d.key==='ok'?d.richtig:'Richtig wäre: '+d.richtig}`;
+ t.fv={...d.fv,pool:d.pool};return t;
+}
+
+/* ===== Oberfläche ===== */
+if(typeof document!=='undefined'){
+const $=s=>document.querySelector(s);
+const S={th:'A',s:2,n:8,seed:'',tasks:[],st:[]};
+const KOPF='<svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg>';
+const REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SVG_MIX='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="#1d62c9"/><circle cx="26" cy="15" r="9" fill="#ffb020" opacity=".85"/><circle cx="20" cy="26" r="9" fill="#18a05e" opacity=".85"/></svg>';
+const SVG_PLANET='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9.5" fill="#18a05e"/><circle cx="16.5" cy="16.5" r="2.6" fill="#fff" opacity=".5"/><ellipse cx="20" cy="20" rx="17" ry="5.5" fill="none" stroke="#0a7444" stroke-width="2.6" transform="rotate(-20 20 20)"/></svg>';
+const SVG_LUPE='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#fff" stroke="#b81f45" stroke-width="4"/><path d="M25 25l10 10" stroke="#b81f45" stroke-width="5" stroke-linecap="round"/><path d="M12 16a6 6 0 0 1 5-5" stroke="#b81f45" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/></svg>';
+const THI={
+ A:{t:'Gemischt',s:'Von allem etwas',c:'#fff0a8',ic:SVG_MIX},
+ P:{t:'Zehnerpotenzen',s:'Nullen zählen, 10ⁿ lesen',c:'#dbe9ff',ic:'<span>10<sup>n</sup></span>'},
+ G:{t:'Große Zahlen',s:'Das Komma springt nach links',c:'#ffe3c2',ic:'<span>10<sup>6</sup></span>'},
+ K:{t:'Kleine Zahlen',s:'Das Komma springt nach rechts',c:'#cdf0e6',ic:'<span>10<sup>−6</sup></span>'},
+ V:{t:'Vorsilben',s:'Kilo, Mega, Milli und Co.',c:'#e6dbff',ic:'<span>k·M</span>'},
+ S:{t:'Sachaufgaben',s:'Planeten, Mikroskop, Speicher',c:'#d3f1e0',ic:SVG_PLANET},
+ F:{t:'Fehler finden',s:'Wo steckt der Fehler?',c:'#ffd6de',ic:SVG_LUPE}
+};
+function stairs(l){const f=i=>i<=l?['#1d62c9','#1d62c9'][0]:'#cfe0f7';return`<svg class="tr" viewBox="0 0 62 42" aria-hidden="true"><rect x="2" y="26" width="16" height="14" rx="3" fill="${f(1)}"/><rect x="23" y="14" width="16" height="26" rx="3" fill="${f(2)}"/><rect x="44" y="2" width="16" height="38" rx="3" fill="${f(3)}"/></svg>`}
+function tiles(el,items,cur,on,cls){el.innerHTML='';items.forEach(([v,html])=>{const b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-pressed',String(v===cur));b.innerHTML=html;b.onclick=()=>on(v);el.appendChild(b)})}
+function setup(){
+ tiles($('#cThema'),['A','P','G','K','V','S','F'].map(k=>[k,`<span class="ic" style="--tc:${THI[k].c}">${THI[k].ic}</span><b>${THI[k].t}</b><small>${THI[k].s}</small>`]),S.th,v=>{S.th=v;setup()},'tile');
+ tiles($('#cStufe'),[1,2,3].map(k=>[k,`${stairs(k)}<span><b>Niveau ${k}</b><small>${STUFE_T[k]} ${STERN[k]}</small></span>`]),S.s,v=>{S.s=v;setup()},'tile');
+ tiles($('#cAnz'),[5,8,10].map(k=>[k,String(k)]),S.n,v=>{S.n=v;setup()},'chip');
+ $('#bWeiter').hidden=!S.tasks.length;
+}
+/* Ansichten und Zurück-Pfeil */
+function zeige(v,push){
+ const war=document.body.dataset.view;document.body.dataset.view=v;
+ if(v==='ueben'&&war!=='ueben'&&push){try{history.pushState({v:'ueben'},'')}catch(e){}}
+ window.scrollTo(0,0);if(v==='auswahl')setup();
+}
+window.addEventListener('popstate',()=>{if(document.body.dataset.view==='ueben')zeige('auswahl')});
+function zurueck(){let ging=false;try{if(history.state&&history.state.v==='ueben'){history.back();ging=true}}catch(e){}if(!ging)zeige('auswahl')}
+function inputs(t,i){
+ const eh=t.einheit?`<span class="op" style="font-weight:600">${t.einheit}</span>`:'';
+ const vz=`<button type="button" class="vz" data-act="vz" data-i="${i}" aria-pressed="false" aria-label="Vorzeichen der Hochzahl: plus">+</button>`;
+ const ex=`<input type="text" class="ex" id="x${i}" inputmode="numeric" autocomplete="off" autocapitalize="off" aria-label="Hochzahl">`;
+ if(t.typ==='sci')return`<input type="text" class="vor" id="v${i}" inputmode="decimal" autocomplete="off" aria-label="Vorzahl"><span class="op">·</span><span class="pw">10</span><span class="ex-grp">${vz}${ex}</span>${eh}`;
+ if(t.typ==='zahl')return`<input type="text" id="v${i}" inputmode="decimal" autocomplete="off" aria-label="Ergebnis">${eh}`;
+ if(t.typ==='ganz')return t.pre?`<span class="pw">10</span><span class="ex-grp">${t.neg?vz:''}${ex}</span>`:`<input type="text" class="ex" id="x${i}" inputmode="numeric" autocomplete="off" aria-label="Anzahl">`;
+ return`<div class="opts" style="width:100%">${t.opts.map((o,j)=>`<button type="button" class="opt" data-act="opt" data-i="${i}" data-j="${j}" aria-pressed="false">${o}</button>`).join('')}</div>`;
+}
+function karte(t,i){
+ return`<article class="task th-${t.thema}" id="t${i}"><span class="konf" id="k${i}"></span><div class="head"><span class="nr">${i+1}</span><span class="tag">${t.sach?'Sachaufgabe · ':''}${t.tag}</span></div>
+ <p class="q">${t.text.replace(/☐/g,'<b>?</b>')}</p>
+ <form class="ans" data-i="${i}" novalidate>${inputs(t,i)}<button class="btn" type="submit">Prüfen</button></form>
+ <div class="fb" id="fb${i}" role="status"></div>
+ <div class="hilfen" id="h${i}"></div>
+ <button type="button" class="btn hell hbtn" data-act="hilfe" data-i="${i}" id="hb${i}">Tipp holen</button></article>`;
+}
+function hilfeHtml(t,h){
+ let o='';const b=(c,tt,x)=>`<div class="bubble ${c}">${KOPF}<div><b class="bt">${tt}</b>${x}</div></div>`;
+ if(h>=1)o+=b('','Tipp 1',t.tipp[0]);if(h>=2)o+=b('','Tipp 2',t.tipp[1]);
+ if(h>=3)o+=b('weg2','Lösungsweg',`<ol>${t.weg.map(x=>`<li>${x}</li>`).join('')}</ol>`);
+ if(h>=4)o+=b('sol','Lösung',t.ansH);
+ return o;
+}
+const HLAB=['Tipp holen','Noch ein Tipp','Lösungsweg zeigen','Lösung zeigen'];
+const GUT=['Richtig! Sauber gesprungen!','Genau so!','Stark, weiter so!','Volltreffer!','Richtig! Das sitzt.','Top gemacht!','Richtig! Der Esel ist stolz.'];
+const MUT=['Noch nicht ganz. Du schaffst das!','Nicht aufgeben, probier es noch einmal.'];
+function fbSet(i,kind,msg){const fb=$('#fb'+i);fb.className='fb '+kind;fb.innerHTML=KOPF+'<span></span>';fb.lastChild.textContent=msg}
+function neueListe(){
+ $('#liste').innerHTML=S.tasks.map(karte).join('');$('#bar').hidden=false;$('#fin').hidden=true;
+ fortschritt();
+}
+function start(th,s,n,seed){
+ S.th=th;S.s=s;S.n=n;S.seed=seed;S.code=mkCode(th,s,n,seed);S.tasks=erzeuge(th,s,n,seed);S.st=S.tasks.map(()=>({status:'offen',hilfe:0,sel:null}));
+ setup();neueListe();zeige('ueben',true);
+}
+function sternSvg(an){return`<svg viewBox="0 0 24 24" class="${an?'an':''}"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>`}
+function fortschritt(){
+ const n=S.tasks.length,erl=S.st.filter(x=>x.status!=='offen').length;
+ $('#pDone').textContent=erl;$('#pAll').textContent=n;$('#bar').style.setProperty('--p',n?erl/n:0);$('#pCode').textContent='Code '+S.code;
+ if(erl===n&&n>0){const ok=S.st.filter(x=>x.status==='ok').length,ohne=S.st.filter(x=>x.status==='ok'&&x.hilfe===0).length;
+  const q=ok/n,sterne=q>=.9?3:q>=.6?2:1;
+  $('#finSt').innerHTML=[1,2,3].map(k=>sternSvg(k<=sterne)).join('');
+  $('#finT').textContent=ok===n?'Alles gelöst!':`${ok} von ${n} selbst gelöst`;
+  $('#finS').textContent=ohne>0?`${ohne} davon ganz ohne Hilfe. Der Esel zieht den Hut.`:'Mit Tipps lernt man auch. Probiere gleich ein neues Aufgabenset.';
+  $('#fin').hidden=false;setTimeout(()=>{try{$('#fin').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'})}catch(e){}},500)}else $('#fin').hidden=true;
+}
+function konfetti(i){
+ if(REDUCE)return;const k=$('#k'+i);if(!k)return;const cols=['#ffe14d','#1d62c9','#18a05e','#ff7a59','#8fc0ff','#b07cff'];
+ for(let j=0;j<18;j++){const s=document.createElement('i');s.className='kf';const a=Math.random()*Math.PI*2,r=40+Math.random()*70;
+  s.style.cssText=`--c:${cols[j%cols.length]};--dx:${Math.cos(a)*r*1.4}px;--dy:${Math.sin(a)*r-10}px;--r:${Math.random()*540-270}deg`;k.appendChild(s)}
+ setTimeout(()=>{k.innerHTML=''},1100);
+}
+function lesen(i){
+ const t=S.tasks[i];const v=$('#v'+i),x=$('#x'+i);
+ let ex=null;if(x){const d=x.value.trim().replace(/[^\d]/g,'');if(d!==''){const vzb=document.querySelector(`#t${i} .vz`);ex=(vzb&&vzb.getAttribute('aria-pressed')==='true'?-1:1)*parseInt(d,10)}}
+ if(t.typ==='sci')return chkSci(t,v.value,ex);if(t.typ==='zahl')return chkZahl(t,v.value);if(t.typ==='ganz')return chkGanz(t,ex);return chkWahl(t,S.st[i].sel);
+}
+function pruefen(i){
+ const st=S.st[i],r=lesen(i),card=$('#t'+i);
+ if(r.ok){const vorher=st.status;if(vorher==='offen')st.status='ok';
+  fbSet(i,'gut',st.hilfe>0&&vorher!=='zeig'?'Richtig! Mit Tipp ist das auch stark.':vorher==='zeig'?'Richtig!':GUT[(i*3+S.seed.length+st.hilfe)%GUT.length]);
+  if(vorher==='offen'){card.classList.add('ok');konfetti(i)}
+  card.querySelectorAll('input,.vz,.opt,form button').forEach(e=>e.disabled=true);$('#hb'+i).hidden=true;
+  fortschritt();const nxt=S.st.findIndex(x=>x.status==='offen');if(nxt>=0){const f=document.querySelector(`#t${nxt} input`);if(f)f.focus({preventScroll:true})}
+ }else fbSet(i,r.kind,r.msg)
+}
+function hilfe(i){
+ const st=S.st[i],t=S.tasks[i];if(st.hilfe>=4)return;st.hilfe++;
+ $('#h'+i).innerHTML=hilfeHtml(t,st.hilfe);const hb=$('#hb'+i);
+ if(st.hilfe>=4){hb.hidden=true;if(st.status==='offen'){st.status='zeig';$('#t'+i).classList.add('zeig');fbSet(i,'info','Hier ist die Lösung. Du kannst es trotzdem noch einmal eintragen.');fortschritt()}}else hb.textContent=HLAB[st.hilfe];
+}
+$('#liste').addEventListener('submit',e=>{e.preventDefault();pruefen(+e.target.dataset.i)});
+$('#liste').addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i,a=b.dataset.act;
+ if(a==='hilfe')hilfe(i);
+ else if(a==='vz'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?MINUS:'+';b.setAttribute('aria-label','Vorzeichen der Hochzahl: '+(on?'minus':'plus'))}
+ else if(a==='opt'){S.st[i].sel=+b.dataset.j;document.querySelectorAll(`#t${i} .opt`).forEach(o=>o.setAttribute('aria-pressed',String(o===b)))}
+});
+$('#bNeu').onclick=()=>start(S.th,S.s,S.n,neuerSeed());
+$('#bNeu2').onclick=()=>start(S.th,S.s,S.n,neuerSeed());
+$('#bGleich').onclick=()=>start(S.th,S.s,S.n,S.seed);
+$('#bZurueck').onclick=zurueck;
+$('#bAuswahl').onclick=zurueck;
+$('#bWeiter').onclick=()=>zeige('ueben',true);
+$('#fCode').addEventListener('submit',e=>{e.preventDefault();const c=lies($('#iCode').value);if(!c){$('#iCode').style.borderColor='var(--rot)';$('#iCode').placeholder='Code nicht erkannt, z. B. G2-08-K7M2Q';$('#iCode').value='';return}$('#iCode').style.borderColor='';start(c.th,c.s,c.n,c.seed)});
+
+/* ===== Arbeitsblatt für die Lehrkraft: nur Aufgaben ===== */
+const FRF=['sprung','vz','form','ziff','nullen','richtung','hz','hzR','verw','ok'];
+function fMap(tasks){ // Fehlerarten einmal pro Blatt als Legende a), b), ...
+ if(!tasks.length||!tasks.every(t=>t.fv))return null;
+ const keys=FRF.filter(k=>tasks.some(t=>t.fv.pool.includes(k)));const m={};keys.forEach((k,j)=>m[k]='abcdefghij'[j]);return{keys,m};
+}
+function aufgabeDruck(t,i,fm){
+ const txt=t.text.replace(/☐/g,'<span class="bx"></span>').replace(/Welcher Fehler steckt in der Rechnung\? Vielleicht ist sie auch richtig\./,fm?'':'$&');
+ const opts=t.typ==='wahl'&&!fm?`<div class="po">${t.opts.map((o,j)=>`<div><b>${'abcde'[j]})</b> ${o}</div>`).join('')}</div>`:'';
+ return`<div class="a"><span class="nm">${i+1}.</span><div class="t">${txt}${opts}</div></div>`;
+}
+function blattHtml(tasks,th,s,n,seed,o){
+ const code=mkCode(th,s,n,seed);const url=location.href.split('#')[0].split('?')[0];const fm=fMap(tasks);
+ let h=`<div class="blatt seite bl"><div class="kopf"><h2>Zehnerpotenzen · ${TH[th]}</h2><span class="stern">${STUFE[s]} (${STUFE_T[s]})</span></div>`;
+ if(fm)h+=`<div class="leg"><b>Fehlerarten (Welche passt zu jeder Rechnung? Vielleicht ist sie auch richtig.)</b>${fm.keys.map(k=>`<div><b>${fm.m[k]})</b> ${FTXT[k]}</div>`).join('')}</div>`;
+ h+=tasks.map((t,i)=>aufgabeDruck(t,i,fm)).join('');
+ if(o.hilf)h+=`<div class="hk"><b class="t">Hilfe-Ecke: erst selbst probieren, dann lesen!</b>${tasks.map((t,i)=>`<p><b>${i+1}.</b> ${t.tipp[0]} ${t.tipp[1]}</p>`).join('')}</div>`;
+ if(o.code)h+=`<div class="fuss"><span>Code ${code}</span><span>Gleiche Aufgaben am iPad: ${url} und den Code eingeben</span></div>`;
+ return h+'</div>';
+}
+function loesungHtml(tasks,th,s,n,seed){
+ const fm=fMap(tasks);
+ return`<div class="blatt seite bl lo"><div class="kopf"><h2>Lösungen (Lehrkraft)</h2><span class="stern">${STUFE[s]} · Code ${mkCode(th,s,n,seed)}</span></div>`+(fm?`<div class="leg"><b>Fehlerarten:</b>${fm.keys.map(k=>`<div><b>${fm.m[k]})</b> ${FTXT[k]}</div>`).join('')}</div>`:'')+tasks.map((t,i)=>`<div class="a"><b>${i+1}.</b> ${t.text.replace(/☐/g,'?')}<div class="ans2">Lösung: ${fm?`<b>${fm.m[t.fv.key]})</b> `:''}${t.ansH}</div><div class="wg">${t.weg.join(' → ')}</div></div>`).join('')+'</div>';
+}
+$('#bBlatt').onclick=()=>{
+ const seed=($('#oSeed').checked&&S.seed)?S.seed:neuerSeed();
+ const stufen=$('#oNiv').value==='drei'?[1,2,3]:[S.s];const o={hilf:$('#oHilf').checked,code:$('#oCode').checked};
+ const sets=stufen.map(s=>({s,tasks:erzeuge(S.th,s,S.n,seed)}));
+ let html=sets.map(x=>blattHtml(x.tasks,S.th,x.s,S.n,seed,o)).join('');
+ if($('#oLoes').checked)html+=sets.map(x=>loesungHtml(x.tasks,S.th,x.s,S.n,seed)).join('');
+ $('#seiten').innerHTML=html;
+ $('#vorschau').classList.add('an');$('#vorschau').scrollIntoView({behavior:'smooth'});
+};
+$('#bDruck').onclick=()=>window.print();
+$('#bZu').onclick=()=>$('#vorschau').classList.remove('an');
+
+setup();
+const q=new URLSearchParams(location.search).get('code');
+if(q){const c=lies(q);if(c){$('#iCode').value=q;start(c.th,c.s,c.n,c.seed)}}
+}
+if(typeof module!=='undefined')module.exports={N,plain,sciH,exp10,vorS,parseZahl,erzeuge,lies,mkCode,chkSci,chkZahl,chkGanz,chkWahl,cmpNum,eq,vorz,TH,mkRng};
+
+</script></body></html>
