@@ -220,6 +220,7 @@ body[data-view=auswahl]{--sx:calc(100% - 115px);--sy:215px}
 :root{--sonne:#f4a261;--h1:#f1e0c8;--h2:#f6e9d6;--bank:#d49a6a;--bankk:#b0764a}
 body{position:relative;background:var(--h1);transition:background .8s}
 body[data-stufe="1"]{--h1:#c5e0d8;--h2:#d2e8e1}
+body[data-stufe="3"]{--h1:#ecd3c6;--h2:#f2dfd5}
 body[data-nacht]{--h1:#14262f;--h2:#192f39;--bank:#5c4438;--bankk:#443129}
 .strahlen{background:repeating-conic-gradient(var(--h2) 0 7.5deg,var(--h1) 7.5deg 15deg)}
 body[data-nacht] .kopfz{color:#fff}
@@ -297,6 +298,30 @@ body[data-nacht] #masch .klein,body[data-nacht] .leib{background:#2f5566}
 .papier .btn[type=submit]{background:var(--sonne);color:var(--ink);box-shadow:0 5px 0 #c4733a}.papier .btn[type=submit]:active{box-shadow:0 1px 0 #c4733a}
 body[data-nacht] .deckel{background:#3f6a7d}body[data-nacht] #k8 rect,body[data-nacht] .kurbel rect{fill:#3f6a7d}body[data-nacht] #k8 path,body[data-nacht] .kurbel path{stroke:#5d8799}
 #ueben{padding-top:16px}[data-mood=froh] #ueben .esel{transform:translateY(-8px) rotate(-3deg)}
+
+body[data-nacht][data-stufe="1"]{--h1:#122b2b;--h2:#173534}body[data-nacht][data-stufe="2"]{--h1:#14262f;--h2:#192f39}body[data-nacht][data-stufe="3"]{--h1:#261f2b;--h2:#2e2634}
+/* Ordner für gelöste Zettel */
+#ordner{display:block;width:172px;margin:12px auto 0;padding:0;border:0;background:none;position:relative;z-index:1}
+#ordner svg{display:block;width:100%;overflow:visible;transform:scaleX(var(--dick,1));transition:transform .5s var(--feder)}
+#ordner text{font-family:Rubik,sans-serif}.ozu{display:none}.ovorn{transform-box:fill-box;transform-origin:50% 100%;transition:transform .25s}
+#ordner.auf .ovorn{transform:translateY(5px) scaleY(.78) skewX(-3deg)}#ordner.auf .oau{transform:translateY(-3px)}
+.oneu{animation:oneu .45s var(--feder)}@keyframes oneu{from{transform:translateY(-46px)}}
+#ordner.mampf .ovorn{animation:mampf 1s}#ordner.mampf .oau{animation:augweg 1.1s}#ordner.mampf .ozu{display:block;animation:augda 1.1s forwards}
+@keyframes mampf{0%,40%,80%,100%{transform:none}20%,60%{transform:scale(1.035,.86)}}@keyframes augweg{0%,99%{opacity:0}100%{opacity:1}}@keyframes augda{0%,99%{opacity:1}100%{opacity:0}}
+.seiten #ordner{position:fixed;width:132px;margin:0;left:var(--ox,85%);top:var(--oy,40%);z-index:1}
+.flug9{position:fixed;z-index:40;pointer-events:none}.flug9 .papier{height:100%;overflow:hidden}
+#oDlg{position:fixed;inset:0;z-index:70;background:#14262fc4;display:grid;place-items:center;padding:16px}
+.ok9{background:#e9a46a;border-radius:20px;padding:16px;width:min(720px,100%);max-height:min(84vh,760px);display:flex;flex-direction:column}
+.ot9{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 4px 12px 8px}.ot9 h2{margin:0;font-size:25px;line-height:1.15;font-weight:700}
+#oX{flex:none;width:46px;height:46px;border:0;border-radius:13px;background:#1b323c;color:#fff;display:grid;place-items:center}#oX svg{width:20px;height:20px}
+#oL{list-style:none;margin:0;padding:2px;overflow-y:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+#oL li{position:relative;display:flex;gap:12px;background:#fff;border-top:9px solid var(--ak,#264653);padding:12px 26px 14px 14px;clip-path:polygon(0 0,calc(100% - 24px) 0,100% 24px,100% 100%,0 100%)}
+#oL li::after{content:"";position:absolute;right:0;top:-9px;width:24px;height:24px;background:linear-gradient(45deg,#c6d4d6 50%,transparent 0)}
+#oL li>b{flex:none;width:32px;height:32px;border-radius:50%;background:var(--ak);color:#fff;display:grid;place-items:center;font-size:16px}#oL li.leer9{grid-column:1/-1}
+#oL p{margin:0;font-size:16px;line-height:1.38}#oL .oa{font-weight:700;font-size:19px;margin-top:5px;color:#1f7a70}#oL small{font-size:14px;color:#47616b}#oL .heft{margin:7px 0;padding:6px 10px;font-size:16px}
+@media print{#oDlg,.flug9{display:none!important}}
+@media(max-width:620px){#ueben .blase8{top:62px}}
+@media(min-width:621px) and (max-width:999px){#ueben .blase8{top:64px;max-width:186px}}
 .vtop{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .seite{background:#fff;border-radius:6px;padding:12mm;margin:0 auto 18px;max-width:210mm;box-shadow:0 2px 12px #0004}
 /* Arbeitsblatt: nur Aufgaben (Bildschirm und Druck) */
@@ -374,6 +399,7 @@ html,body{display:block;background:#fff!important;font:12pt/1.4 var(--rund)}
   <div class="sterne" id="finSt" aria-hidden="true"></div><p class="gr" id="finT"></p><p id="finS"></p>
   <div class="knopfz"><button class="btn gelb" id="bNeu2">Neue Aufgaben</button><button class="btn hell" id="bGleich">Gleiche Aufgaben nochmal</button><button class="btn hell" id="bAuswahl">Zur Auswahl</button></div>
  </section></main>
+ <button type="button" id="ordner"><svg viewBox="0 0 190 150" aria-hidden="true"><path d="M12 38A8 8 0 0 1 20 30H66L78 42H170A8 8 0 0 1 178 50V140H12z" fill="#a86f49"/><g id="oZ"></g><g class="ovorn"><path d="M6 66A8 8 0 0 1 14 58H176A8 8 0 0 1 184 66L176 138A10 10 0 0 1 166 147H24A10 10 0 0 1 14 138z" fill="#e9a46a"/><path d="M14 58H176A8 8 0 0 1 184 66L183 74H7L6 66A8 8 0 0 1 14 58z" fill="#f3bb8a"/><g class="oau"><circle cx="72" cy="90" r="13" fill="#fff"/><circle cx="118" cy="90" r="13" fill="#fff"/><circle cx="74" cy="87" r="6" fill="#1b323c"/><circle cx="116" cy="87" r="6" fill="#1b323c"/></g><g class="ozu"><path d="M60 92Q72 80 84 92M106 92Q118 80 130 92" fill="none" stroke="#1b323c" stroke-width="5" stroke-linecap="round"/></g><rect x="35" y="109" width="120" height="28" rx="5" fill="#fff"/><text id="oT" x="95" y="129" text-anchor="middle" font-size="16" font-weight="700" fill="#1b323c"></text></g></svg></button>
 </section>
 <footer class="bank"><div class="breit">
  <details class="fach"><summary>Du hast einen Code?</summary><div>
@@ -395,6 +421,7 @@ html,body{display:block;background:#fff!important;font:12pt/1.4 var(--rund)}
  <div class="vtop"><b>Vorschau Arbeitsblatt</b><span class="reihe"><button class="btn" id="bDruck">Drucken oder als PDF speichern</button><button class="btn hell" id="bZu">Schließen</button></span></div>
  <div id="seiten"></div>
 </section>
+<div id="oDlg" role="dialog" aria-modal="true" aria-labelledby="oH" hidden><div class="ok9"><div class="ot9"><h2 id="oH"></h2><button type="button" id="oX" aria-label="Schließen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg></button></div><ol id="oL"></ol></div></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <script>
 'use strict';
@@ -973,7 +1000,7 @@ const TUN={
  ballon(){einmal('ballon',5600,()=>{lauf9($('#wballon'),[{transform:'none'},{transform:'translate(46px,-420px)',offset:.42},{transform:'translate(-40px,-420px)',offset:.5},{transform:'none'}],{duration:5400,easing:'ease-in-out'});wort(['Da fliegt er. Ohne Passagiere.','Der kommt wieder. Die kommen immer wieder.'])})}};
 $('#welt').addEventListener('click',e=>{const t=e.target.closest('[data-w]');if(t)TUN[t.dataset.w](t)});
 /* Himmel nach Niveau, Platz für die Kulisse */
-function himmel(){document.body.dataset.stufe=S.s;nacht(S.s===3)}
+function himmel(){document.body.dataset.stufe=S.s}
 function welt9(){boden9();const w=innerWidth,b=$('.bank'),ue=document.body.dataset.view==='ueben',W=$('#welt');const seite=w>=1000;document.body.classList.toggle('seiten',seite);if(!seite){for(const e of[wl,wr])e.style.cssText='';return}
  const tafel=ue?$('#ausgabe .papier:not([hidden])')||$('#masch'):$('.leib'),r=tafel.getBoundingClientRect(),fr=(w-r.width)/2,h=Math.min(innerHeight-(ue?272:210),760),br=Math.min(ue?fr-6:fr*.95,h*240/560),x=0;for(const[e,s]of[[wl,'left'],[wr,'right']])e.style.cssText=`width:${br}px;height:${br*560/240}px;${s}:${x}px`}
 new MutationObserver(()=>{himmel();requestAnimationFrame(welt9)}).observe(document.body,{attributes:true,attributeFilter:['data-view']});addEventListener('resize',welt9);function boden9(){const b=$('.bank').getBoundingClientRect().top;document.documentElement.style.setProperty('--bo',Math.max(0,innerHeight-b)+'px')}addEventListener('scroll',boden9,{passive:true});requestAnimationFrame(welt9);document.fonts&&document.fonts.ready.then(welt9);
@@ -981,6 +1008,24 @@ $('#cStufe').addEventListener('click',himmel);
 /* Die Kulisse feiert richtige Antworten mit */
 $('#liste').addEventListener('submit',()=>warte(()=>{const c=$('#t'+S.cur);if(!c||!c.classList.contains('ok')||c.dataset.gef)return;c.dataset.gef=1;flut(2200);radAn(600);GROSS.forEach((q,i)=>setTimeout(()=>leucht(q),200+i*90));sicht8(c.querySelector('.knopfz'))},40));
 function sicht8(e){if(!e)return;const u=innerHeight-60,r=e.getBoundingClientRect();if(r.bottom>u)scrollBy({top:Math.min(r.bottom-u,r.top-10),behavior:REDUCE?'auto':'smooth'})}
+
+/* ----- Der Ordner: gelöste Zettel werden abgeheftet, natürlich mit Eselsohr ----- */
+const ORD=$('#ordner'),AK={P:'#1b323c',A:'#264653',G:'#a8502f',K:'#1f7a70',V:'#8a4f63',S:'#3d6b3f',F:'#b2452a'};let ab=[];
+const OSAGT=['Mampf. Abgeheftet.','Mit Eselsohr. Das ist Qualität.','Drei Zettel. Er kommt auf den Geschmack.','Ordnung muss sein. Also bei dir.','Der wird langsam dick.','Gesunde Ernährung sieht anders aus.','Er platzt gleich. Weiter so.','Noch einer? Na gut.','Der Knopf geht nicht mehr zu.','Voll. Jetzt ist Diät angesagt.'];
+function ordnerMal(neu){const n=ab.length,k=Math.min(n,8);$('#oZ').innerHTML=ab.slice(-8).map((i,j)=>{const x=k<2?95:34+j*122/(k-1),w=k>4?((j*3)%5)-2:((j*47)%17)-8;return`<g transform="translate(${x.toFixed(0)} 62) rotate(${w})"><g${neu&&j===k-1?' class="oneu"':''}><path d="M-20 -38H10L20 -28V30H-20z" fill="#fff"/><path d="M10 -38V-28H20z" fill="#c6d4d6"/><path d="M-20 -38H10V-31H-20z" fill="${AK[S.tasks[i].thema]||'#264653'}"/><text x="${k>4?-18:0}" y="-13" text-anchor="${k>4?'start':'middle'}" font-size="${k>4?14:17}" font-weight="700" fill="#1b323c">${i+1}</text></g></g>`}).join('');
+ $('#oT').textContent=n?n===S.n?'Alles erledigt':n+' erledigt':'Hunger';ORD.style.setProperty('--dick',(1+n*.022).toFixed(3));ORD.setAttribute('aria-label',`Ordner öffnen, ${n} gelöste ${n===1?'Aufgabe':'Aufgaben'}`)}
+function abheften(i){if(ab.includes(i))return;const rein=()=>{ab.push(i);ordnerMal(true);nochmal(ORD,'mampf');wort(OSAGT[Math.min(ab.length,10)-1],'froh',1500)};
+ const c=$('#t'+i);if(REDUCE||!c||!c.animate||!ORD.offsetParent&&getComputedStyle(ORD).position!=='fixed')return rein();
+ const r=c.getBoundingClientRect(),k=c.cloneNode(true),z=document.createElement('div');k.removeAttribute('id');k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));k.querySelectorAll('.stempel').forEach(e=>e.classList.remove('neu'));k.classList.remove('weg','druckt','dotz');z.className='flug9';z.setAttribute('aria-hidden','true');z.style.cssText=`left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;z.append(k);document.body.append(z);c.style.visibility='hidden';
+ ORD.classList.add('auf');requestAnimationFrame(()=>{const o=ORD.getBoundingClientRect(),dx=o.left+o.width/2-r.left-r.width/2,dy=o.top+o.height*.36-r.top-r.height/2,s=Math.min(.12,50/r.width);z.animate([{transform:'none'},{transform:`translate(${dx*.25}px,${Math.min(-40,dy*.1-50)}px) rotate(-5deg) scale(.62)`,offset:.4},{transform:`translate(${dx}px,${dy}px) rotate(9deg) scale(${s})`}],{duration:720,easing:'cubic-bezier(.45,.05,.6,1)',fill:'forwards'}).onfinish=()=>{z.remove();c.style.visibility='';ORD.classList.remove('auf');rein()}})}
+{const g0=geh,s0=start;geh=function(i){const a=S.cur,frei=!sperr&&i!==a;const c=a>=0&&$('#t'+a);if(frei&&c&&c.classList.contains('ok'))abheften(a);g0(i)};start=function(...a){ab=[];document.querySelectorAll('.flug9').forEach(e=>e.remove());s0(...a);ordnerMal()}}
+{const D=$('#oDlg');let vor=null;const zu=()=>{D.hidden=true;vor&&vor.focus({preventScroll:true})};
+ ORD.addEventListener('click',()=>{vor=ORD;nochmal(ORD,'mampf');$('#oL').innerHTML=ab.length?ab.map(i=>{const t=S.tasks[i],h=S.st[i].hilfe;return`<li style="--ak:${AK[t.thema]||'#264653'}"><b>${i+1}</b><div><p>${t.text.replace(/☐/g,'<b>?</b>')}</p><p class="oa">${t.ansH}</p>${h?`<small>${h===1?'mit einem Tipp':'mit Tipps'}</small>`:''}</div></li>`}).join(''):'<li class="leer9"><div><p>Noch leer. Löse eine Aufgabe, dann heftet er sie ab. Er hat schon Hunger.</p></div></li>';$('#oH').textContent=ab.length?`${ab.length} von ${S.n} abgeheftet`:'Der Ordner';D.hidden=false;$('#oX').focus({preventScroll:true})});
+ $('#oX').onclick=zu;D.addEventListener('click',e=>{if(e.target===D)zu()});D.addEventListener('keydown',e=>{if(e.key==='Escape')zu();if(e.key==='Tab'){e.preventDefault();$('#oX').focus()}})}
+/* Sitzplatz: oben auf der Kristallhöhle */
+function oPlatz(){if(!document.body.classList.contains('seiten'))return;const r=wr.getBoundingClientRect();if(!r.height)return;ORD.style.setProperty('--ox',Math.round(Math.min(r.left+r.width*.52-66,innerWidth-140))+'px');ORD.style.setProperty('--oy',Math.round(r.bottom-r.height*.775-104)+'px')}
+{const g1=geh,s1=start;geh=function(i){g1(i);oPlatz();requestAnimationFrame(oPlatz)};start=function(...a){s1(...a);oPlatz();requestAnimationFrame(oPlatz)};addEventListener('resize',()=>requestAnimationFrame(()=>requestAnimationFrame(oPlatz)))}
+ordnerMal();requestAnimationFrame(()=>requestAnimationFrame(oPlatz));
 /* ===== Arbeitsblatt für die Lehrkraft: nur Aufgaben ===== */
 const FRF=['sprung','vz','form','ziff','nullen','richtung','hz','hzR','verw','ok'];
 function fMap(tasks){ // Fehlerarten einmal pro Blatt als Legende a), b), ...
