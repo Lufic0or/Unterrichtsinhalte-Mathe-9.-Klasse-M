@@ -185,41 +185,80 @@ h1{font-size:33px}
 @media(max-width:600px){.posten i{font-size:28px}}
 @media(min-width:601px) and (max-width:720px){.posten i{font-size:25px;line-height:1.8}.posten b{font-size:14px}}
 
-/* ===== Tafel in der Mitte, Esel mit Sprechblase ===== */
+/* ===== Holzfläche ===== */
+:root{--tinte:#2a160a;--grau:#573a20;--feld:#8a552626;--petrol:#0b4c54;--roth:#f0b89c;--rot:#a3241a;--gruen:#1c6b3f;--gruenh:#bcd79a;--dunkel:#3a2113;--oben:232px}
 #app{min-height:100vh;min-height:100dvh}
-.tafel{background:var(--thema,#0c2a31);padding:9px;border-radius:26px;transition:background .5s;box-shadow:0 0 0 3px #fff3 inset,0 34px 60px -14px #000c,0 0 110px 40px #00121680}
-.innen{border-radius:18px}
-.unten{background:none;padding:0;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
-.fach{border:0;background:#0a2c33f2;border-radius:14px;padding:0 18px}.fach[open]{grid-column:1/-1}
-.fach summary{min-height:50px}
+.innen{background:var(--holz) center/900px;border-radius:14px;box-shadow:0 0 0 2px #6b4422 inset,0 0 40px #6a350e66 inset}
+.tafel{background:linear-gradient(#5e7985,#46606c);padding:8px;border-radius:20px;box-shadow:0 0 0 2px #d9a441 inset,0 18px 34px -10px #000c}
+h1,.q{text-shadow:0 1px 0 #ffedc455}
+input[type=text],.vz{background:#f0dbad;border:3px solid #6b4422;box-shadow:0 3px 7px #4a240a59 inset,0 1px 0 #ffedc466}
+input[type=text]:focus{border-color:#8a3b12;box-shadow:0 3px 7px #4a240a40 inset,0 0 0 4px #f6a82399}
+.vz[aria-pressed=true]{background:#5a3015;border-color:#3a1c0a;color:#fbe8c0}
+.kreis[aria-pressed=true]{background:#5a3015;color:#fbe8c0}.kreis[aria-pressed=true] small{color:#ecd1a0}
+.wahlz{background:#8a552638;box-shadow:0 2px 6px #4a240a4d inset}
+.posten{box-shadow:0 3px 0 #0005,0 1px 0 #fff4 inset}.posten[aria-pressed=true]{box-shadow:0 0 0 3px #f3dcae,0 0 0 6px #3a1c0a}
+.btn{background:#e3c58f;box-shadow:0 4px 0 #94683a,0 1px 0 #fff5 inset}.btn:hover{background:#ecd3a2}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #94683a}
+.nummern button,.opt{background:#ecd3a0;box-shadow:0 2px 0 #a3784699}.opt:hover:not(:disabled){background:#f3dfb4}
+.nummern .ok{background:var(--gruen)}.nummern .zeig{background:#f0b64a}
+.nummern .da{box-shadow:0 0 0 2px #ecd3a0,0 0 0 5px #3a1c0a}
+.kasten{background:#f7e8c6;border-color:#6b4422}.opt[aria-pressed=true]{background:#f7dd9f;box-shadow:0 0 0 3px #0b4c54}.opt.f{background:var(--roth);box-shadow:0 0 0 3px var(--rot)}.papier.ok .opt[aria-pressed=true]{box-shadow:0 0 0 3px var(--gruen)}
+.zur:hover{background:#8a552633}
+.fb.schlecht{color:#6d1408}.fb.info{background:#f7d98e}
+.tippz,.heft{background:#f0dcb0;box-shadow:0 2px 5px #4a240a33}.tippz .hand{color:#8a3b12}
+.sprung{background:#3a2113}.posz{background:#f0dcb0b8}
+.sagt{background:#3a2113;color:#fdebc8}
+.unten{background:none;padding:0;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.fach{border:0;background:#3a2113eb;border-radius:12px;padding:0 16px}.fach[open]{grid-column:1/-1}.fach summary{min-height:48px;font-size:17px}
+.fach .btn{color:var(--tinte)}.opts2 select{background:#f0dbad}
 .fussn{display:none}
-#lehr>div::after{content:"Die Aufgaben entstehen auf dem Gerät, es werden keine Daten gespeichert.";display:block;margin-top:14px;font-size:15px;line-height:1.4;color:#bcd3d6}
-.sagt.neu{animation:sagt .35s cubic-bezier(.2,1.4,.4,1)}
-@media(min-width:1024px){
-#auswahl,#ueben{width:min(680px,100% - 484px);min-height:100vh;min-height:100dvh;padding:14px 0;flex-direction:column;justify-content:center}
-body[data-view=auswahl] #auswahl,body[data-view=ueben] #ueben{display:flex}
-.sagt{position:fixed;z-index:0;min-height:0;display:block;text-align:left;text-wrap:pretty;background:#fff;color:var(--tinte);border-radius:16px;padding:12px 16px 13px;font-size:17px;line-height:1.3;box-shadow:0 10px 24px -8px #000a}
-.sagt::after{content:"";position:absolute;left:var(--zipfel,50%);bottom:-13px;width:26px;height:15px;margin-left:-13px;background:#fff;clip-path:polygon(0 0,100% 0,40% 100%)}
-#ueben .innen{min-height:470px;display:flex;flex-direction:column}
-#ueben .ausgabe{flex:1;display:grid;align-items:center}#liste{display:grid}
-.q{font-size:26px;line-height:1.38;margin-bottom:26px;font-weight:600}
-.streif{font-size:17px;margin-bottom:12px}
-.ans input[type=text]{min-height:68px;font-size:30px;border-width:3px}.ans .op,.ans .pw{font-size:36px}
-.ans .ex-grp{transform:translateY(-17px)}.ans .ex-grp input[type=text],.vz{height:54px;min-height:54px;font-size:25px;border-width:3px}.vz{width:54px;font-size:28px}
-.opt{font-size:21px;min-height:64px}
-#ueben .btn{min-height:62px;font-size:21px;padding-inline:28px}
-#ueben .knopfz{margin-top:28px}
+#lehr>div::after{content:"Die Aufgaben entstehen auf dem Gerät, es werden keine Daten gespeichert.";display:block;margin-top:14px;font-size:15px;line-height:1.4;color:#e0c49c}
+.vtop .btn:not(.voll){color:var(--tinte)}
+/* Querformat: alles liegt direkt auf dem Brett */
+body.breit{overflow-x:hidden}
+.breit #app{position:fixed;inset:0;min-height:0}
+.breit .tafel,.breit .innen{background:none;box-shadow:none;padding:0;border-radius:0}
+.breit .tafel.ja{animation:none}
+.breit .tafel{pointer-events:none}.breit .tafel>*>*{pointer-events:auto}
+.breit #auswahl,.breit #ausgabe{position:fixed;padding:0;margin:0;transition:top .25s,left .25s}
+.breit #ausgabe{padding:6px}.breit #ueben{width:auto;padding:0;margin:0}
+.breit .rollt{overflow-y:auto;overscroll-behavior:contain;padding-right:8px!important}
+.breit #auswahl{pointer-events:none}.breit #auswahl.rollt{pointer-events:auto}
+.breit .leiste{position:fixed;margin:0}
+.breit .sagt{position:fixed;z-index:2;min-height:52px;font-size:18px;border-radius:14px;padding:8px 22px;pointer-events:none;box-shadow:0 0 0 2px #d9a441,0 6px 14px #0007}
+.breit .sagt::after{content:"";position:absolute;right:-15px;top:50%;width:16px;height:22px;margin-top:-11px;background:#d9a441;clip-path:polygon(0 0,100% 50%,0 100%)}
+.breit h1{font-size:40px;text-align:center}.breit .unterz{text-align:center;margin-bottom:10px}
+.breit .ausgabe{container-type:inline-size}
+.breit .q{font-size:30px;line-height:1.36;margin-bottom:20px;font-weight:650}
+.breit .streif{font-size:17px;margin-bottom:8px}
+.breit .ans input[type=text]{min-height:66px;font-size:30px}.breit .ans .op,.breit .ans .pw{font-size:36px}
+.breit .ans .ex-grp{transform:translateY(-17px)}.breit .ans .ex-grp input[type=text],.breit .vz{height:54px;min-height:54px;font-size:25px}.breit .vz{width:54px;font-size:28px}
+.breit .opt{font-size:21px;min-height:58px}
+.breit #ueben .btn{min-height:62px;font-size:21px;padding-inline:26px}
+@container (min-width:600px){
+.breit form[data-i]{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 26px;align-items:center}
+.breit form[data-i]>*{grid-column:1/-1}.breit form[data-i]>.ans{grid-column:1;grid-row:1}.breit form[data-i]>.knopfz{grid-column:2;grid-row:1;margin:0;flex-wrap:nowrap}
 }
-@media(min-width:1024px) and (max-width:1160px){.q{font-size:23px}.ans input[type=text]{min-height:62px;font-size:27px}#ueben .innen{min-height:430px}}
-@media(min-width:1161px){.innen{padding:28px 34px 32px}.posten{height:94px}}
-@media(min-width:1400px){#auswahl,#ueben{width:780px}}
-@media(min-width:1400px) and (min-height:860px){.q{font-size:29px}#ueben .innen{min-height:560px}}
-@media(max-width:1023px){
-.sagt{position:relative;z-index:2;pointer-events:auto;width:min(680px,100% - 48px);margin:var(--oben) auto 0;background:var(--dunkel);border-radius:22px 22px 0 0;min-height:62px;padding-bottom:12px}
-#auswahl,#ueben{padding-top:0;margin-top:-2px}.tafel{border-radius:0 0 26px 26px}
-.q{font-size:24px;font-weight:600}
+@container (min-width:600px) and (max-width:760px){.breit form[data-i]>.knopfz{flex-direction:column}.breit #ueben form .btn{min-height:52px}}
+@container (min-width:600px){.breit #finP{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:1160px){.breit .q{font-size:26px}.breit h1{font-size:36px}}
+@media(min-width:1500px) and (min-height:860px){.breit .q{font-size:32px}.breit h1{font-size:50px}.breit .posten{height:104px}.breit .posten b{font-size:17px}.breit .sagt{font-size:21px}}
+/* viele Antworten: zweispaltig und kompakter */
+.breit .papier:has(.opt:nth-child(3)) .opts{grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.breit .papier:has(.opt:nth-child(3)) .opt{font-size:17px;line-height:1.25;min-height:52px;padding:8px 12px;gap:10px}
+.breit .papier:has(.opt:nth-child(3)) .q{font-size:22px;line-height:1.3;margin-bottom:12px}
+.breit .papier:has(.opt:nth-child(3)) .heft{margin:8px 0;padding:8px 16px}
+.breit #ueben .papier:has(.opt:nth-child(3)) form>.ans,.breit #ueben .papier:has(.opt:nth-child(3)) form>.knopfz{grid-column:1/-1;grid-row:auto}
+.breit #ueben .papier:has(.opt:nth-child(3)) form>.knopfz{flex-direction:row;margin-top:12px}.breit #ueben .papier:has(.opt:nth-child(3)) .btn{min-height:50px}.breit .papier:has(.opt:nth-child(3)) form>.fb,.breit .papier:has(.opt:nth-child(3)) form>.fb~[id^=sp]{order:2}
+@media(min-width:1500px) and (min-height:860px){.breit .papier:has(.opt:nth-child(3)) .q{font-size:29px}.breit .papier:has(.opt:nth-child(3)) .opt{font-size:21px;min-height:66px}}
+/* Hochformat und Handy */
+@media(max-width:1023px),(max-height:559px){
+#auswahl,#ueben{width:min(720px,100% - 44px);padding-top:0;padding-bottom:300px}
+.sagt{position:relative;z-index:2;pointer-events:auto;width:min(720px,100% - 44px);margin:var(--oben) auto 0;border-radius:18px 18px 0 0;min-height:60px;box-shadow:0 0 0 2px #d9a441 inset}
+.tafel{border-radius:0 0 20px 20px;margin-top:-2px}
+.q{font-size:24px;font-weight:650}
 }
-@media(max-width:600px){:root{--oben:178px}.sagt{width:calc(100% - 16px);border-radius:18px 18px 0 0}.tafel{padding:6px;border-radius:0 0 20px 20px}.q{font-size:20px}.unten{gap:8px}.fach{padding:0 12px}.fach summary{font-size:15.5px;gap:6px}}
+@media(max-width:600px){:root{--oben:170px}.sagt,#auswahl,#ueben{width:calc(100% - 12px)}#auswahl,#ueben{padding-bottom:160px}.tafel{padding:5px}.q{font-size:20px}.unten{gap:8px}.fach{padding:0 12px}.fach summary{font-size:15.5px;gap:6px}.posten i{font-size:28px}}
+@media(min-width:601px) and (max-width:720px){.posten i{font-size:25px;line-height:1.8}.posten b{font-size:14px}}
 @media(max-width:350px){h1{font-size:29px}}
 .vtop{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .seite{background:#fff;border-radius:6px;padding:12mm;margin:0 auto 18px;max-width:210mm;box-shadow:0 2px 12px #0004}
@@ -648,6 +687,18 @@ SAGT.spiel={
  katapult:['Achtung, fliegendes Komma!','Genau so rutscht dir das Komma sonst auch weg.','Kommas verschieben für Fortgeschrittene.'],
  platsch:['Im Teich gelandet. Die Fische beschweren sich schriftlich.','Komma versenkt. Gemeint war: verschieben.'],
  bruecke:['Eine Eselsbrücke. Ich habe dafür Modell gestanden.','Eselsbrücke: große Zahl, Hochzahl plus. Kleine Zahl, Hochzahl minus. Bitte.'],
+ rakete:['Zur Sonne sind es 1,5 · 10⁸ Kilometer. Bis gleich.','Start. Hoffentlich hat jemand das Komma richtig gesetzt.'],
+ unterwegs:['Die ist noch oben. Dauert.'],
+ truheauf:['Gold. Ungefähr 10¹ Münzen. Reich wirst du damit nicht.','Der Klassenkassen-Fund des Jahres.'],
+ truhezu:['Wieder zu. Hast du nichts gesehen, habe ich nichts gesehen.'],
+ baum:['Der Baum hat dir nichts getan.','Gut geschüttelt. Lösungen fallen da leider keine runter.'],
+ laterne:['Hallo, Glühwürmchen.','Mir geht ein Licht auf. Dir hoffentlich auch.'],
+ schild2:['Endlich mal ein vernünftiges Schild.'],
+ schild1:['Das Schild war ein Vorschlag, keine Regel.'],
+ eimer:['Mmh. Eine Möhre. Für eine zweite sage ich dir trotzdem nichts vor.','Danke. Bestechung nehme ich nur in Gemüse.'],
+ kaut:['Moment. Ich kaue.'],
+ stein:['Der Stein wechselt die Farbe. Schaffst du alle vier gleich?','Vier Steine, vier Farben. Nur so als Hinweis.'],
+ steinalle:['Alle vier gleich! Das bringt null Punkte, aber viel Glitzer.'],
  kippt:['Moment. Hier wird gerade noch umgefallen.'],
  umgekippt:['Umgekippt. Null Statik, dafür jede Menge Nullen.','Zehn Millionen, einfach so vom Tisch gefallen. Wie bei der Bank.'],
  esel:['Ja?','Finger weg vom Hut.','Der Hut war im Angebot. Die Löcher habe ich selbst geschnitten.','Neongrün. Damit mich auf dem Schulhof keiner überfährt.','Bitte nicht in die Nase tippen.','Ich bin keine Schaltfläche.','Das zeichne ich auf.','Gut. Das hat gekitzelt.','Du hast Aufgaben. Ich habe Ohren. Jeder arbeitet mit dem, was er hat.'],
@@ -663,20 +714,33 @@ function spielen(k,wert){
  if(k==='katapult'&&!wert)selbst=true;
  S.unfug++;ungeloest++;wink=false;
  if(k==='sonne')document.body.toggleAttribute('data-nacht',wert==='nacht');
- const L=k==='turm'&&typeof wert==='number'?TURM[wert]:SAGT.spiel[typeof wert==='string'&&SAGT.spiel[wert]?wert:k];
+ k=k.replace(/^stein\d$/,'stein');const L=k==='turm'&&typeof wert==='number'?TURM[wert]:SAGT.spiel[typeof wert==='string'&&SAGT.spiel[wert]?wert:k];
  sage(document.body.dataset.view==='ueben'&&ungeloest%14===0?SAGT.spiel.genug:L,hierSagen());
 }
 let wink=true;
 const tafel=()=>$('#'+document.body.dataset.view+' .tafel');
-let kopfOrt=null;
-/* Sprechblase: quer über dem Esel, sonst als Band an der Tafel */
-function blase(){const e=$('#sagt').style;if(innerWidth>=1024&&kopfOrt){const b=kopfOrt.b;e.width=b+'px';e.left=kopfOrt.links+'px';e.bottom=(kopfOrt.h-kopfOrt.oben+4)+'px';e.setProperty('--zipfel',Math.max(24,Math.min(b-24,kopfOrt.x-kopfOrt.links))+'px')}else e.cssText=''}
-let bw=0,bh=0;function ordnen(){if(!brett)return;const w=innerWidth,h=Math.max(innerHeight,document.documentElement.clientHeight);/* Tastatur auf Tablets: nicht neu anordnen, wenn nur die Höhe schrumpft */
- const tippt=/INPUT/.test((document.activeElement||{}).tagName||'')&&!MAUS;if(w===bw&&(h===bh||tippt))return;bw=w;bh=h;const o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben')),hoch=w<1024,rand=(w-Math.min(w>=1400?780:680,w-484))/2,ra=22;brett.anordnen(w,h,{hoch,oben:o,rand});
- if(hoch){kopfOrt=null;brett.eselAn(w/2,o+3,o-(w<=600?10:24),w*.36)}else{const b=Math.min(rand-ra-14,300),c=w-ra-(rand-ra)/2,k=brett.eselAn(c,h-ra-10,Math.min(h*.47,430),b);kopfOrt={x:k.x,oben:k.oben,h,b:Math.min(b,270),links:c-Math.min(b,270)/2}}blase()}
+/* Holz selbst gemalt: ruhige Spielfläche und dunkler Tisch */
+function holz(b,h,o){const c=document.createElement('canvas');c.width=b;c.height=h;const x=c.getContext('2d');let z=o.z;const R=(a=0,b=1)=>a+(b-a)*((z=z*16807%2147483647)/2147483647),n=o.n,H=h/n;for(let i=0;i<n;i++){const l=o.l+R(-o.d,o.d);x.fillStyle=`hsl(${o.f+R(-2,2)} ${o.s}% ${l}%)`;x.fillRect(0,i*H,b,H+1);x.save();x.beginPath();x.rect(0,i*H,b,H);x.clip();for(let k=0;k<o.m;k++){const y=i*H+R(0,H),a=R(3,14),f=R(.002,.006),p=R(0,6),x0=R(-.2,.9)*b,x1=x0+R(.15,.7)*b;x.strokeStyle=R()<.6?`rgba(${o.k},${R(.03,.10)*o.g})`:`rgba(255,240,205,${R(.03,.09)*o.g})`;x.lineWidth=R(1,4);x.beginPath();for(let q=x0;q<=x1;q+=24)x.lineTo(q,y+Math.sin(q*f+p)*a*.35);x.stroke()}x.restore();x.fillStyle=`rgba(${o.k},${o.fuge})`;x.fillRect(0,i*H-1.5,b,3);x.fillStyle=`rgba(255,240,205,${o.fuge*.5})`;x.fillRect(0,i*H+1.5,b,1.5);const s=R(.1,.9)*b;x.fillStyle=`rgba(${o.k},${o.fuge})`;x.fillRect(s,i*H,2.5,H)}
+ if(o.rand){const g=x.createRadialGradient(b/2,h/2,h*.25,b/2,h/2,b*.62);g.addColorStop(0,'rgba(255,236,190,.20)');g.addColorStop(.55,'rgba(255,236,190,0)');g.addColorStop(1,'rgba(70,30,8,.42)');x.fillStyle=g;x.fillRect(0,0,b,h)}return c}
+const FELD=holz(2048,1100,{z:77,n:7,f:34,s:46,l:66,d:1.6,m:46,k:'92,48,16',g:1,fuge:.20,rand:true}),TISCH=holz(1024,1024,{z:31,n:5,f:18,s:44,l:16,d:2.4,m:60,k:'0,0,0',g:2.4,fuge:.7});
+document.documentElement.style.setProperty('--holz',`url(${holz(900,1200,{z:5,n:9,f:34,s:46,l:66,d:1.6,m:30,k:'92,48,16',g:1,fuge:.20}).toDataURL('image/jpeg',.82)})`);
+let breit=false,masse=null;
+/* Den Text so breit wie möglich zwischen die Nischen setzen */
+function passt(){if(!breit||!masse)return;const ue=document.body.dataset.view==='ueben',e=ue?$('#ausgabe'):$('#auswahl'),{L,T,R,B,cw,ch,kn,kx,mw}=masse,iw=R-L,le=$('.leiste'),sa=$('#sagt'),innen=iw-2*cw-44;
+ le.style.cssText=`left:${L+cw+22}px;width:${innen}px;top:${T+10}px`;sa.style.cssText=`left:${L+cw+26}px;width:${innen-8}px;bottom:${bh-B+10}px`;
+ const o0=T+(ue?72:14),u0=B-sa.offsetHeight-22,ein=x=>x>=cw?0:x>=kx*cw?ch*(kn+(1-kn)*(cw-x)/((1-kx)*cw)):ch,max=Math.min(iw-2*(mw+34),1040);let W=max,H=0,a,b;
+ const alt=e.scrollTop;for(;;W-=22){W=Math.max(W,innen);e.style.width=W+'px';e.style.maxHeight='none';H=e.scrollHeight;const x=(iw-W)/2-16,n=x<cw?ein(x)+16:0;a=Math.max(o0,T+n);b=Math.min(u0,B-n);if(H<=b-a||W<=innen)break}
+ const m=(T+B)/2+(ue?-6:-8),t=Math.max(a,Math.min(b-H,m-H/2));e.style.left=(L+iw/2-W/2)+'px';e.style.top=t+'px';e.style.maxHeight=(b-t+4)+'px';e.classList.toggle('rollt',H>b-a+4);e.scrollTop=alt}
+let ps=0;const bald=()=>{if(!ps){ps=1;queueMicrotask(()=>{ps=0;passt()})}};
+new MutationObserver(bald).observe($('#app'),{subtree:true,childList:true,attributes:true,attributeFilter:['hidden','open']});
+const blase=bald;
+let bw=0,bh=0;function ordnen(){const w=innerWidth,h=Math.max(innerHeight,document.documentElement.clientHeight);/* Tastatur auf Tablets: nicht neu anordnen, wenn nur die Höhe schrumpft */
+ const tippt=/INPUT/.test((document.activeElement||{}).tagName||'')&&!MAUS;if(w===bw&&(h===bh||tippt))return;bw=w;bh=h;const hoch=w<1024||h<560;document.body.classList.toggle('breit',!hoch&&!!brett);breit=!hoch&&!!brett;for(const q of['#ausgabe','#auswahl','#sagt','.leiste'])$(q).style.cssText='';if(!brett)return;
+ const o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben'));brett.anordnen(w,h,{hoch,oben:o});masse=brett.masse;
+ if(hoch)brett.eselAn(w/2,o-9,o-(w<=600?16:36),w*.34);else{const n=masse;brett.eselAn(n.R-n.cw*.50,n.B-2,n.ch*1.05,n.cw*1.10)}passt()}
 function welt(){farbeSetzen();document.body.toggleAttribute('data-nacht',S.s===3);if(brett)brett.jahr(S.s-1)}
-function farbeSetzen(){const f=THI[S.th][2];document.documentElement.style.setProperty('--thema',f);if(brett)brett.steine(S.th==='A'?'#ee5a3a':f)}
-function brettStart(){try{brett=window.BRETT=new Spielbrett.Brett($('#brett'),{pfad:'',ruhig:REDUCE,klick:spielen})}catch(e){document.documentElement.classList.add('ohne3d');return}
+function farbeSetzen(){const f=THI[S.th][2];document.documentElement.style.setProperty('--thema',f);if(brett)brett.steine(S.th==='A'?'#a3281a':f)}
+function brettStart(){try{brett=window.BRETT=new Spielbrett.Brett($('#brett'),{holz:FELD,tisch:TISCH,pfad:'',ruhig:REDUCE,klick:spielen})}catch(e){document.documentElement.classList.add('ohne3d');return}
  brett.jahr(S.s-1,true);ordnen();farbeSetzen();addEventListener('resize',ordnen);document.addEventListener('visibilitychange',()=>brett.wach());$('#brett').classList.add('da');
  $('#brett').addEventListener('webglcontextlost',e=>{e.preventDefault();brett.aus=true;$('#brett').classList.remove('da')});
  $('#bBlatt').addEventListener('click',()=>{brett.aus=true});$('#bZu').addEventListener('click',()=>{brett.aus=false;brett.wach();ordnen()});
@@ -791,7 +855,7 @@ function lesen(i){
    if(t.typ==='sci')m.push([v,p&&eq(p,vorz(t.ans))?'r':'f'],[x,ex===ea?'r':'f']);else if(t.typ!=='wahl')m.push([v||x,'f'])}}
  r.felder=m;return r;
 }
-function sicht(e){const r=e.getBoundingClientRect();if(r.bottom>innerHeight-16)scrollBy({top:r.bottom-innerHeight+30,behavior:REDUCE?'auto':'smooth'})}
+function sicht(e){warte(()=>e.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'nearest'}),30)}
 function marken(i){$$(`#t${i} .f,#t${i} input.r`).forEach(e=>e.classList.remove('f','r'))}
 function pruefen(i){
  const st=S.st[i],r=lesen(i),card=$('#t'+i),t=S.tasks[i];if(card.classList.contains('ok')||sperr)return;marken(i);
@@ -818,7 +882,7 @@ function hilfe(i){
  $('#h'+i).innerHTML=hilfeHtml(t,st.hilfe);if(st.hilfe>=3)$$(`#h${i} .tippz`)[2].insertAdjacentHTML('beforeend',sprungbild(t));
  const hb=$('#hb'+i);
  if(st.hilfe>=4){hb.hidden=true;if(st.status==='offen'){st.status='zeig';S.folge=0;marken(i);fbSet(i,'info','Hier ist die Lösung. Du kannst es trotzdem noch einmal eintragen.');const w=$('#we'+i);w.hidden=false;w.textContent=naechste()<0?'Zur Abrechnung':'Nächste Aufgabe';nummern()}}else hb.textContent=HLAB[st.hilfe];
- const l=$('#h'+i).lastElementChild;if(l&&l.getBoundingClientRect().bottom>innerHeight)l.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'nearest'});
+ const l=$('#h'+i).lastElementChild;if(l)sicht(l);
 }
 $('#liste').addEventListener('submit',e=>{e.preventDefault();pruefen(+e.target.dataset.i)});
 $('#liste').addEventListener('input',e=>{const f=e.target.closest('.feld');if(f)e.target.classList.remove('f','r')});
