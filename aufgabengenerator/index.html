@@ -12,140 +12,209 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://lufic0or.github.io/Unterrichtsinhalte-Mathe-9.-Klasse-M/aufgabengenerator/titelbild.png">
+<meta name="theme-color" content="#ffd83d">
 <style>
-:root{color-scheme:light;--blau:#1d62c9;--dunkel:#134a9d;--ink:#10214a;--rot:#c62222;--gruen:#0a7444;--gelb:#ffe14d;--hell:#e8f1ff;--stein:#dfeafb;--wasser:#8fc0ff;--rund:ui-rounded,"Arial Rounded MT Bold","Avenir Next","Segoe UI","Trebuchet MS",system-ui,sans-serif}
+@font-face{font-family:Rubik;src:url(rubik.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:Rubik;src:url(rubik-ext.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA,U+1E00-1E9F}
+:root{color-scheme:light;--sonne:#ffd83d;--strahl:#ffe26c;--ink:#10214a;--blau:#1d62c9;--tief:#164fa3;--nacht:#0f3b80;--bank:#f28a2b;--bankk:#d9701a;--rot:#c9282d;--knopf:#e5484d;--gruen:#0a7a4a;--hell:#e8f1ff;--leise:#4a5a82;--rund:Rubik,"Segoe UI",system-ui,sans-serif;--feder:cubic-bezier(.3,1.7,.5,1)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font:18px/1.5 "Avenir Next","Segoe UI","Trebuchet MS",system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact;background-color:#1d62c9;background-image:radial-gradient(rgba(255,255,255,.09) 2px,transparent 2.5px),linear-gradient(180deg,#2674e0 0,#1d62c9 420px,#1a58b6 100%);background-size:30px 30px,auto;background-attachment:scroll}
-h1,h2,h3,button,.chip,.nr,.badge{font-family:var(--rund)}
-.deko{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.deko span{position:absolute;color:rgba(255,255,255,.11);font:800 clamp(44px,9vw,120px)/1 var(--rund);user-select:none}
-.deko sup{font-size:.55em}
-.wrap{position:relative;z-index:1;max-width:900px;margin:auto;padding:0 16px}
-.back{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;text-decoration:none;font:700 16px var(--rund);background:rgba(255,255,255,.16);border-radius:99px;padding:8px 16px 8px 10px;min-height:44px}
-.back:hover{background:rgba(255,255,255,.28)}
-.back svg,.zur svg{width:22px;height:22px;flex:none}
-.hero{margin-top:14px;position:relative;color:#fff;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;gap:6px 14px;padding-top:6px}
-.hero h1{font-size:clamp(34px,7.4vw,60px);line-height:1;margin:8px 0 12px;text-shadow:0 3px 0 rgba(0,0,0,.12)}
-.badge{display:inline-block;background:var(--gelb);color:var(--ink);font-weight:800;border-radius:14px;padding:6px 16px;font-size:clamp(15px,2.6vw,20px);box-shadow:0 3px 0 #c9a800;transform:rotate(-1.2deg)}
-.formel{margin:16px 0 8px;font:800 clamp(24px,5vw,38px)/1.1 var(--rund)}.formel sup{color:var(--gelb)}
-.hero svg.szene{width:100%;height:auto;display:block;margin-bottom:-1px}
-.bob{animation:bob 2.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-4px)}}
-.card{background:#fff;border-radius:22px;padding:clamp(16px,3.5vw,28px);margin:16px 0;box-shadow:0 6px 0 rgba(8,34,92,.28)}
-h2{font-size:clamp(22px,4vw,28px);line-height:1.15;margin:0 0 4px;color:var(--blau)}
-.lead{margin:0 0 10px;color:#4a5a82;font-size:16px}
-h3{font-size:18px;margin:20px 0 10px;display:flex;align-items:center;gap:10px;color:var(--ink)}
-h3 .st{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gelb);color:var(--ink);font-size:16px;box-shadow:0 2px 0 #c9a800;flex:none}
-button,input,select{font:inherit}
-button{cursor:pointer;-webkit-tap-highlight-color:transparent}
-:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{border:3px solid #cfe0f7;background:#fff;color:var(--blau);font-weight:800;font-size:20px;border-radius:99px;min-width:60px;min-height:52px;padding:6px 20px;line-height:1.1;box-shadow:0 3px 0 #cfe0f7}
-.chip[aria-pressed=true]{background:var(--blau);color:#fff;border-color:var(--blau);box-shadow:0 3px 0 var(--dunkel)}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px}
-.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:#fff;border:3px solid #cfe0f7;border-radius:20px;padding:12px 14px 12px;min-height:128px;color:var(--ink);box-shadow:0 4px 0 #cfe0f7;transition:transform .12s,box-shadow .12s}
-.tile:hover{transform:translateY(-2px)}
-.tile[aria-pressed=true]{border-color:var(--blau);background:var(--hell);box-shadow:0 4px 0 var(--blau)}
-.tile[aria-pressed=true]::after{content:"✓";position:absolute;top:8px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--blau);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
-.tile .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--tc,#dbe9ff);font:800 17px/1 var(--rund);color:var(--ink);flex:none}
-.tile .ic svg{width:34px;height:34px}.tile .ic sup{font-size:.62em}
-.tile b{font:800 18px/1.15 var(--rund)}
-.tile small{display:block;font-size:14px;line-height:1.25;color:#4a5a82}
-.stufen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.stufen .tile{min-height:120px;align-items:center;text-align:center}
-.stufen .tile svg.tr{width:62px;height:42px}
-.stufen .tile b{font-size:17px}
-.btn{border:0;background:var(--blau);color:#fff;font-weight:800;font-size:17px;border-radius:14px;padding:10px 22px;min-height:50px;box-shadow:0 4px 0 var(--dunkel);transition:transform .08s,box-shadow .08s;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn:hover{filter:brightness(1.07)}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--dunkel)}
-.btn.gelb{background:var(--gelb);color:var(--ink);box-shadow:0 4px 0 #c9a800}
-.btn.gelb:active{box-shadow:0 1px 0 #c9a800}
-.btn.hell{background:var(--hell);color:var(--blau);box-shadow:0 4px 0 #b9cdee}
-.btn.hell:active{box-shadow:0 1px 0 #b9cdee}
-.btn.gross{font-size:22px;min-height:64px;padding:12px 32px;border-radius:18px}
-.btn:disabled{background:#dbe5f5;color:#64739a;cursor:default;box-shadow:none;transform:none;filter:none}
-.btn svg{width:30px;height:32px}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
-.code{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-details.mini{margin-top:20px;border-top:2px dashed #cfe0f7;padding-top:12px}
-details.mini summary,.lehr summary{cursor:pointer;font:800 17px var(--rund);color:var(--blau);list-style:none;display:flex;align-items:center;gap:8px;min-height:46px}
-details summary::-webkit-details-marker{display:none}
-details summary::before{content:"▸";transition:transform .2s;display:inline-block}
-details[open]>summary::before{transform:rotate(90deg)}
-input[type=text]{border:3px solid #a9c8f3;border-radius:12px;padding:8px 12px;min-height:50px;background:#fff;color:var(--ink);font-size:20px}
-input[type=text]:focus{border-color:var(--blau);outline:none;box-shadow:0 0 0 3px #a9c8f3}
-.muted{color:#4a5a82;font-size:15px}
-#bWeiter{margin-top:14px}
-/* Übungsansicht */
-body[data-view=auswahl] #bar,body[data-view=auswahl] #liste,body[data-view=auswahl] #fin{display:none}
-body[data-view=ueben] #auswahl,body[data-view=ueben] #lehr,body[data-view=ueben] .hero,body[data-view=ueben] .back{display:none}
-#bar{position:sticky;top:0;z-index:5;background:linear-gradient(#1d62c9 82%,rgba(29,98,201,0));padding:10px 0 12px}
-.prog{background:#fff;border-radius:18px;padding:8px 14px 10px 8px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:end;box-shadow:0 4px 0 rgba(8,34,92,.28)}
-.zur{border:0;background:var(--hell);color:var(--blau);border-radius:50%;width:48px;height:48px;display:grid;place-items:center;box-shadow:0 3px 0 #b9cdee;align-self:center}
-.zur:active{transform:translateY(2px);box-shadow:0 1px 0 #b9cdee}
-.weg{position:relative;height:50px;margin-top:2px}
-.weg .spur{position:absolute;left:0;right:0;bottom:2px;height:14px;border-radius:99px;background:var(--hell);overflow:hidden}
-.weg .spur i{display:block;height:100%;width:calc(var(--p,0)*100%);background:linear-gradient(90deg,#27b26c,#0a7444);border-radius:99px;transition:width .5s}
-.weg .eselW{position:absolute;bottom:8px;left:calc((100% - 56px)*var(--p,0));width:56px;height:46px;transition:left .5s cubic-bezier(.3,1.4,.5,1)}
-.weg .ziel{position:absolute;right:0;bottom:12px;width:20px;height:28px}
-.zaehl{font:800 18px var(--rund);color:var(--blau);align-self:center;text-align:right;line-height:1.1}
-.zaehl small{display:block;font:600 13px/1.2 system-ui;color:#4a5a82}
-.task{position:relative;background:#fff;border-radius:22px;padding:clamp(16px,3.5vw,26px);margin:20px 0;border:4px solid transparent;box-shadow:0 6px 0 rgba(8,34,92,.28);--ak:var(--blau);--tint:var(--hell)}
-.task.th-G{--ak:#b25000;--tint:#ffe9d2}.task.th-K{--ak:#0b7a66;--tint:#d8f3ec}.task.th-V{--ak:#6a3fc1;--tint:#ece2ff}.task.th-S{--ak:#0a7444;--tint:#d9f3e5}.task.th-F{--ak:#b81f45;--tint:#ffdde4}
-.task.ok{border-color:var(--gruen)}.task.zeig{border-color:#a9c8f3}
-.task.ok::after{content:"geschafft ✓";position:absolute;top:-13px;right:16px;background:var(--gruen);color:#fff;font:800 14px var(--rund);border-radius:99px;padding:3px 14px;transform:rotate(3deg);box-shadow:0 2px 0 #06512f}
-.head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.nr{width:42px;height:42px;border-radius:50%;background:var(--ak);color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center;flex:none;box-shadow:0 3px 0 rgba(0,0,0,.2)}
-.task.ok .nr{background:var(--gruen)}
-.tag{font:800 14px var(--rund);color:var(--ak);background:var(--tint);border-radius:99px;padding:4px 14px}
-.q{font-size:20px;margin:6px 0 12px}
-.q .n{white-space:nowrap}sup{font-size:.68em;line-height:0}
-.heft{display:block;margin:12px 0;padding:12px 16px 12px 22px;border:2px solid #d9d2a6;border-left:6px solid #e46a6a;border-radius:6px 14px 14px 6px;background-color:#fffef5;background-image:linear-gradient(#d3e3f6 1px,transparent 1px),linear-gradient(90deg,#d3e3f6 1px,transparent 1px);background-size:22px 22px;font:600 22px/1.6 "Bradley Hand","Segoe Print","Comic Sans MS","Chalkboard SE",var(--rund);color:#14307a;transform:rotate(-.4deg)}
-.heft b{font-family:var(--rund);font-size:15px;color:#7a5a00;margin-right:6px}
-.ans{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
-.ans input[type=text]{width:9.5em}.ans input.ex{width:3.6em;text-align:center}.ans input.vor{width:6.5em}
-.ans .op{font-size:22px;font-weight:700}.ans .pw{font-size:22px;font-weight:700;display:flex;align-items:center;gap:4px}
-.ans .ex-grp{display:flex;align-items:flex-start;gap:4px}
-.vz{border:3px solid var(--blau);background:#fff;color:var(--blau);width:48px;height:50px;border-radius:12px;font-size:26px;font-weight:800;line-height:1}
-.vz[aria-pressed=true]{background:var(--rot);border-color:var(--rot);color:#fff}
-.opts{display:flex;flex-direction:column;gap:10px;margin:2px 0 12px;counter-reset:o}
-.opt{counter-increment:o;display:flex;gap:12px;align-items:center;text-align:left;border:3px solid #cfe0f7;background:#fff;color:var(--ink);border-radius:16px;padding:10px 16px 10px 10px;font-size:19px;line-height:1.3;min-height:54px;box-shadow:0 3px 0 #cfe0f7}
-.opt::before{content:counter(o,upper-alpha);flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--ak);display:grid;place-items:center;font:800 16px var(--rund)}
-.opt[aria-pressed=true]{border-color:var(--ak);background:var(--tint);font-weight:700;box-shadow:0 3px 0 var(--ak)}
-.opt[aria-pressed=true]::before{background:var(--ak);color:#fff}
-.opt:disabled{opacity:1;cursor:default}
-.fb{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:center;margin:14px 0 0;padding:8px 16px 8px 10px;border-radius:16px;font-weight:700;line-height:1.35}
-.fb svg{width:38px;height:41px}
-.fb.gut{background:#d9f3e5;color:#075f37}.fb.schlecht{background:#ffe7e3;color:#a11d12}.fb.info{background:var(--hell);color:var(--dunkel)}
-.fb:empty,.hilfen:empty{display:none}
-.hilfen{margin-top:12px;display:grid;gap:10px}
-.bubble{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;align-items:start;background:var(--gelb);border-radius:18px;padding:12px 16px;animation:pop .35s}
-.bubble svg{width:54px;height:58px}.bubble .bt{display:block;font:800 15px var(--rund)}
-.bubble.weg2{background:var(--hell)}.bubble.sol{background:#d9f3e5}
-.bubble ol{margin:4px 0 0;padding-left:20px}.bubble ol li{margin:2px 0}
-@keyframes pop{from{transform:scale(.94);opacity:0}}
-.hbtn{margin-top:12px}
-.konf{position:absolute;left:34px;top:34px;width:0;height:0;pointer-events:none;z-index:2}
-.kf{position:absolute;width:10px;height:10px;border-radius:3px;background:var(--c);animation:kf .95s ease-out forwards}
-@keyframes kf{from{transform:translate(0,0) rotate(0);opacity:1}to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
-.fin{background:#fff;border-radius:24px;padding:22px 20px 26px;text-align:center;margin:22px 0;box-shadow:0 6px 0 rgba(8,34,92,.28)}
-.fin .grossE{width:min(240px,60%);height:auto;display:block;margin:0 auto -4px}
-.fin .sterne{display:flex;justify-content:center;gap:6px;margin:6px 0 4px}
-.fin .sterne svg{width:52px;height:52px;fill:#e1e8f5}.fin .sterne svg.an{fill:#ffc61a;stroke:#e29e00;stroke-width:1;animation:pop .5s backwards}
-.fin .sterne svg:nth-child(2){animation-delay:.15s!important}.fin .sterne svg:nth-child(3){animation-delay:.3s!important}
-.fin .big{font:800 clamp(26px,5vw,38px)/1.1 var(--rund);color:var(--blau);margin:6px 0}
-.lehr summary{font-size:19px}
-.lehr p{margin:6px 0 4px;color:#33466f}
-.opts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px 24px;margin-top:12px}
-.opts2 label{display:flex;gap:10px;align-items:center;min-height:40px}.opts2 input{width:22px;height:22px}
-.opts2 select{border:3px solid #a9c8f3;border-radius:12px;padding:8px;min-height:46px;background:#fff;color:var(--ink)}
-.fussS{position:relative;z-index:1;margin-top:34px;background:var(--wasser);color:var(--ink)}
-.fussS svg{display:block;width:100%;height:auto;margin-top:-1px}
-.fussS p{margin:0;padding:6px 16px 28px;text-align:center;font-size:14px}
-#vorschau{display:none}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;color:var(--ink);font:400 18px/1.5 var(--rund);background:var(--sonne);overflow-x:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+sup{font-size:.66em;line-height:0}
+.strahlen{position:fixed;z-index:0;left:var(--sx,50%);top:var(--sy,70px);width:300vmax;height:300vmax;margin:-150vmax 0 0 -150vmax;pointer-events:none;background:repeating-conic-gradient(var(--strahl) 0 7.5deg,var(--sonne) 7.5deg 15deg);transform:rotate(var(--dreh,0deg));transition:transform 1.4s cubic-bezier(.15,.8,.2,1)}
+body[data-view=auswahl]{--sx:calc(50% + min(300px,28vw));--sy:120px}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+#app{position:relative;z-index:1;flex:1;display:flex;flex-direction:column}
+.breit{width:min(940px,100% - 28px);margin-inline:auto}
+
+/* ---------- Maschine ---------- */
+.kopfz{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 20px;padding-top:26px}
+h1{margin:0;font-weight:800;font-size:clamp(34px,7.2vw,66px);line-height:.98;letter-spacing:-.025em}
+.kopfz p{margin:12px 0 26px;font-size:clamp(17px,2.3vw,21px);line-height:1.35;max-width:27em}
+.eselbox{position:relative;width:230px;height:172px;margin-right:clamp(0px,5vw,60px);clip-path:inset(-90px -40px 0 -40px);align-self:end}
+.eselbox svg{position:absolute;left:0;bottom:-46px;width:100%;overflow:visible}
+.esel{transition:transform .45s var(--feder)}
+.esel .ohr{transition:transform .4s var(--feder);transform-box:view-box}
+.esel .ohr.l{transform-origin:68px 76px}.esel .ohr.r{transform-origin:112px 76px}
+.esel .a2,.esel .a3{opacity:0}
+.esel .pup{transition:transform .25s}
+.esel .lid{animation:lid 5.5s infinite}
+@keyframes lid{0%,95%,100%{opacity:0}96%,98.5%{opacity:1}}
+[data-mood=froh] .esel{transform:translateY(-15px) rotate(-3deg)}
+[data-mood=froh] .ohr.l{transform:rotate(-10deg)}[data-mood=froh] .ohr.r{transform:rotate(10deg)}
+[data-mood=froh] .a1,[data-mood=ups] .a1{opacity:0}[data-mood=froh] .a2,[data-mood=ups] .a3{opacity:1}
+[data-mood=ups] .esel{transform:translateY(13px)}
+[data-mood=ups] .ohr.l{transform:rotate(-62deg)}[data-mood=ups] .ohr.r{transform:rotate(62deg)}
+[data-mood=froh] .lid,[data-mood=ups] .lid{animation:none;opacity:0}
+[data-mood=denkt] .pup{transform:translate(4px,-5px)}[data-mood=denkt] .ohr.r{transform:rotate(24deg)}
+.deckel{position:relative;height:34px;margin:0 -12px;border-radius:17px;background:var(--tief);z-index:2}
+.pfoten{position:absolute;right:calc(clamp(0px,5vw,60px) + 12px);top:-16px;width:230px;height:42px;pointer-events:none}
+.leib{position:relative;background:var(--blau);color:#fff;margin:-17px 0 0;padding:42px clamp(14px,3vw,30px) 30px;border-radius:0 0 26px 26px}
+.kurbel{position:absolute;left:100%;top:54px;width:86px;height:150px;overflow:visible}
+.kurbel .arm{transform-origin:14px 96px;transform:rotate(var(--kurbel,0deg));transition:transform .8s cubic-bezier(.4,0,.2,1)}
+@media(max-width:1130px){.kurbel{display:none}}
+h2.sek{margin:26px 0 12px;font-weight:700;font-size:21px;line-height:1.2}
+h2.sek:first-child{margin-top:0}
+.themen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.zettel{display:flex;flex-direction:column;text-align:left;padding:0;border:0;border-radius:12px;background:#fff;color:var(--ink);overflow:hidden;min-height:138px;transition:transform .22s var(--feder),box-shadow .2s}
+.zettel i{display:block;height:15px;background:var(--fa)}
+.themen .th-P i{background:var(--ink)}.themen .th-A i{background:linear-gradient(90deg,#f28a2b 25%,#0fa968 0 50%,#6a3fc1 0 75%,#e5484d 0)}
+.zettel .prob{display:grid;place-items:center;flex:1;padding:10px 8px 2px;font-weight:700;font-size:clamp(21px,2.9vw,29px);line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.zettel .prob svg{width:52px;height:44px}
+.zettel b{display:block;padding:4px 12px 12px;font-weight:600;font-size:16px;line-height:1.2;text-align:center;color:var(--fa)}
+.zettel[aria-pressed=true]{transform:rotate(-2.2deg) scale(1.045);box-shadow:0 0 0 5px var(--sonne),0 10px 0 5px var(--nacht)}
+.glas{position:relative;border-radius:16px;background:var(--tief);display:grid;place-items:center;overflow:hidden}
+.glas svg{width:100%;height:100%;max-height:150px;display:block}
+.rad{transform:rotate(calc(var(--w0,0)*1deg + var(--ang,0)*var(--v)*1deg));transition:transform var(--dauer,.9s) cubic-bezier(.2,.75,.25,1)}
+.regler{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:0 28px}
+.segm{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--tief);border-radius:16px;padding:6px}
+.segm button{border:0;background:none;color:#fff;border-radius:11px;min-height:62px;padding:6px 4px;font-weight:600;font-size:18px;line-height:1.15;transition:background .15s}
+.segm small{display:block;font-weight:400;font-size:15px}
+.segm button[aria-pressed=true]{background:var(--sonne);color:var(--ink)}
+.start{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:28px}
+.btn{border:0;border-radius:14px;min-height:52px;padding:10px 22px;font-weight:600;font-size:18px;line-height:1.2;background:var(--blau);color:#fff;box-shadow:0 5px 0 var(--nacht);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--nacht)}
+.btn.gelb{background:var(--sonne);color:var(--ink);box-shadow:0 5px 0 #b88f00}.btn.gelb:active{box-shadow:0 1px 0 #b88f00}
+.btn.hell{background:var(--hell);color:var(--tief);box-shadow:0 5px 0 #b4c9ea}.btn.hell:active{box-shadow:0 1px 0 #b4c9ea}
+.btn.gross{font-size:25px;font-weight:700;min-height:72px;padding:12px 44px;border-radius:18px;flex:2 1 300px}
+.btn.gut{background:var(--gruen);box-shadow:0 5px 0 #065232}
+
+/* ---------- Werkbank ---------- */
+.bank{position:relative;z-index:0;background:var(--bank);border-top:12px solid var(--bankk);margin-top:-14px;padding:34px 0 26px;flex:1}
+body[data-view=ueben] .bank{flex:none;margin-top:46px;padding:14px 0 18px}
+.fach{border-bottom:2px solid var(--bankk)}
+.fach summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:58px;font-weight:600;font-size:19px}
+.fach summary::-webkit-details-marker{display:none}
+.fach summary::before{content:"";width:11px;height:11px;border:solid var(--ink);border-width:0 3.5px 3.5px 0;transform:rotate(-45deg);transition:transform .2s;margin-right:4px}
+.fach[open]>summary::before{transform:rotate(45deg)}
+.fach>div{padding:2px 0 22px;max-width:46em}
+.fach p{margin:0 0 12px;line-height:1.45}
+.reihe{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.opts2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:6px 24px;margin-bottom:16px}
+.opts2 label{display:flex;gap:10px;align-items:center;min-height:44px}.opts2 input{width:23px;height:23px;accent-color:var(--tief);flex:none}
+.opts2 select{border:3px solid var(--ink);border-radius:11px;padding:6px 8px;min-height:46px;background:#fff}
+.fussn{margin:20px 0 0;font-size:15px;line-height:1.4}
+input[type=text]{border:3px solid #7f97c4;border-radius:12px;padding:6px 12px;min-height:56px;background:#fff;color:var(--ink);font-weight:500;font-size:23px;transition:border-color .15s,background .15s}
+input[type=text]:focus{border-color:var(--blau);outline:none;box-shadow:0 0 0 4px #b9d3fb}
+
+/* ---------- Üben ---------- */
+body[data-view=auswahl] #ueben,body[data-view=ueben] #auswahl,body[data-view=ueben] .fach{display:none}
+#ueben{width:min(800px,100% - 28px);margin-inline:auto;padding-top:20px;flex:1}
+#ueben .eselbox{width:176px;height:104px;margin:0 auto}
+#ueben .eselbox svg{bottom:-34px}
+#ueben .deckel{height:26px}
+#ueben .pfoten{right:auto;left:50%;margin-left:-88px;width:176px;top:-12px;height:32px}
+.klein{position:relative;z-index:3;background:var(--blau);color:#fff;margin:-13px 0 0;padding:25px 14px 30px;border-radius:0 0 22px 22px}
+.kz{display:grid;grid-template-columns:auto 150px minmax(0,1fr) auto;gap:14px;align-items:center}
+.zur{border:0;width:52px;height:52px;border-radius:14px;background:var(--tief);color:#fff;display:grid;place-items:center}
+.zur svg{width:26px;height:26px}
+.klein .glas{height:60px;border-radius:12px}
+.anz{line-height:1.2;font-size:15px}.anz b{display:block;font-size:21px;font-weight:700}
+.folge{justify-self:end;background:var(--sonne);color:var(--ink);font-weight:700;font-size:17px;line-height:1;border-radius:10px;padding:10px 12px;white-space:nowrap}
+.folge.neu{animation:plopp .5s var(--feder)}
+@keyframes plopp{from{transform:scale(.4) rotate(-12deg)}}
+.lampen{display:flex;gap:4px;margin:12px 0 0;padding:0;list-style:none}
+.lampen li{flex:1 1 0;max-width:72px}
+.lampen button{width:100%;height:44px;border:0;background:none;padding:0;display:grid;place-items:center;color:#fff}
+.lampen span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:16px;line-height:1;background:var(--nacht);transition:background .25s,box-shadow .25s}
+.lampen .da span{box-shadow:0 0 0 3px var(--blau),0 0 0 6px #fff}
+.lampen .ok span{background:#4be08f;color:#05301c;box-shadow:0 0 16px 3px #4be08fb0}
+.lampen .ok.da span{box-shadow:0 0 0 3px var(--blau),0 0 0 6px #fff,0 0 18px 8px #4be08f90}
+.lampen .zeig span{background:#ffd83d;color:var(--ink)}
+.lampen .rot span{background:#ff6b63;color:#3b0505;box-shadow:0 0 18px 6px #ff6b63}
+.schlitz{position:absolute;left:18px;right:18px;bottom:9px;height:13px;border-radius:7px;background:#08244f}
+.ausgabe{position:relative;z-index:4;margin:-15px 30px 0;overflow:hidden;padding:0 12px 26px}
+.papier{position:relative;background:#fff;padding:0 clamp(16px,3.6vw,32px) 34px;--ak:var(--blau);--tint:var(--hell);filter:drop-shadow(0 7px 0 rgba(120,80,0,.22));clip-path:none}
+.papier::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:11px;background:conic-gradient(from -45deg at 50% 100%,#fff 90deg,transparent 0) 0 0/22px 11px repeat-x;transform:none}
+.papier.druckt{animation:druck .8s linear}
+@keyframes druck{0%{transform:translateY(-100%)}18%,23%{transform:translateY(-74%)}42%,47%{transform:translateY(-46%)}68%,73%{transform:translateY(-18%)}100%{transform:none}}
+.papier.weg{animation:weg .28s ease-in forwards}
+@keyframes weg{to{transform:translateY(40px) rotate(5deg);opacity:0}}
+.papier.nein{animation:nein .42s}
+@keyframes nein{20%{transform:translateX(-10px) rotate(-.6deg)}40%{transform:translateX(9px) rotate(.5deg)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.ruckelt{animation:ruckel .42s}
+@keyframes ruckel{15%{transform:translate(-3px,1px)}30%{transform:translate(3px,-2px)}45%{transform:translate(-3px,-1px)}60%{transform:translate(2px,1px)}80%{transform:translate(-1px,0)}}
+.th-P,.th-A{--ak:#1d62c9;--tint:#e3eeff}.th-G{--ak:#b04e00;--tint:#ffe9d2}.th-K{--ak:#0b7564;--tint:#d8f3ec}.th-V{--ak:#6a3fc1;--tint:#ece2ff}.th-S{--ak:#0a7444;--tint:#d9f3e5}.th-F{--ak:#b81f45;--tint:#ffdde4}
+.streif{display:flex;align-items:center;gap:12px;margin:0 calc(-1*clamp(16px,3.6vw,32px)) 20px;padding:18px clamp(16px,3.6vw,32px) 9px;background:var(--ak);color:#fff;font-weight:600;font-size:17px;line-height:1.25}
+.q{font-size:clamp(20px,2.7vw,24px);line-height:1.42;margin:0 0 18px;max-width:30em}
+.papier.ok .q,.papier.ok .streif{padding-right:118px}.papier.ok .streif{padding-right:20px}
+.q .n,.n{white-space:nowrap}
+.heft{display:block;margin:14px 0;padding:12px 16px 12px 20px;border-left:6px solid #e46a6a;background:#fffdf0 linear-gradient(#cfe0f5 1px,transparent 1px) 0 0/22px 22px;background-image:linear-gradient(#cfe0f5 1px,transparent 1px),linear-gradient(90deg,#cfe0f5 1px,transparent 1px);font-weight:500;color:#14307a}
+.heft b{font-weight:600}
+.ans{display:flex;flex-wrap:wrap;gap:12px 10px;align-items:center}
+.ans input[type=text]{width:10em}.ans input[type=text].ex{width:3.5em;text-align:center}.ans input[type=text].vor{width:5.6em}
+.ans .op,.ans .pw{font-size:26px;font-weight:600;line-height:1}
+.ans .grp{display:flex;gap:10px;align-items:center}
+.ans .ex-grp{display:flex;gap:5px;align-self:flex-start;transform:translateY(-10px);margin-left:-5px}
+.ans .ex-grp input[type=text],.vz{min-height:48px;height:48px;font-size:20px}
+.vz{border:3px solid var(--blau);background:#fff;color:var(--blau);width:48px;border-radius:12px;font-weight:700;line-height:1;padding:0}
+.vz[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+input.r,input.r:disabled{border-color:var(--gruen);background:#e2f8ec;color:#065232;opacity:1;-webkit-text-fill-color:#065232}
+input.f{border-color:var(--rot);background:#fff0ef;animation:wackel .4s}
+input.leer{border-color:#c98a00;background:#fff8dc}
+@keyframes wackel{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.vz:disabled{opacity:1}
+.opts{display:flex;flex-direction:column;gap:10px;width:100%;counter-reset:o;margin-bottom:6px}
+.opt{counter-increment:o;display:flex;gap:14px;align-items:center;text-align:left;border:3px solid #c3d4ee;background:#fff;border-radius:13px;padding:8px 16px 8px 9px;font-size:19px;line-height:1.3;min-height:58px;transition:border-color .15s,background .15s}
+.opt::before{content:counter(o,upper-alpha);flex:none;width:36px;height:36px;border-radius:9px;background:var(--tint);color:var(--ak);display:grid;place-items:center;font-weight:700;font-size:18px}
+.opt[aria-pressed=true]{border-color:var(--ak);background:var(--tint)}.opt[aria-pressed=true]::before{background:var(--ak);color:#fff}
+.opt:disabled{color:var(--ink);cursor:default}
+.opt.f{border-color:var(--rot)!important;background:#fff0ef!important;animation:wackel .4s}.opt.f::before{background:var(--rot)!important;color:#fff}
+.opt.r{border-color:var(--gruen)!important;background:#e2f8ec!important}.opt.r::before{background:var(--gruen)!important;color:#fff}
+.knopfz{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.fb{margin:18px 0 0;font-weight:600;font-size:19px;line-height:1.35}
+.fb:empty{display:none}
+.fb.gut{color:var(--gruen)}.fb.schlecht{color:var(--rot)}.fb.info{color:var(--tief)}
+.stempel{position:absolute;right:16px;top:66px;width:116px;height:116px;color:var(--gruen);transform:rotate(-14deg);pointer-events:none;mix-blend-mode:multiply}
+.stempel.neu{animation:stempel .34s cubic-bezier(.5,0,.9,.5)}
+@keyframes stempel{0%{transform:scale(2.7) rotate(8deg);opacity:0}55%{opacity:1}100%{transform:scale(1) rotate(-14deg)}}
+.papier.dotz{animation:dotz .26s .32s}
+@keyframes dotz{35%{transform:translateY(5px) rotate(-.5deg)}}
+.hilfen{display:grid;gap:12px}.hilfen:not(:empty){margin-top:20px}
+.bubble{display:grid;grid-template-columns:50px minmax(0,1fr);gap:14px;background:#fff0a8;border-radius:14px;padding:14px 16px}
+.bubble:last-child{animation:auf .3s var(--feder)}
+@keyframes auf{from{transform:scale(.93);opacity:0}}
+.bubble svg.k{width:50px;height:54px}
+.bubble b.bt{display:block;font-weight:700}
+.bubble.weg2{background:var(--hell)}.bubble.sol{background:#d9f5e6}
+.bubble ol{margin:4px 0 0;padding-left:22px}.bubble li{margin:4px 0}
+.sprung{margin:20px 0 0;padding:14px 16px 12px;background:#f0f5ff;border-radius:14px}
+.sprung svg{display:block;max-width:100%;height:auto;overflow:visible}
+.sprung p{margin:6px 0 0;font-size:17px;line-height:1.35}
+.sprung .bog{fill:none;stroke:var(--knopf);stroke-width:3;stroke-linecap:round;stroke-dasharray:50;animation:bog .22s backwards;animation-delay:calc(var(--i)*.17s + .5s)}
+@keyframes bog{from{stroke-dashoffset:50}to{stroke-dashoffset:0}}
+.sprung .zk{animation:zeig .15s backwards;animation-delay:calc(var(--i)*.17s + .62s)}
+@keyframes zeig{from{opacity:0}}
+/* Abschluss */
+.fin{text-align:center;padding-top:44px}
+.sterne{display:flex;justify-content:center;gap:10px}
+.sterne svg{width:78px;height:78px;fill:#dfe6f2}
+.sterne svg.an{fill:#ffc61a;stroke:#b88400;stroke-width:.8;animation:stern .5s backwards var(--feder);animation-delay:calc(var(--i)*.22s + .7s)}
+@keyframes stern{from{transform:scale(0) rotate(-120deg)}}
+.fin .gr{font-weight:800;font-size:clamp(30px,5.4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:16px 0 6px}
+.fin p{margin:0 auto 4px;max-width:30em}
+.fin .knopfz{justify-content:center;margin-top:26px}
+@media(max-width:760px){.themen{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.regler{grid-template-columns:1fr}.regler>div+div{margin-top:24px}.regler h2.sek{margin-top:0}.regler{margin-top:26px}.zettel{min-height:112px}.zettel .prob{font-size:25px}}
+@media(min-width:761px){.regler{margin-top:28px}.regler h2.sek{margin-top:0}}
+@media(max-width:620px){
+body[data-view=auswahl]{--sx:calc(100% - 115px);--sy:215px}
+.kopfz{grid-template-columns:1fr;padding-top:18px}.kopfz p{margin:10px 0 0}.kopfz .eselbox{width:190px;height:122px;margin:0 6px 0 auto}.kopfz .eselbox svg{bottom:-38px}#auswahl .pfoten{width:190px;right:18px;height:35px;top:-13px}
+.deckel{margin:0 -6px}.segm button{font-size:17px}
+#ueben{width:calc(100% - 16px)}#ueben .deckel{margin:0}.klein{padding:23px 10px 28px}
+.kz{grid-template-columns:auto minmax(0,72px) auto auto;gap:9px;justify-content:start}.folge{justify-self:start}.anz{white-space:nowrap;min-width:max-content}.folge{min-width:max-content}.zur{width:48px;height:48px}.klein .glas{height:50px}.anz b{font-size:17px}.anz{font-size:13px}.folge{font-size:14px;padding:8px 7px}.ans{gap:12px 6px}.ans input[type=text].vor{width:4.3em;font-size:21px;padding:6px 9px}.ans .ex-grp input[type=text].ex{width:2.8em;padding:4px}.vz{width:42px}.ans .grp{gap:6px}.ans .op,.ans .pw{font-size:23px}.ans .ex-grp{margin-left:-2px}
+.lampen{gap:0}.lampen span{width:28px;height:28px;font-size:14px}.ausgabe{margin:-15px 8px 0}
+.stempel{width:92px;height:92px;right:8px;top:62px}.papier.ok .q{padding-right:84px}
+.ans .btn,.knopfz .btn{flex:1 1 auto}.sterne svg{width:62px;height:62px}}
+@media(max-width:385px){.klein .glas{display:none}.kz{grid-template-columns:auto auto auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- Arbeitsblatt (Bildschirm und Druck) ---------- */
+#vorschau{display:none;position:relative;z-index:2;background:var(--bank);padding:10px 14px 30px}
 #vorschau.an{display:block}
+#seiten{font-family:"Avenir Next","Segoe UI","Trebuchet MS",system-ui,sans-serif}
 .vtop{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .seite{background:#fff;border-radius:6px;padding:12mm;margin:0 auto 18px;max-width:210mm;box-shadow:0 2px 12px #0004}
 /* Arbeitsblatt: nur Aufgaben (Bildschirm und Druck) */
@@ -161,37 +230,16 @@ body[data-view=ueben] #auswahl,body[data-view=ueben] #lehr,body[data-view=ueben]
 .bl .hk b.t{font-size:11pt;display:block}.bl .hk p{margin:3px 0}
 .bl .fuss{font-size:9pt;color:#333;margin-top:8mm;display:flex;justify-content:space-between;gap:10px}
 .bl.lo .a{display:block;margin:0 0 3mm;font-size:11pt}.bl.lo .ans2{font-weight:700;margin-top:1mm}.bl.lo .wg{font-size:10pt;color:#222;margin-top:1mm}
-@media(max-width:700px){.hero{grid-template-columns:1fr}.hero svg.szene{max-width:520px;margin:0 auto}}
-@media(max-width:560px){.stufen{grid-template-columns:1fr}.stufen .tile{flex-direction:row;text-align:left;min-height:84px;gap:14px}.ans input[type=text]{width:8em}.prog{grid-template-columns:auto minmax(0,1fr)}.zaehl{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 @media print{
 @page{size:A4;margin:14mm}
-body{background:#fff!important;background-image:none!important;font-size:12pt}
-.deko,.fussS{display:none!important}
-.wrap>*:not(#vorschau){display:none!important}
-#vorschau{display:block!important}.vtop{display:none!important}
+html,body{display:block;background:#fff!important;font:12pt/1.4 var(--rund)}
+#app,.strahlen,#fx{display:none!important}
+#vorschau{display:block!important;background:#fff;padding:0}.vtop{display:none!important}
 .seite{box-shadow:none;border-radius:0;padding:0;margin:0;max-width:none}
 .blatt{break-after:page}.blatt:last-child{break-after:auto}
 }
 </style></head><body data-view="auswahl">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-<symbol id="esel" viewBox="0 0 150 125">
-<path d="M22 56C10 60 9 74 12 84" fill="none" stroke="#a86f40" stroke-width="5" stroke-linecap="round"/><path d="M12 80c6 4 6 14 0 20c-6-6-7-14 0-20z" fill="#4a2f22"/>
-<g fill="#99633a"><path d="M40 78h11v36h-11zM86 78h11v36h-11z"/></g>
-<path d="M22 62C22 48 34 43 48 45C62 48 74 47 84 42L98 60C100 78 94 86 84 87H40C28 87 22 78 22 62z" fill="#c58a55"/>
-<path d="M36 87C46 78 74 78 88 86C86 87 85 87 84 87z" fill="#f2dcc0"/>
-<path d="M27 76h12v38h-12zM75 76h12v38h-12z" fill="#c58a55"/>
-<g fill="#4a2f22"><path d="M26 109h14v8q0 3-3 3h-8q-3 0-3-3zM74 109h14v8q0 3-3 3h-8q-3 0-3-3zM39 109h13v8q0 3-3 3h-7q-3 0-3-3zM85 109h13v8q0 3-3 3h-7q-3 0-3-3z"/></g>
-<path d="M76 52C80 38 86 28 96 22L116 40C110 50 104 60 98 68C90 70 80 64 76 52z" fill="#c58a55"/>
-<path d="M95 20C84 26 77 36 73 49L80 51C83 40 90 31 99 25z" fill="#4a2f22"/>
-<path d="M97 26C88 14 84 4 88 1C94 0 104 10 107 22z" fill="#99633a"/>
-<path d="M95 23C98 16 110 14 119 21L137 36C143 42 142 53 134 56C126 59 118 54 111 48C101 45 93 34 95 23z" fill="#c58a55"/>
-<path d="M124 30L137 36C143 42 142 53 134 56C127 58 121 55 117 51C117 42 119 35 124 30z" fill="#f2dcc0"/>
-<path d="M104 24C101 10 104 -1 109 0C116 2 117 14 114 24z" fill="#c58a55"/><path d="M107 21C105 12 107 4 109 5C112 7 113 15 111 21z" fill="#f0b69a"/>
-<circle cx="114" cy="31" r="7" fill="#fff" stroke="#10214a" stroke-width="2.4"/><circle cx="115.500" cy="31.500" r="2.600" fill="#10214a"/><path d="M107 30L98 27" stroke="#10214a" stroke-width="2.4"/>
-<circle cx="134" cy="42" r="2" fill="#4a2f22"/><path d="M137 50C133 53 128 52 125 49" fill="none" stroke="#4a2f22" stroke-width="2.2" stroke-linecap="round"/>
-<path d="M75 54C82 62 91 66 101 64L99 72C89 74 78 69 72 61z" fill="#ffe14d"/><path d="M84 66L97 71L87 86z" fill="#f2c81d"/>
-</symbol>
 <symbol id="kopf" viewBox="0 0 120 130">
 <path d="M40 46C22 34 14 12 22 4C34 2 50 20 54 40z" fill="#c58a55"/><path d="M40 38C29 29 23 15 26 11C34 13 44 26 47 37z" fill="#f0b69a"/>
 <path d="M80 46C98 34 106 12 98 4C86 2 70 20 66 40z" fill="#c58a55"/><path d="M80 38C91 29 97 15 94 11C86 13 76 26 73 37z" fill="#f0b69a"/>
@@ -204,64 +252,64 @@ body{background:#fff!important;background-image:none!important;font-size:12pt}
 <path d="M46 100Q60 110 74 100" fill="none" stroke="#4a2f22" stroke-width="3.500" stroke-linecap="round"/>
 <path d="M34 114Q60 124 86 114L92 124Q60 136 28 124z" fill="#ffe14d"/>
 </symbol>
-
 </defs></svg>
-<div class="deko" aria-hidden="true"><span style="left:3%;top:30%;transform:rotate(-8deg)">10<sup>3</sup></span><span style="right:4%;top:52%;transform:rotate(6deg)">10<sup>−6</sup></span><span style="left:8%;top:76%;transform:rotate(5deg)">·10</span><span style="right:12%;top:86%;transform:rotate(-5deg)">10<sup>9</sup></span></div>
-<div class="wrap">
-<header class="hero">
- <div><h1>Aufgaben&shy;generator</h1><span class="badge">Zehnerpotenzen üben mit dem Esel</span><p class="formel">10<sup>4</sup> = 10 000</p></div>
- <svg class="szene" viewBox="0 -72 580 222" aria-hidden="true"><path d="M0 60Q290 24 580 60V150H0z" fill="#dfeafb"/><path d="M0 60Q290 24 580 60" fill="none" stroke="#fff" stroke-width="9"/><path d="M70 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M190 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M310 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M430 150V108a42 42 0 0 1 84 0V150z" fill="#1d62c9"/><path d="M20 72h26M150 64h30M172 82h22M272 62h34M392 64h28M300 80h18M540 74h24M416 84h18" stroke="#b9cbe8" stroke-width="3"/><path d="M0 138q29-9 58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0V150H0z" fill="#8fc0ff"/><g class="bob"><use href="#esel" x="215" y="-73" width="142" height="118.3"/></g></svg>
-</header>
-
-<section class="card" id="auswahl" aria-labelledby="hs">
- <h2 id="hs">Was möchtest du üben?</h2>
- <p class="lead">Such dir ein Thema und ein Niveau aus. Der Esel hilft dir mit Tipps, wenn du nicht weiterkommst.</p>
- <h3><span class="st">1</span>Thema</h3>
- <div class="tiles" id="cThema" role="group" aria-label="Thema"></div>
- <h3><span class="st">2</span>Niveau</h3>
- <div class="stufen" id="cStufe" role="group" aria-label="Niveau"></div>
- <h3><span class="st">3</span>Wie viele Aufgaben?</h3>
- <div class="chips" id="cAnz" role="group" aria-label="Anzahl"></div>
- <div class="row"><button class="btn gelb gross" id="bNeu"><svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg>Los geht’s!</button><button class="btn hell" id="bWeiter" hidden>Weiter mit meinen Aufgaben</button></div>
- <details class="mini"><summary>Du hast einen Code?</summary>
-  <form class="code" id="fCode" style="margin-top:8px"><input type="text" id="iCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. G2-08-K7M2Q" aria-label="Aufgabencode"><button class="btn hell" type="submit">Code laden</button></form>
-  <p class="muted">Mit dem gleichen Code bekommen alle genau die gleichen Aufgaben, zum Beispiel wie auf dem Arbeitsblatt.</p>
- </details>
-</section>
-
-<div id="bar" hidden><div class="prog">
- <button class="zur" id="bZurueck" type="button" aria-label="Zurück zur Auswahl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6l-6 6 6 6M8.5 12H20" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
- <div class="weg" aria-hidden="true"><div class="spur"><i></i></div><svg class="eselW" viewBox="0 0 150 125"><use href="#esel"/></svg><svg class="ziel" viewBox="0 0 20 28"><path d="M3 2v25" stroke="#134a9d" stroke-width="3" stroke-linecap="round"/><path d="M4 3h14l-4 5 4 5H4z" fill="#ffc61a" stroke="#e29e00" stroke-width="1"/></svg></div>
- <div class="zaehl"><span id="pDone">0</span> von <span id="pAll">0</span><small id="pCode"></small></div>
-</div></div>
-<main id="liste" aria-live="off"></main>
-<section class="fin" id="fin" hidden>
- <svg class="grossE" viewBox="0 0 150 125" aria-hidden="true"><use href="#esel"/></svg>
- <div class="sterne" id="finSt" aria-hidden="true"></div>
- <p class="big" id="finT"></p><p id="finS"></p>
- <div class="row" style="justify-content:center"><button class="btn gelb" id="bNeu2">Neue Aufgaben</button><button class="btn hell" id="bGleich">Gleiche Aufgaben nochmal</button><button class="btn hell" id="bAuswahl">Zur Auswahl</button></div>
-</section>
-
-<details class="card lehr" id="lehr">
- <summary>Für Lehrkräfte: Arbeitsblatt zum Ausdrucken</summary>
- <p>Erzeugt ein Blatt nur mit den Aufgaben für Schülerinnen und Schüler ohne iPad. Bearbeitet wird im Heft. Thema und Niveau nimmst du von oben, mit dem Code auf dem Blatt laden alle die gleichen Aufgaben auch am iPad.</p>
- <div class="opts2">
-  <label>Niveau <select id="oNiv"><option value="eins">nur das gewählte Niveau</option><option value="drei">alle drei Niveaus (A, B, C)</option></select></label>
-  <label><input type="checkbox" id="oLoes" checked> Lösungsblatt anhängen</label>
-  <label><input type="checkbox" id="oHilf"> Hilfe-Ecke mit Tipps drucken</label>
-  <label><input type="checkbox" id="oSeed" checked> gleiche Aufgaben wie am Bildschirm</label>
-  <label><input type="checkbox" id="oCode" checked> Code in der Fußzeile</label>
+<div class="strahlen" aria-hidden="true"></div>
+<div id="app">
+<section id="auswahl" aria-labelledby="hs">
+ <div class="breit">
+  <header class="kopfz"><div><h1 id="hs">Aufgaben&shy;generator</h1><p>Immer neue Aufgaben zu Zehnerpotenzen. Stell die Maschine ein und lass dir Aufgaben drucken.</p></div><div class="eselbox" data-esel></div></header>
+  <div class="maschine">
+   <div class="deckel" aria-hidden="true"><svg class="pfoten" viewBox="0 0 180 33" data-pfoten></svg></div>
+   <div class="leib">
+    <h2 class="sek" id="h1t">Thema</h2>
+    <div class="themen" id="cThema" role="group" aria-labelledby="h1t"></div>
+    <div class="regler"><div><h2 class="sek" id="h2t">Niveau</h2><div class="segm" id="cStufe" role="group" aria-labelledby="h2t"></div></div>
+    <div><h2 class="sek" id="h3t">Anzahl</h2><div class="segm" id="cAnz" role="group" aria-labelledby="h3t"></div></div></div>
+    <div class="start"><button class="btn gelb gross" id="bNeu">Los geht’s!</button><button class="btn hell" id="bWeiter" hidden>Weiter mit meinen Aufgaben</button></div>
+    <svg class="kurbel" viewBox="0 0 86 150" aria-hidden="true"><rect x="0" y="82" width="14" height="28" rx="4" fill="#0f3b80"/><g class="arm"><path d="M10 96H56V34" fill="none" stroke="#10214a" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/><circle cx="56" cy="24" r="21" fill="#e5484d"/><circle cx="49" cy="17" r="6" fill="#fff" opacity=".45"/></g></svg>
+   </div>
+  </div>
  </div>
- <div class="row"><button class="btn" id="bBlatt">Arbeitsblatt erstellen</button></div>
-</details>
-
+</section>
+<section id="ueben" aria-label="Aufgaben">
+ <div class="eselbox" data-esel></div>
+ <div id="masch">
+  <div class="deckel" aria-hidden="true"><svg class="pfoten" viewBox="0 0 180 33" data-pfoten></svg></div>
+  <div class="klein"><div class="kz">
+   <button class="zur" id="bZurueck" type="button" aria-label="Zurück zur Auswahl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 5l-7 7 7 7M7 12h13" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+   <div class="glas" id="gKlein" aria-hidden="true"></div>
+   <div class="anz"><b id="pTxt"></b><span id="pCode"></span></div>
+   <span class="folge" id="folge" hidden></span></div>
+   <ol class="lampen" id="lampen"></ol>
+   <div class="schlitz" aria-hidden="true"></div>
+  </div>
+ </div>
+ <main class="ausgabe" id="ausgabe"><div id="liste"></div><section class="papier fin" id="fin" hidden tabindex="-1">
+  <div class="sterne" id="finSt" aria-hidden="true"></div><p class="gr" id="finT"></p><p id="finS"></p>
+  <div class="knopfz"><button class="btn gelb" id="bNeu2">Neue Aufgaben</button><button class="btn hell" id="bGleich">Gleiche Aufgaben nochmal</button><button class="btn hell" id="bAuswahl">Zur Auswahl</button></div>
+ </section></main>
+</section>
+<footer class="bank"><div class="breit">
+ <details class="fach"><summary>Du hast einen Code?</summary><div>
+  <p>Mit dem gleichen Code bekommen alle genau die gleichen Aufgaben, zum Beispiel wie auf dem Arbeitsblatt.</p>
+  <form class="reihe" id="fCode"><input type="text" id="iCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="z. B. G2-08-K7M2Q" aria-label="Aufgabencode"><button class="btn" type="submit">Code laden</button></form></div></details>
+ <details class="fach" id="lehr"><summary>Für Lehrkräfte: Arbeitsblatt zum Ausdrucken</summary><div>
+  <p>Erzeugt ein Blatt nur mit den Aufgaben für Schülerinnen und Schüler ohne iPad. Bearbeitet wird im Heft. Thema und Niveau nimmst du von oben, mit dem Code auf dem Blatt laden alle die gleichen Aufgaben auch am iPad.</p>
+  <div class="opts2">
+   <label>Niveau <select id="oNiv"><option value="eins">nur das gewählte Niveau</option><option value="drei">alle drei Niveaus (A, B, C)</option></select></label>
+   <label><input type="checkbox" id="oLoes" checked> Lösungsblatt anhängen</label>
+   <label><input type="checkbox" id="oHilf"> Hilfe-Ecke mit Tipps drucken</label>
+   <label><input type="checkbox" id="oSeed" checked> gleiche Aufgaben wie am Bildschirm</label>
+   <label><input type="checkbox" id="oCode" checked> Code in der Fußzeile</label>
+  </div><button class="btn" id="bBlatt">Arbeitsblatt erstellen</button></div></details>
+ <p class="fussn">Mathe M9, Zehnerpotenzen. Die Aufgaben entstehen auf deinem Gerät, es werden keine Daten gespeichert.</p>
+</div></footer>
+</div>
 <section id="vorschau" aria-label="Druckvorschau">
- <div class="vtop"><b>Vorschau Arbeitsblatt</b><span class="row" style="margin:0"><button class="btn" id="bDruck">Drucken oder als PDF speichern</button><button class="btn hell" id="bZu">Schließen</button></span></div>
+ <div class="vtop"><b>Vorschau Arbeitsblatt</b><span class="reihe"><button class="btn" id="bDruck">Drucken oder als PDF speichern</button><button class="btn hell" id="bZu">Schließen</button></span></div>
  <div id="seiten"></div>
 </section>
-</div>
-<div class="fussS"><svg viewBox="0 0 580 110" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path d="M0 40Q290 6 580 40V110H0z" fill="#dfeafb"/><path d="M0 40Q290 6 580 40" fill="none" stroke="#fff" stroke-width="9"/><path d="M70 110V76a42 42 0 0 1 84 0V110z M190 110V76a42 42 0 0 1 84 0V110z M310 110V76a42 42 0 0 1 84 0V110z M430 110V76a42 42 0 0 1 84 0V110z" fill="#1d62c9"/><path d="M20 52h26M150 44h30M272 42h34M392 44h28M540 54h24" stroke="#b9cbe8" stroke-width="3"/><path d="M0 98q29-9 58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0t58 0V110H0z" fill="#8fc0ff"/></svg><p>Mathe M9 · Zehnerpotenzen · Die Aufgaben entstehen auf deinem Gerät, es werden keine Daten gespeichert.</p></div>
-
+<canvas id="fx" aria-hidden="true"></canvas>
 <script>
 'use strict';
 /* ===== Zufall mit Startwert: gleicher Code = gleiche Aufgaben ===== */
@@ -576,54 +624,115 @@ function genF(R,s){
 
 /* ===== Oberfläche ===== */
 if(typeof document!=='undefined'){
-const $=s=>document.querySelector(s);
-const S={th:'A',s:2,n:8,seed:'',tasks:[],st:[]};
-const KOPF='<svg viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg>';
-const REDUCE=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-const SVG_MIX='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="15" cy="15" r="9" fill="#1d62c9"/><circle cx="26" cy="15" r="9" fill="#ffb020" opacity=".85"/><circle cx="20" cy="26" r="9" fill="#18a05e" opacity=".85"/></svg>';
-const SVG_PLANET='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9.5" fill="#18a05e"/><circle cx="16.5" cy="16.5" r="2.6" fill="#fff" opacity=".5"/><ellipse cx="20" cy="20" rx="17" ry="5.5" fill="none" stroke="#0a7444" stroke-width="2.6" transform="rotate(-20 20 20)"/></svg>';
-const SVG_LUPE='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="17" cy="17" r="10" fill="#fff" stroke="#b81f45" stroke-width="4"/><path d="M25 25l10 10" stroke="#b81f45" stroke-width="5" stroke-linecap="round"/><path d="M12 16a6 6 0 0 1 5-5" stroke="#b81f45" stroke-width="2" fill="none" opacity=".5" stroke-linecap="round"/></svg>';
-const THI={
- A:{t:'Gemischt',s:'Von allem etwas',c:'#fff0a8',ic:SVG_MIX},
- P:{t:'Zehnerpotenzen',s:'Nullen zählen, 10ⁿ lesen',c:'#dbe9ff',ic:'<span>10<sup>n</sup></span>'},
- G:{t:'Große Zahlen',s:'Das Komma springt nach links',c:'#ffe3c2',ic:'<span>10<sup>6</sup></span>'},
- K:{t:'Kleine Zahlen',s:'Das Komma springt nach rechts',c:'#cdf0e6',ic:'<span>10<sup>−6</sup></span>'},
- V:{t:'Vorsilben',s:'Kilo, Mega, Milli und Co.',c:'#e6dbff',ic:'<span>k·M</span>'},
- S:{t:'Sachaufgaben',s:'Planeten, Mikroskop, Speicher',c:'#d3f1e0',ic:SVG_PLANET},
- F:{t:'Fehler finden',s:'Wo steckt der Fehler?',c:'#ffd6de',ic:SVG_LUPE}
-};
-function stairs(l){const f=i=>i<=l?['#1d62c9','#1d62c9'][0]:'#cfe0f7';return`<svg class="tr" viewBox="0 0 62 42" aria-hidden="true"><rect x="2" y="26" width="16" height="14" rx="3" fill="${f(1)}"/><rect x="23" y="14" width="16" height="26" rx="3" fill="${f(2)}"/><rect x="44" y="2" width="16" height="38" rx="3" fill="${f(3)}"/></svg>`}
-function tiles(el,items,cur,on,cls){el.innerHTML='';items.forEach(([v,html])=>{const b=document.createElement('button');b.type='button';b.className=cls;b.setAttribute('aria-pressed',String(v===cur));b.innerHTML=html;b.onclick=()=>on(v);el.appendChild(b)})}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const S=window.S={th:'A',s:2,n:8,seed:'',tasks:[],st:[],cur:0,folge:0};
+const KOPF='<svg class="k" viewBox="0 0 120 130" aria-hidden="true"><use href="#kopf"/></svg>';
+const REDUCE=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const MAUS=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
+const warte=(f,ms)=>setTimeout(f,REDUCE?0:ms);
+
+/* ----- Zahnräder: gleiche Zahngröße, darum greifen sie wirklich ineinander ----- */
+const MOD=5.6;
+function radPfad(n){const r=n*MOD/2,a=r+MOD*.86,f=r-MOD*1.05,p=2*Math.PI/n;let d='';for(let i=0;i<n;i++)for(const[t,q]of[[-.3,f],[-.17,a],[.17,a],[.3,f]]){const w=(i+t)*p;d+=(d?'L':'M')+(Math.cos(w)*q).toFixed(2)+' '+(Math.sin(w)*q).toFixed(2)}
+ const l=f*.36;return d+`ZM${l} 0A${l} ${l} 0 1 0 ${-l} 0A${l} ${l} 0 1 0 ${l} 0Z`}
+/* Räder: [Zähne, Farbe, Richtung zum Nachbarn in Grad] */
+function getriebe(L,vb){let x=0,y=0,w0=0,v=1,h='';L.forEach(([n,c,phi],i)=>{if(i){const m=L[i-1][0],p=phi*Math.PI/180,D=(n+m)*MOD/2;x+=Math.cos(p)*D;y+=Math.sin(p)*D;const fa=(phi-w0)/(360/m);w0=phi+180-(.5-fa)*(360/n);v*=-m/n}
+  h+=`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><path class="rad" style="--w0:${(w0%360).toFixed(2)};--v:${v.toFixed(4)}" fill-rule="evenodd" fill="${c}" d="${radPfad(n)}"/></g>`});
+ return`<svg viewBox="${vb}" aria-hidden="true">${h}</svg>`}
+const RAEDER_GROSS=getriebe([[14,'#ffd83d'],[10,'#fff',-22],[8,'#f28a2b',48]],'-52 -62 204 116');
+const RAEDER_KLEIN=getriebe([[9,'#ffd83d'],[12,'#fff',14],[8,'#f28a2b',-20],[11,'#7fb0ff',22],[8,'#ffd83d',-24]],'-26 -28 250 82');
+let ang=0;function dreh(g,s){ang+=g;const r=document.documentElement.style;r.setProperty('--dauer',(s||.9)+'s');r.setProperty('--ang',ang)}
+
+/* ----- Der Esel in der Maschine ----- */
+const ESEL=`<svg viewBox="0 0 180 200" aria-hidden="true"><g class="esel">
+<g class="ohr l"><path d="M60 78C36 62 20 30 30 18C48 14 72 40 78 70z" fill="#c58a55"/><path d="M61 68C45 55 34 34 37 27C48 29 64 48 69 66z" fill="#f0b69a"/></g>
+<g class="ohr r"><path d="M120 78C144 62 160 30 150 18C132 14 108 40 102 70z" fill="#c58a55"/><path d="M119 68C135 55 146 34 143 27C132 29 116 48 111 66z" fill="#f0b69a"/></g>
+<path d="M50 98C50 70 66 58 90 58C114 58 130 70 130 98C130 128 122 172 90 172C58 172 50 128 50 98z" fill="#c58a55"/>
+<path d="M75 62C72 45 84 39 90 48C96 36 109 45 105 62C101 76 93 71 90 86C86 73 78 77 75 62z" fill="#4a2f22"/>
+<path d="M46 146C46 125 66 119 90 119C114 119 134 125 134 146C134 169 113 181 90 181C67 181 46 169 46 146z" fill="#f2dcc0"/>
+<g fill="#fff" stroke="#10214a" stroke-width="4.6"><circle cx="69" cy="100" r="17"/><circle cx="111" cy="100" r="17"/></g><path d="M86 98Q90 94 94 98" fill="none" stroke="#10214a" stroke-width="4.6"/>
+<g class="a1"><g class="pup" fill="#10214a"><circle cx="70.500" cy="102" r="6"/><circle cx="109.500" cy="102" r="6"/></g><g class="lid" fill="#c58a55"><circle cx="69" cy="100" r="14.800"/><circle cx="111" cy="100" r="14.800"/></g></g>
+<g class="a2" fill="none" stroke="#10214a" stroke-width="5" stroke-linecap="round"><path d="M61 104Q69 92 77 104M103 104Q111 92 119 104"/></g>
+<g class="a3"><g fill="#10214a"><circle cx="72" cy="105" r="4.600"/><circle cx="108" cy="105" r="4.600"/></g><path d="M52 80L77 72M128 80L103 72" stroke="#4a2f22" stroke-width="5.500" stroke-linecap="round"/></g>
+<ellipse cx="74" cy="138" rx="4.500" ry="6" fill="#4a2f22"/><ellipse cx="106" cy="138" rx="4.500" ry="6" fill="#4a2f22"/>
+<path d="M70 157Q90 172 110 157" fill="none" stroke="#4a2f22" stroke-width="5" stroke-linecap="round"/></g></svg>`;
+$$('[data-esel]').forEach(e=>e.innerHTML=ESEL);
+$$('[data-pfoten]').forEach(e=>e.innerHTML=[14,126].map(x=>`<path d="M${x} 14a14 14 0 0 1 14-14h12a14 14 0 0 1 14 14v5h-40z" fill="#c58a55"/><path d="M${x} 18h40v7a8 8 0 0 1-8 8h-24a8 8 0 0 1-8-8z" fill="#4a2f22"/>`).join(''));
+let mt;function mood(m,ms){clearTimeout(mt);document.body.dataset.mood=m||'';if(ms)mt=setTimeout(()=>{document.body.dataset.mood=''},ms)}
+
+/* ----- Teilchen: Zahnräder, Zahlen, Dampf ----- */
+const cv=$('#fx'),cx=cv.getContext('2d');let teil=[],lauf=0,letzte=0;
+const P_RAD=typeof Path2D==='function'?[8,10,12].map(n=>new Path2D(radPfad(n))):[];
+const ZAHLEN=['10³','10⁶','10⁰','10⁻³','·10','10⁹'];
+const BUNT=['#1d62c9','#e5484d','#0fa968','#ffffff','#f28a2b','#10214a'];
+function fxGroesse(){const d=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0)}
+function fxLauf(t){const dt=Math.min(.04,(t-letzte)/1000||.016);letzte=t;cx.clearRect(0,0,innerWidth,innerHeight);
+ teil=teil.filter(p=>(p.l+=dt)<p.max&&p.y<innerHeight+60);
+ for(const p of teil){if(p.l<0)continue;const q=p.l/p.max;p.vy+=p.g*dt;p.vx*=1-p.b*dt;p.vy*=1-p.b*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.w+=p.vw*dt;cx.save();cx.translate(p.x,p.y);
+  if(p.art==='dampf'){cx.globalAlpha=(1-q)*.85;cx.fillStyle=p.c;cx.beginPath();cx.arc(0,0,p.r*(.45+q*1.6),0,7);cx.fill()}
+  else{cx.globalAlpha=q>.75?(1-q)*4:1;cx.rotate(p.w);cx.fillStyle=p.c;
+   if(p.art==='rad'){cx.scale(p.r,p.r);cx.fill(P_RAD[p.i],'evenodd')}
+   else if(p.art==='zahl'){cx.font=`800 ${p.r}px Rubik,sans-serif`;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(p.t,0,0)}
+   else{cx.scale(1,Math.cos(p.l*p.k));cx.fillRect(-p.r/2,-p.r/4,p.r,p.r/2)}}
+  cx.restore()}
+ if(teil.length)lauf=requestAnimationFrame(fxLauf);else{lauf=0;cx.clearRect(0,0,innerWidth,innerHeight)}}
+function fxStart(){if(!lauf){fxGroesse();letzte=performance.now();lauf=requestAnimationFrame(fxLauf)}}
+addEventListener('resize',()=>{if(lauf)fxGroesse()});
+const zf=(a,b)=>a+Math.random()*(b-a);
+function regen(x,y,n,kraft,spaet=0){if(REDUCE)return;for(let i=0;i<n;i++){const a=zf(-Math.PI*.95,-Math.PI*.05),v=zf(.45,1)*kraft,z=Math.random();
+  teil.push({art:z<.34?'rad':z<.6?'zahl':'papier',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:1150,b:.9,w:zf(0,6),vw:zf(-7,7),l:-spaet-Math.random()*.07,max:zf(1.3,2.1),r:z<.34?zf(.34,.62):z<.6?zf(17,27):zf(10,17),c:BUNT[i%BUNT.length],i:i%3,t:ZAHLEN[i%ZAHLEN.length],k:zf(6,14)})}fxStart()}
+function dampf(){if(REDUCE)return;const r=$('#masch').getBoundingClientRect();for(const s of[-1,1])for(let i=0;i<9;i++)
+  teil.push({art:'dampf',x:s<0?r.left+34:r.right-34,y:Math.max(24,r.top+4),vx:s*zf(8,46),vy:-zf(50,150),g:-20,b:1.1,w:0,vw:0,l:-i*.045,max:zf(.7,1.25),r:zf(12,23),c:i%3?'#ffffff':'#d5dfef'});fxStart()}
+function nochmal(el,k){el.classList.remove(k);void el.offsetWidth;el.classList.add(k)}
+
+/* ----- Auswahl ----- */
+const LUPE='<svg viewBox="0 0 52 44" aria-hidden="true"><circle cx="21" cy="18" r="13" fill="none" stroke="#b81f45" stroke-width="5.500"/><path d="M31 28l12 12" stroke="#b81f45" stroke-width="7" stroke-linecap="round"/><path d="M16 13l10 10M26 13l-10 10" stroke="#10214a" stroke-width="3.500" stroke-linecap="round"/></svg>';
+const PLANET='<svg viewBox="0 0 52 44" aria-hidden="true"><circle cx="26" cy="22" r="13" fill="#0fa968"/><path d="M14 17q12 5 24 1M14 27q12 4 24-1" stroke="#0a7444" stroke-width="3" fill="none"/><path d="M12.500 25.500C3 32 2 37 12 35.500C24 34 46 21 49 13C51 7 44 8 37.500 13" fill="none" stroke="#10214a" stroke-width="4" stroke-linecap="round"/></svg>';
+const THI={A:['Gemischt','<span><span style="color:#b04e00">10</span><sup style="color:#0b7564">n</sup> <span style="color:#6a3fc1">?</span></span>'],P:['Zehnerpotenzen','<span>10<sup>4</sup></span>'],G:['Große Zahlen','<span>3 · 10<sup>6</sup></span>'],K:['Kleine Zahlen','<span>0,002</span>'],V:['Vorsilben','<span>km, mg</span>'],S:['Sachaufgaben',PLANET],F:['Fehler finden',LUPE]};
+function wahl(el,items,cur,on,cls){el.innerHTML='';items.forEach(([v,h,k])=>{const b=document.createElement('button');b.type='button';b.className=(cls||'')+(k?' '+k:'');b.setAttribute('aria-pressed',String(v===cur));b.innerHTML=h;b.onclick=()=>{on(v);[...el.querySelectorAll('button')].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));dreh(80);mood('denkt',900)};el.appendChild(b)})}
 function setup(){
- tiles($('#cThema'),['A','P','G','K','V','S','F'].map(k=>[k,`<span class="ic" style="--tc:${THI[k].c}">${THI[k].ic}</span><b>${THI[k].t}</b><small>${THI[k].s}</small>`]),S.th,v=>{S.th=v;setup()},'tile');
- tiles($('#cStufe'),[1,2,3].map(k=>[k,`${stairs(k)}<span><b>Niveau ${k}</b><small>${STUFE_T[k]} ${STERN[k]}</small></span>`]),S.s,v=>{S.s=v;setup()},'tile');
- tiles($('#cAnz'),[5,8,10].map(k=>[k,String(k)]),S.n,v=>{S.n=v;setup()},'chip');
+ wahl($('#cThema'),['A','P','G','K','V','S','F'].map(k=>[k,`<i style="--fa:var(--ak)"></i><span class="prob">${THI[k][1]}</span><b style="--fa:var(--ak)">${THI[k][0]}</b>`,'th-'+k]),S.th,v=>S.th=v,'zettel');
+ $('#cThema').insertAdjacentHTML('beforeend',`<div class="glas" aria-hidden="true">${RAEDER_GROSS}</div>`);
+ wahl($('#cStufe'),[1,2,3].map(k=>[k,`Niveau ${k}<small>${STUFE_T[k]}</small>`]),S.s,v=>S.s=v);
+ wahl($('#cAnz'),[5,8,10].map(k=>[k,String(k)]),S.n,v=>S.n=v);
  $('#bWeiter').hidden=!S.tasks.length;
 }
-/* Ansichten und Zurück-Pfeil */
+$('#gKlein').innerHTML=RAEDER_KLEIN;
 function zeige(v,push){
- const war=document.body.dataset.view;document.body.dataset.view=v;
+ const war=document.body.dataset.view;document.body.dataset.view=v;mood('');
  if(v==='ueben'&&war!=='ueben'&&push){try{history.pushState({v:'ueben'},'')}catch(e){}}
  window.scrollTo(0,0);if(v==='auswahl')setup();
 }
 window.addEventListener('popstate',()=>{if(document.body.dataset.view==='ueben')zeige('auswahl')});
 function zurueck(){let ging=false;try{if(history.state&&history.state.v==='ueben'){history.back();ging=true}}catch(e){}if(!ging)zeige('auswahl')}
+
+/* ----- Aufgabenzettel ----- */
 function inputs(t,i){
- const eh=t.einheit?`<span class="op" style="font-weight:600">${t.einheit}</span>`:'';
+ const eh=t.einheit?`<span class="op" style="font-weight:500">${t.einheit}</span>`:'';
  const vz=`<button type="button" class="vz" data-act="vz" data-i="${i}" aria-pressed="false" aria-label="Vorzeichen der Hochzahl: plus">+</button>`;
  const ex=`<input type="text" class="ex" id="x${i}" inputmode="numeric" autocomplete="off" autocapitalize="off" aria-label="Hochzahl">`;
- if(t.typ==='sci')return`<input type="text" class="vor" id="v${i}" inputmode="decimal" autocomplete="off" aria-label="Vorzahl"><span class="op">·</span><span class="pw">10</span><span class="ex-grp">${vz}${ex}</span>${eh}`;
+ if(t.typ==='sci')return`<input type="text" class="vor" id="v${i}" inputmode="decimal" autocomplete="off" aria-label="Vorzahl"><span class="grp"><span class="op">·</span><span class="pw">10</span><span class="ex-grp">${vz}${ex}</span>${eh}</span>`;
  if(t.typ==='zahl')return`<input type="text" id="v${i}" inputmode="decimal" autocomplete="off" aria-label="Ergebnis">${eh}`;
- if(t.typ==='ganz')return t.pre?`<span class="pw">10</span><span class="ex-grp">${t.neg?vz:''}${ex}</span>`:`<input type="text" class="ex" id="x${i}" inputmode="numeric" autocomplete="off" aria-label="Anzahl">`;
- return`<div class="opts" style="width:100%">${t.opts.map((o,j)=>`<button type="button" class="opt" data-act="opt" data-i="${i}" data-j="${j}" aria-pressed="false">${o}</button>`).join('')}</div>`;
+ if(t.typ==='ganz')return t.pre?`<span class="grp"><span class="pw">10</span><span class="ex-grp">${t.neg?vz:''}${ex}</span></span>`:`<input type="text" class="ex" id="x${i}" inputmode="numeric" autocomplete="off" aria-label="Anzahl">`;
+ return`<div class="opts">${t.opts.map((o,j)=>`<button type="button" class="opt" data-act="opt" data-i="${i}" data-j="${j}" aria-pressed="false"><span>${o}</span></button>`).join('')}</div>`;
 }
 function karte(t,i){
- return`<article class="task th-${t.thema}" id="t${i}"><span class="konf" id="k${i}"></span><div class="head"><span class="nr">${i+1}</span><span class="tag">${t.sach?'Sachaufgabe · ':''}${t.tag}</span></div>
- <p class="q">${t.text.replace(/☐/g,'<b>?</b>')}</p>
- <form class="ans" data-i="${i}" novalidate>${inputs(t,i)}<button class="btn" type="submit">Prüfen</button></form>
- <div class="fb" id="fb${i}" role="status"></div>
- <div class="hilfen" id="h${i}"></div>
- <button type="button" class="btn hell hbtn" data-act="hilfe" data-i="${i}" id="hb${i}">Tipp holen</button></article>`;
+ return`<article class="papier th-${t.thema}" id="t${i}" hidden aria-label="Aufgabe ${i+1}"><div class="streif">${t.sach?'Sachaufgabe: ':''}${t.tag}</div>
+ <p class="q">${t.text.replace(/☐/g,'<b>?</b>').replace(/(\d) (?=(km|GB|TB|MB|MW|nm|µm|m)\b)/g,'$1'+NB)}</p>
+ <form data-i="${i}" novalidate><div class="ans">${inputs(t,i)}</div><div class="fb" id="fb${i}" role="status"></div><div id="sp${i}"></div>
+ <div class="knopfz"><button class="btn" type="submit" id="pr${i}">Prüfen</button><button type="button" class="btn gut" data-act="weiter" data-i="${i}" id="we${i}" hidden>Nächste Aufgabe</button><button type="button" class="btn hell" data-act="hilfe" data-i="${i}" id="hb${i}">Tipp holen</button></div></form>
+ <div class="hilfen" id="h${i}"></div></article>`;
+}
+/* Kommasprung als Bild: nur wenn die Aufgabe genau diese Umwandlung verlangt */
+function sprungbild(t){
+ if(t.typ!=='sci'&&t.typ!=='zahl')return'';const n=t.ans,hin=t.typ==='sci';
+ if(!t.text.includes(hin?pl(n):sciH(n)))return'';const x=exp10(n);if(!x)return'';
+ const[g,f='']=plain(n).replace(/\u00a0/g,'').split(','),z=g+f,k0=g.length,k1=z.search(/[1-9]/)+1,von=hin?k0:k1,nach=hin?k1:k0,A=Math.abs(x),r=nach<von?-1:1,B=30,X=k=>k*B;
+ let h='';[...z].forEach((c,i)=>{const leer=c==='0'&&(i<k1-1||i>=k1-1+n.d.length);h+=`<text x="${i*B+B/2}" y="62" text-anchor="middle" font-size="31" font-weight="600" fill="${leer?'#8696b8':'#10214a'}">${c}</text>`});
+ for(let i=0;i<A;i++){const a=X(von+r*i),b=X(von+r*(i+1));h+=`<path class="bog" style="--i:${i}" d="M${a} 34Q${(a+b)/2} 4 ${b} 34"/><text class="zk" style="--i:${i}" x="${(a+b)/2}" y="13" text-anchor="middle" font-size="13" font-weight="600" fill="#c9282d">${i+1}</text>`}
+ h+=`<circle cx="${X(von)}" cy="66" r="4.500" fill="none" stroke="#8696b8" stroke-width="2"/><path class="zk" style="--i:${A}" d="M${X(nach)-3.500} 60h7.500q1 10-6.500 15l-2-3q3-2.500 3-5h-2z" fill="#c9282d"/>`;
+ const w=z.length*B+16;
+ return`<div class="sprung"><svg viewBox="-8 -2 ${w} 82" width="${w}" role="img" aria-label="Das Komma springt ${A} Stellen nach ${r<0?'links':'rechts'}">${h}</svg><p>Das Komma springt <b>${A} ${A===1?'Stelle':'Stellen'} nach ${r<0?'links':'rechts'}</b>, die Hochzahl ist <b>${iS(x)}</b>.</p></div>`;
 }
 function hilfeHtml(t,h){
  let o='';const b=(c,tt,x)=>`<div class="bubble ${c}">${KOPF}<div><b class="bt">${tt}</b>${x}</div></div>`;
@@ -634,64 +743,90 @@ function hilfeHtml(t,h){
 }
 const HLAB=['Tipp holen','Noch ein Tipp','Lösungsweg zeigen','Lösung zeigen'];
 const GUT=['Richtig! Sauber gesprungen!','Genau so!','Stark, weiter so!','Volltreffer!','Richtig! Das sitzt.','Top gemacht!','Richtig! Der Esel ist stolz.'];
-const MUT=['Noch nicht ganz. Du schaffst das!','Nicht aufgeben, probier es noch einmal.'];
-function fbSet(i,kind,msg){const fb=$('#fb'+i);fb.className='fb '+kind;fb.innerHTML=KOPF+'<span></span>';fb.lastChild.textContent=msg}
-function neueListe(){
- $('#liste').innerHTML=S.tasks.map(karte).join('');$('#bar').hidden=false;$('#fin').hidden=true;
- fortschritt();
+function fbSet(i,kind,msg){const fb=$('#fb'+i);fb.className='fb '+kind;fb.textContent=msg}
+const STEMPEL=neu=>`<svg class="stempel${neu?' neu':''}" viewBox="0 0 120 120" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="4.500" stroke-linejoin="round" d="${sternRand(24,57,52)}"/><circle cx="60" cy="60" r="45" fill="none" stroke="currentColor" stroke-width="2.500"/><path d="M42 46l12 12 24-25" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><text x="60" y="85" text-anchor="middle" font-size="17" font-weight="800" fill="currentColor">Richtig!</text></svg>`;
+function sternRand(n,a,b){let d='';for(let i=0;i<n*2;i++){const w=i*Math.PI/n,r=i%2?b:a;d+=(i?'L':'M')+(60+Math.cos(w)*r).toFixed(1)+' '+(60+Math.sin(w)*r).toFixed(1)}return d+'Z'}
+function lampen(){
+ $('#lampen').innerHTML=S.st.map((x,i)=>`<li><button type="button" data-g="${i}" class="${x.status==='offen'?'':x.status}${i===S.cur?' da':''}"${i===S.cur?' aria-current="step"':''} aria-label="Aufgabe ${i+1}, ${x.status==='ok'?'gelöst':x.status==='zeig'?'Lösung angesehen':'offen'}"><span>${i+1}</span></button></li>`).join('');
+ const ok=S.st.filter(x=>x.status==='ok').length;
+ $('#pTxt').textContent=S.cur<0?`${ok} von ${S.n} gelöst`:`Aufgabe ${S.cur+1} von ${S.n}`;$('#pCode').textContent='Code '+S.code;
+ const f=$('#folge');f.hidden=S.folge<2;f.textContent=S.folge+' in Folge';
 }
+function drucke(el){[...$('#liste').children,$('#fin')].forEach(e=>{e.hidden=e!==el;e.classList.remove('weg','druckt','nein','dotz')});if(!REDUCE){void el.offsetWidth;el.classList.add('druckt');setTimeout(()=>el.classList.remove('druckt'),850)}dreh(300,.8)}
+let sperr=false;
+function geh(i){
+ if(sperr||i===S.cur)return;const alt=$('#ausgabe .papier:not([hidden])');sperr=true;if(alt&&!REDUCE)alt.classList.add('weg');
+ warte(()=>{sperr=false;S.cur=i;mood('');if(i<0)abschluss();else{drucke($('#t'+i));if(MAUS){const f=$(`#t${i} input:not(:disabled)`);if(f)f.focus({preventScroll:true})}}lampen();
+  if(scrollY>40)window.scrollTo({top:0,behavior:REDUCE?'auto':'smooth'})},260);
+}
+function naechste(){for(let k=1;k<=S.n;k++){const j=(S.cur+k)%S.n;if(S.st[j].status==='offen')return j}return-1}
 function start(th,s,n,seed){
- S.th=th;S.s=s;S.n=n;S.seed=seed;S.code=mkCode(th,s,n,seed);S.tasks=erzeuge(th,s,n,seed);S.st=S.tasks.map(()=>({status:'offen',hilfe:0,sel:null}));
- setup();neueListe();zeige('ueben',true);
+ S.th=th;S.s=s;S.n=n;S.seed=seed;S.code=mkCode(th,s,n,seed);S.tasks=erzeuge(th,s,n,seed);S.st=S.tasks.map(()=>({status:'offen',hilfe:0,sel:null}));S.cur=0;S.folge=0;S.fertig=false;
+ setup();$('#liste').innerHTML=S.tasks.map(karte).join('');lampen();zeige('ueben',true);drucke($('#t0'));if(MAUS){const f=$('#t0 input');if(f)f.focus({preventScroll:true})}
 }
-function sternSvg(an){return`<svg viewBox="0 0 24 24" class="${an?'an':''}"><path d="M12 2l3 6.9 7.5.7-5.7 5 1.7 7.4L12 18l-6.5 4 1.7-7.4-5.7-5 7.5-.7z"/></svg>`}
-function fortschritt(){
- const n=S.tasks.length,erl=S.st.filter(x=>x.status!=='offen').length;
- $('#pDone').textContent=erl;$('#pAll').textContent=n;$('#bar').style.setProperty('--p',n?erl/n:0);$('#pCode').textContent='Code '+S.code;
- if(erl===n&&n>0){const ok=S.st.filter(x=>x.status==='ok').length,ohne=S.st.filter(x=>x.status==='ok'&&x.hilfe===0).length;
-  const q=ok/n,sterne=q>=.9?3:q>=.6?2:1;
-  $('#finSt').innerHTML=[1,2,3].map(k=>sternSvg(k<=sterne)).join('');
-  $('#finT').textContent=ok===n?'Alles gelöst!':`${ok} von ${n} selbst gelöst`;
-  $('#finS').textContent=ohne>0?`${ohne} davon ganz ohne Hilfe. Der Esel zieht den Hut.`:'Mit Tipps lernt man auch. Probiere gleich ein neues Aufgabenset.';
-  $('#fin').hidden=false;setTimeout(()=>{try{$('#fin').scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'center'})}catch(e){}},500)}else $('#fin').hidden=true;
-}
-function konfetti(i){
- if(REDUCE)return;const k=$('#k'+i);if(!k)return;const cols=['#ffe14d','#1d62c9','#18a05e','#ff7a59','#8fc0ff','#b07cff'];
- for(let j=0;j<18;j++){const s=document.createElement('i');s.className='kf';const a=Math.random()*Math.PI*2,r=40+Math.random()*70;
-  s.style.cssText=`--c:${cols[j%cols.length]};--dx:${Math.cos(a)*r*1.4}px;--dy:${Math.sin(a)*r-10}px;--r:${Math.random()*540-270}deg`;k.appendChild(s)}
- setTimeout(()=>{k.innerHTML=''},1100);
+function abschluss(){
+ const n=S.n,ok=S.st.filter(x=>x.status==='ok').length,ohne=S.st.filter(x=>x.status==='ok'&&x.hilfe===0).length,q=ok/n,sterne=q>=.9?3:q>=.6?2:1,neu=!S.fertig;S.fertig=true;
+ $('#finSt').innerHTML=[0,1,2].map(k=>`<svg viewBox="0 0 24 24" class="${k<sterne?'an':''}" style="--i:${k}"><path d="M12 2l3 6.900 7.500.700-5.700 5 1.700 7.400L12 18l-6.500 4 1.700-7.400-5.700-5 7.500-.700z"/></svg>`).join('');
+ $('#finT').textContent=ok===n?'Alles gelöst!':`${ok} von ${n} selbst gelöst`;
+ $('#finS').textContent=ohne>0?`${ohne} davon ganz ohne Hilfe. Der Esel zieht den Hut.`:'Mit Tipps lernt man auch. Probiere gleich ein neues Aufgabenset.';
+ drucke($('#fin'));mood('froh');if(neu)for(let k=0;k<sterne;k++)regen(innerWidth*(.5+(k-1)*.24),innerHeight*.42,22,820,.75+k*.22);
 }
 function lesen(i){
  const t=S.tasks[i];const v=$('#v'+i),x=$('#x'+i);
  let ex=null;if(x){const d=x.value.trim().replace(/[^\d]/g,'');if(d!==''){const vzb=document.querySelector(`#t${i} .vz`);ex=(vzb&&vzb.getAttribute('aria-pressed')==='true'?-1:1)*parseInt(d,10)}}
- if(t.typ==='sci')return chkSci(t,v.value,ex);if(t.typ==='zahl')return chkZahl(t,v.value);if(t.typ==='ganz')return chkGanz(t,ex);return chkWahl(t,S.st[i].sel);
+ const r=t.typ==='sci'?chkSci(t,v.value,ex):t.typ==='zahl'?chkZahl(t,v.value):t.typ==='ganz'?chkGanz(t,ex):chkWahl(t,S.st[i].sel);
+ /* welches Feld stimmt, welches nicht */
+ const m=[];if(!r.ok){if(t.typ==='sci'){const p=parseZahl(v.value);if(r.kind==='info'){if(!p)m.push([v,'leer']);if(ex===null)m.push([x,'leer']);if(p&&ex!==null)m.push([v,'leer'])}else{m.push([v,p&&eq(p,vorz(t.ans))?'r':'f'],[x,ex===exp10(t.ans)?'r':'f'])}}
+  else if(t.typ!=='wahl')m.push([v||x,r.kind==='info'?'leer':'f'])}
+ r.felder=m;return r;
 }
+function marken(i){$$(`#t${i} input`).forEach(e=>e.classList.remove('r','f','leer'));$$(`#t${i} .opt`).forEach(e=>e.classList.remove('f'))}
 function pruefen(i){
- const st=S.st[i],r=lesen(i),card=$('#t'+i);
- if(r.ok){const vorher=st.status;if(vorher==='offen')st.status='ok';
+ const st=S.st[i],r=lesen(i),card=$('#t'+i),t=S.tasks[i];if(card.classList.contains('ok')||sperr)return;marken(i);void card.offsetWidth;
+ if(r.ok){
+  const vorher=st.status;if(vorher==='offen'){st.status='ok';S.folge++}
+  card.classList.add('ok');card.querySelectorAll('input,.vz,.opt').forEach(e=>e.disabled=true);
+  $$(`#t${i} input`).forEach(e=>e.classList.add('r'));const o=$$(`#t${i} .opt`)[t.korrekt];if(o)o.classList.add('r');
   fbSet(i,'gut',st.hilfe>0&&vorher!=='zeig'?'Richtig! Mit Tipp ist das auch stark.':vorher==='zeig'?'Richtig!':GUT[(i*3+S.seed.length+st.hilfe)%GUT.length]);
-  if(vorher==='offen'){card.classList.add('ok');konfetti(i)}
-  card.querySelectorAll('input,.vz,.opt,form button').forEach(e=>e.disabled=true);$('#hb'+i).hidden=true;
-  fortschritt();const nxt=S.st.findIndex(x=>x.status==='offen');if(nxt>=0){const f=document.querySelector(`#t${nxt} input`);if(f)f.focus({preventScroll:true})}
- }else fbSet(i,r.kind,r.msg)
+  $('#pr'+i).hidden=true;$('#hb'+i).hidden=true;const w=$('#we'+i);w.hidden=false;w.textContent=naechste()<0?'Zum Ergebnis':'Nächste Aufgabe';w.focus({preventScroll:true});
+  $('#sp'+i).innerHTML=sprungbild(t);
+  card.insertAdjacentHTML('beforeend',STEMPEL(true));card.classList.remove('nein');nochmal(card,'dotz');
+  lampen();mood('froh',2600);dreh(560,1.5);sonne();
+  const s=card.querySelector('.stempel').getBoundingClientRect(),mx=card.getBoundingClientRect(),x=mx.right-16-s.width/2>0?mx.right-74:innerWidth/2,y=Math.max(70,mx.top+124);
+  const F=S.folge>=3&&S.folge%3===0;regen(x,y,F?46:24,F?900:640,.3);
+  if(S.folge>=2)nochmal($('#folge'),'neu');
+ }else{
+  fbSet(i,r.kind,r.msg);r.felder.forEach(([e,k])=>e.classList.add(k));
+  if(r.kind==='info'){mood('denkt',1600);const e=r.felder[0];if(e)e[0].focus({preventScroll:true});return}
+  S.folge=0;lampen();if(t.typ==='wahl'){const o=$$(`#t${i} .opt`)[st.sel];if(o)o.classList.add('f')}
+  const l=$(`#lampen [data-g="${i}"]`);l.classList.add('rot');setTimeout(()=>l.classList.remove('rot'),1500);
+  nochmal(card,'nein');nochmal($('#masch'),'ruckelt');mood('ups',2200);dampf();
+  if(!REDUCE){dreh(26,.12);setTimeout(()=>dreh(-44,.16),130);setTimeout(()=>dreh(18,.3),300)}
+ }
 }
+let sd=0;function sonne(){sd+=15;$('.strahlen').style.setProperty('--dreh',sd+'deg')}
 function hilfe(i){
- const st=S.st[i],t=S.tasks[i];if(st.hilfe>=4)return;st.hilfe++;
- $('#h'+i).innerHTML=hilfeHtml(t,st.hilfe);const hb=$('#hb'+i);
- if(st.hilfe>=4){hb.hidden=true;if(st.status==='offen'){st.status='zeig';$('#t'+i).classList.add('zeig');fbSet(i,'info','Hier ist die Lösung. Du kannst es trotzdem noch einmal eintragen.');fortschritt()}}else hb.textContent=HLAB[st.hilfe];
+ const st=S.st[i],t=S.tasks[i];if(st.hilfe>=4)return;st.hilfe++;mood('denkt',2400);dreh(60);
+ $('#h'+i).innerHTML=hilfeHtml(t,st.hilfe);if(st.hilfe>=3)$('#sp'+i).innerHTML='';if(st.hilfe>=3){const b=$('#h'+i+' .weg2>div');b.insertAdjacentHTML('beforeend',sprungbild(t))}
+ const hb=$('#hb'+i);
+ if(st.hilfe>=4){hb.hidden=true;if(st.status==='offen'){st.status='zeig';S.folge=0;fbSet(i,'info','Hier ist die Lösung. Du kannst es trotzdem noch einmal eintragen.');const w=$('#we'+i);w.hidden=false;w.textContent=naechste()<0?'Zum Ergebnis':'Nächste Aufgabe';lampen()}}else hb.textContent=HLAB[st.hilfe];
+ const l=$('#h'+i).lastElementChild;if(l&&l.getBoundingClientRect().bottom>innerHeight)l.scrollIntoView({behavior:REDUCE?'auto':'smooth',block:'nearest'});
 }
 $('#liste').addEventListener('submit',e=>{e.preventDefault();pruefen(+e.target.dataset.i)});
+$('#liste').addEventListener('input',e=>e.target.classList.remove('f','leer','r'));
 $('#liste').addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i,a=b.dataset.act;
  if(a==='hilfe')hilfe(i);
- else if(a==='vz'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?MINUS:'+';b.setAttribute('aria-label','Vorzeichen der Hochzahl: '+(on?'minus':'plus'))}
- else if(a==='opt'){S.st[i].sel=+b.dataset.j;document.querySelectorAll(`#t${i} .opt`).forEach(o=>o.setAttribute('aria-pressed',String(o===b)))}
+ else if(a==='weiter')geh(naechste());
+ else if(a==='vz'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));b.textContent=on?MINUS:'+';b.setAttribute('aria-label','Vorzeichen der Hochzahl: '+(on?'minus':'plus'));$('#x'+i).classList.remove('f','r','leer')}
+ else if(a==='opt'){S.st[i].sel=+b.dataset.j;$$(`#t${i} .opt`).forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.remove('f')})}
 });
-$('#bNeu').onclick=()=>start(S.th,S.s,S.n,neuerSeed());
+$('#lampen').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)geh(+b.dataset.g)});
+let ku=0;const kurbeln=f=>{const r=$('.kurbel .arm');ku+=360;r.style.setProperty('--kurbel',ku+'deg');dreh(420,.8);mood('froh',900);warte(f,620)};
+$('#bNeu').onclick=()=>kurbeln(()=>start(S.th,S.s,S.n,neuerSeed()));
 $('#bNeu2').onclick=()=>start(S.th,S.s,S.n,neuerSeed());
 $('#bGleich').onclick=()=>start(S.th,S.s,S.n,S.seed);
-$('#bZurueck').onclick=zurueck;
-$('#bAuswahl').onclick=zurueck;
+$('#bZurueck').onclick=zurueck;$('#bAuswahl').onclick=zurueck;
 $('#bWeiter').onclick=()=>zeige('ueben',true);
 $('#fCode').addEventListener('submit',e=>{e.preventDefault();const c=lies($('#iCode').value);if(!c){$('#iCode').style.borderColor='var(--rot)';$('#iCode').placeholder='Code nicht erkannt, z. B. G2-08-K7M2Q';$('#iCode').value='';return}$('#iCode').style.borderColor='';start(c.th,c.s,c.n,c.seed)});
 
