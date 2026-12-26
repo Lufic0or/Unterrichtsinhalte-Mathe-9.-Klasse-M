@@ -181,12 +181,46 @@ h1{font-size:33px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
-@media(min-width:1024px) and (min-height:790px){:root{--oben:204px}}
-@media(min-width:1024px) and (min-height:900px){:root{--oben:236px}}
-@media(max-width:600px){:root{--oben:166px}}
 @media(min-width:1024px) and (max-width:1160px){.innen{padding-inline:20px}.themen{gap:7px}.posten{padding-inline:10px}.posten i{font-size:25px;line-height:1.8}.posten b{font-size:14px}}
 @media(max-width:600px){.posten i{font-size:28px}}
 @media(min-width:601px) and (max-width:720px){.posten i{font-size:25px;line-height:1.8}.posten b{font-size:14px}}
+
+/* ===== Tafel in der Mitte, Esel mit Sprechblase ===== */
+#app{min-height:100vh;min-height:100dvh}
+.tafel{background:var(--thema,#0c2a31);padding:9px;border-radius:26px;transition:background .5s;box-shadow:0 0 0 3px #fff3 inset,0 34px 60px -14px #000c,0 0 110px 40px #00121680}
+.innen{border-radius:18px}
+.unten{background:none;padding:0;margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.fach{border:0;background:#0a2c33f2;border-radius:14px;padding:0 18px}.fach[open]{grid-column:1/-1}
+.fach summary{min-height:50px}
+.fussn{display:none}
+#lehr>div::after{content:"Die Aufgaben entstehen auf dem Gerät, es werden keine Daten gespeichert.";display:block;margin-top:14px;font-size:15px;line-height:1.4;color:#bcd3d6}
+.sagt.neu{animation:sagt .35s cubic-bezier(.2,1.4,.4,1)}
+@media(min-width:1024px){
+#auswahl,#ueben{width:min(680px,100% - 484px);min-height:100vh;min-height:100dvh;padding:14px 0;flex-direction:column;justify-content:center}
+body[data-view=auswahl] #auswahl,body[data-view=ueben] #ueben{display:flex}
+.sagt{position:fixed;z-index:0;min-height:0;display:block;text-align:left;text-wrap:pretty;background:#fff;color:var(--tinte);border-radius:16px;padding:12px 16px 13px;font-size:17px;line-height:1.3;box-shadow:0 10px 24px -8px #000a}
+.sagt::after{content:"";position:absolute;left:var(--zipfel,50%);bottom:-13px;width:26px;height:15px;margin-left:-13px;background:#fff;clip-path:polygon(0 0,100% 0,40% 100%)}
+#ueben .innen{min-height:470px;display:flex;flex-direction:column}
+#ueben .ausgabe{flex:1;display:grid;align-items:center}#liste{display:grid}
+.q{font-size:26px;line-height:1.38;margin-bottom:26px;font-weight:600}
+.streif{font-size:17px;margin-bottom:12px}
+.ans input[type=text]{min-height:68px;font-size:30px;border-width:3px}.ans .op,.ans .pw{font-size:36px}
+.ans .ex-grp{transform:translateY(-17px)}.ans .ex-grp input[type=text],.vz{height:54px;min-height:54px;font-size:25px;border-width:3px}.vz{width:54px;font-size:28px}
+.opt{font-size:21px;min-height:64px}
+#ueben .btn{min-height:62px;font-size:21px;padding-inline:28px}
+#ueben .knopfz{margin-top:28px}
+}
+@media(min-width:1024px) and (max-width:1160px){.q{font-size:23px}.ans input[type=text]{min-height:62px;font-size:27px}#ueben .innen{min-height:430px}}
+@media(min-width:1161px){.innen{padding:28px 34px 32px}.posten{height:94px}}
+@media(min-width:1400px){#auswahl,#ueben{width:780px}}
+@media(min-width:1400px) and (min-height:860px){.q{font-size:29px}#ueben .innen{min-height:560px}}
+@media(max-width:1023px){
+.sagt{position:relative;z-index:2;pointer-events:auto;width:min(680px,100% - 48px);margin:var(--oben) auto 0;background:var(--dunkel);border-radius:22px 22px 0 0;min-height:62px;padding-bottom:12px}
+#auswahl,#ueben{padding-top:0;margin-top:-2px}.tafel{border-radius:0 0 26px 26px}
+.q{font-size:24px;font-weight:600}
+}
+@media(max-width:600px){:root{--oben:178px}.sagt{width:calc(100% - 16px);border-radius:18px 18px 0 0}.tafel{padding:6px;border-radius:0 0 20px 20px}.q{font-size:20px}.unten{gap:8px}.fach{padding:0 12px}.fach summary{font-size:15.5px;gap:6px}}
+@media(max-width:350px){h1{font-size:29px}}
 .vtop{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .seite{background:#fff;border-radius:6px;padding:12mm;margin:0 auto 18px;max-width:210mm;box-shadow:0 2px 12px #0004}
 /* Arbeitsblatt: nur Aufgaben (Bildschirm und Druck) */
@@ -213,8 +247,8 @@ html,body{display:block;background:#fff!important;font:12pt/1.4 "Segoe UI",syste
 </style></head><body data-view="auswahl">
 <canvas id="brett" aria-hidden="true"></canvas>
 <div id="app">
+<p class="sagt" id="sagt" aria-live="polite"></p>
 <section id="auswahl" aria-labelledby="hs"><div class="tafel" data-tafel>
- <p class="sagt" id="sagt1" aria-live="polite"></p>
  <div class="innen">
   <h1 id="hs">Aufgabengenerator</h1><p class="unterz">Zehnerpotenzen auf Bestellung</p>
   <h2 class="sek" id="h1t">Thema</h2>
@@ -224,11 +258,11 @@ html,body{display:block;background:#fff!important;font:12pt/1.4 "Segoe UI",syste
   <div class="start"><button class="btn voll gross" id="bNeu">Aufgaben holen</button><button class="btn" id="bWeiter" hidden>Weiter mit meinen Aufgaben</button></div>
  </div></div>
  <footer class="unten">
-   <details class="fach"><summary>Du hast einen Code?</summary><div>
+   <details class="fach"><summary>Code eingeben</summary><div>
     <p>Mit dem gleichen Code bekommen alle genau die gleichen Aufgaben, zum Beispiel wie auf dem Arbeitsblatt.</p>
     <form class="reihe" id="fCode"><input type="text" id="iCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="G2-08-K7M2Q" aria-label="Aufgabencode"><button class="btn" type="submit">Code laden</button></form></div></details>
-   <details class="fach" id="lehr"><summary>Für Lehrkräfte: Arbeitsblatt zum Ausdrucken</summary><div>
-    <p>Erzeugt ein Blatt nur mit den Aufgaben für Schülerinnen und Schüler ohne iPad. Bearbeitet wird im Heft. Thema und Niveau nimmst du von oben, mit dem Code auf dem Blatt laden alle die gleichen Aufgaben auch am iPad.</p>
+   <details class="fach" id="lehr"><summary>Arbeitsblatt drucken</summary><div>
+    <p><b>Für Lehrkräfte.</b> Erzeugt ein Blatt nur mit den Aufgaben für Schülerinnen und Schüler ohne iPad. Bearbeitet wird im Heft. Thema und Niveau nimmst du von oben, mit dem Code auf dem Blatt laden alle die gleichen Aufgaben auch am iPad.</p>
     <div class="opts2">
      <label>Niveau <select id="oNiv"><option value="eins">nur das gewählte Niveau</option><option value="drei">alle drei Niveaus (A, B, C)</option></select></label>
      <label><input type="checkbox" id="oLoes" checked> Lösungsblatt anhängen</label>
@@ -240,7 +274,6 @@ html,body{display:block;background:#fff!important;font:12pt/1.4 "Segoe UI",syste
  </footer>
 </section>
 <section id="ueben" aria-label="Aufgaben"><div class="tafel" data-tafel>
- <p class="sagt" id="sagt2" aria-live="polite"></p>
  <div class="innen">
   <div class="leiste">
    <button class="zur" id="bZurueck" type="button" aria-label="Zurück zur Auswahl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5.500L4.500 12L11 18.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -596,7 +629,7 @@ const SAGT={
  wahl:['Erst auswählen, dann prüfen. In der Reihenfolge.'],
  tipp:['Na gut, ein Tipp. Sag es nicht weiter.','Noch einer. Ich schreibe übrigens mit.','Das ist jetzt schon der ganze Weg. Gehen musst du ihn selbst.','Da steht die Lösung. Lesen zählt als Arbeit.'],
  thema:{A:'Gemischt. Für Leute, die sich nicht entscheiden wollen.',P:'Zehnerpotenzen. Die Grundausstattung.',G:'Große Zahlen. Mein Gehalt ist nicht dabei.',K:'Kleine Zahlen. Doch, das ist mein Gehalt.',V:'Vorsilben. Kilo kennt jeder. Nano tut nur so bescheiden.',S:'Sachaufgaben. Garantiert ohne 60 Melonen.',F:'Fehler finden. Endlich darfst du mal korrigieren.'},
- stufe:{1:'Leicht. Kluge Leute wärmen sich auf.',2:'Mittel. Vernünftig. Fast schon langweilig vernünftig.',3:'Schwer. Ich hole schon mal den Regenschirm.'},
+ stufe:{1:'Leicht. Sommer, Sonne, kleine Hochzahlen.',2:'Mittel. Es wird herbstlich. Die Ausreden fallen schon von den Bäumen.',3:'Schwer. Es ist Nacht und es schneit. Ich habe nur einen Hut mit Löchern.'},
  anz:{5:'Fünf. Passt in jede Vertretungsstunde.',8:'Acht. Solide.',10:'Zehn. Beim Thema Zehnerpotenzen nur konsequent.'}
 };
 SAGT.spiel={
@@ -618,9 +651,9 @@ SAGT.spiel={
  kippt:['Moment. Hier wird gerade noch umgefallen.'],
  umgekippt:['Umgekippt. Null Statik, dafür jede Menge Nullen.','Zehn Millionen, einfach so vom Tisch gefallen. Wie bei der Bank.'],
  esel:['Ja?','Finger weg vom Hut.','Der Hut war im Angebot. Die Löcher habe ich selbst geschnitten.','Neongrün. Damit mich auf dem Schulhof keiner überfährt.','Bitte nicht in die Nase tippen.','Ich bin keine Schaltfläche.','Das zeichne ich auf.','Gut. Das hat gekitzelt.','Du hast Aufgaben. Ich habe Ohren. Jeder arbeitet mit dem, was er hat.'],
- genug:['Fertig gespielt? Da liegt eine Aufgabe.','Alles sehr schön. Die Aufgabe ist weiter unten auch noch da.','Du hast jetzt öfter geklickt als gerechnet. Ich sage es nur.']};
+ genug:['Fertig gespielt? Da liegt eine Aufgabe.','Alles sehr schön. Die Aufgabe in der Mitte ist auch noch da.','Du hast jetzt öfter geklickt als gerechnet. Ich sage es nur.']};
 const TURM=['','Eine Null dahinter: zehn. 10¹.','Zwei Nullen: hundert. 10².','Drei Nullen: tausend. 10³.','Vier Nullen: zehntausend. 10⁴. Wackelt noch nicht.','Fünf Nullen: hunderttausend. 10⁵.','Sechs Nullen: eine Million. 10⁶. Glückwunsch.','Sieben Nullen: zehn Millionen. 10⁷. Jetzt bitte nicht mehr anfassen.'];
-let zuletzt='';function sage(t,wo='#sagt2'){if(Array.isArray(t)){const r=t.filter(x=>x!==zuletzt);t=zieh(r.length?r:t)}zuletzt=t;const e=$(wo);e.textContent=t;nochmal(e,'neu')}
+let zuletzt='';function sage(t,wo='#sagt2'){if(Array.isArray(t)){const r=t.filter(x=>x!==zuletzt);t=zieh(r.length?r:t)}zuletzt=t;const e=$('#sagt');e.textContent=t;blase();nochmal(e,'neu')}
 
 /* ----- Spielbrett in 3D (ohne WebGL läuft alles andere trotzdem) ----- */
 let brett=null,ungeloest=0,selbst=false;
@@ -635,11 +668,16 @@ function spielen(k,wert){
 }
 let wink=true;
 const tafel=()=>$('#'+document.body.dataset.view+' .tafel');
-function eselOrt(){if(!brett||!tafel())return;const r=tafel().getBoundingClientRect(),o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben'));brett.eselAn(r.left+r.width/2,r.top+4,o*1.06)}
+let kopfOrt=null;
+/* Sprechblase: quer über dem Esel, sonst als Band an der Tafel */
+function blase(){const e=$('#sagt').style;if(innerWidth>=1024&&kopfOrt){const b=kopfOrt.b;e.width=b+'px';e.left=kopfOrt.links+'px';e.bottom=(kopfOrt.h-kopfOrt.oben+4)+'px';e.setProperty('--zipfel',Math.max(24,Math.min(b-24,kopfOrt.x-kopfOrt.links))+'px')}else e.cssText=''}
 let bw=0,bh=0;function ordnen(){if(!brett)return;const w=innerWidth,h=Math.max(innerHeight,document.documentElement.clientHeight);/* Tastatur auf Tablets: nicht neu anordnen, wenn nur die Höhe schrumpft */
- const tippt=/INPUT/.test((document.activeElement||{}).tagName||'')&&!MAUS;if(!(w===bw&&(h===bh||tippt))){bw=w;bh=h;const o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben'));brett.anordnen(w,h,{hoch:w<1024,oben:o,rand:(w-Math.min(620,w-484))/2})}eselOrt()}
+ const tippt=/INPUT/.test((document.activeElement||{}).tagName||'')&&!MAUS;if(w===bw&&(h===bh||tippt))return;bw=w;bh=h;const o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben')),hoch=w<1024,rand=(w-Math.min(w>=1400?780:680,w-484))/2,ra=22;brett.anordnen(w,h,{hoch,oben:o,rand});
+ if(hoch){kopfOrt=null;brett.eselAn(w/2,o+3,o-(w<=600?10:24),w*.36)}else{const b=Math.min(rand-ra-14,300),c=w-ra-(rand-ra)/2,k=brett.eselAn(c,h-ra-10,Math.min(h*.47,430),b);kopfOrt={x:k.x,oben:k.oben,h,b:Math.min(b,270),links:c-Math.min(b,270)/2}}blase()}
+function welt(){farbeSetzen();document.body.toggleAttribute('data-nacht',S.s===3);if(brett)brett.jahr(S.s-1)}
+function farbeSetzen(){const f=THI[S.th][2];document.documentElement.style.setProperty('--thema',f);if(brett)brett.steine(S.th==='A'?'#ee5a3a':f)}
 function brettStart(){try{brett=window.BRETT=new Spielbrett.Brett($('#brett'),{pfad:'',ruhig:REDUCE,klick:spielen})}catch(e){document.documentElement.classList.add('ohne3d');return}
- ordnen();addEventListener('resize',ordnen);addEventListener('scroll',eselOrt,{passive:true});document.addEventListener('visibilitychange',()=>brett.wach());$('#brett').classList.add('da');
+ brett.jahr(S.s-1,true);ordnen();farbeSetzen();addEventListener('resize',ordnen);document.addEventListener('visibilitychange',()=>brett.wach());$('#brett').classList.add('da');
  $('#brett').addEventListener('webglcontextlost',e=>{e.preventDefault();brett.aus=true;$('#brett').classList.remove('da')});
  $('#bBlatt').addEventListener('click',()=>{brett.aus=true});$('#bZu').addEventListener('click',()=>{brett.aus=false;brett.wach();ordnen()});
  if(!REDUCE)setInterval(()=>{if(wink&&!document.hidden&&!brett.aus)brett.hops(zieh(['fall','warte','raeder','katapult']),.07)},7000)}
@@ -669,15 +707,15 @@ function schnipsel(x,y,n,mit){if(REDUCE)return;for(let i=0;i<n;i++){const a=zf(0
 const THI={A:['Gemischt','von allem etwas','#0c2a31'],P:['10er-Potenzen','10<sup>n</sup>','#0f6b72'],G:['Große Zahlen','450000','#b4541a'],K:['Kleine Zahlen','0,0045','#2f5d9b'],V:['Vorsilben','k M G','#8a3f5c'],S:['Sachaufgaben','km, µm','#3f7434'],F:['Fehler finden','3 = 4','#c03a1d']};
 function wahl(el,items,cur,on,cls,spr){el.innerHTML='';items.forEach(([v,h])=>{const b=document.createElement('button');b.type='button';b.className=cls;if(cls==='posten')b.style.setProperty('--f',THI[v][2]);b.setAttribute('aria-pressed',String(v===cur));b.innerHTML=h;b.onclick=()=>{on(v);[...el.children].forEach(x=>x.setAttribute('aria-pressed',String(x===b)));mood(v===3||v===10||v==='F'?'gut':'denkt',1500);sage(spr[v],'#sagt1')};el.appendChild(b)})}
 function setup(){
- wahl($('#cThema'),['A','P','G','K','V','S','F'].map(k=>[k,`<i>${THI[k][1]}</i><b>${THI[k][0]}</b>`]),S.th,v=>S.th=v,'posten',SAGT.thema);
- wahl($('#cStufe'),[1,2,3].map(k=>[k,`${k}<small>${STUFE_T[k]}</small>`]),S.s,v=>S.s=v,'kreis',SAGT.stufe);
+ welt();wahl($('#cThema'),['A','P','G','K','V','S','F'].map(k=>[k,`<i>${THI[k][1]}</i><b>${THI[k][0]}</b>`]),S.th,v=>{S.th=v;welt()},'posten',SAGT.thema);
+ wahl($('#cStufe'),[1,2,3].map(k=>[k,`${k}<small>${STUFE_T[k]}</small>`]),S.s,v=>{S.s=v;welt()},'kreis',SAGT.stufe);
  wahl($('#cAnz'),[5,8,10].map(k=>[k,String(k)]),S.n,v=>S.n=v,'kreis',SAGT.anz);
  $('#bWeiter').hidden=!S.tasks.length;
 }
 function zeige(v,push){
  const war=document.body.dataset.view;document.body.dataset.view=v;mood();
  if(v==='ueben'&&war!=='ueben'&&push){try{history.pushState({v:'ueben'},'')}catch(e){}}
- window.scrollTo(0,0);eselOrt();if(v==='auswahl'){setup();sage(S.tasks.length?['Schon zurück? Ich hatte mich gerade bequem hingelehnt.','Neue Aufgaben? Gern. Ich habe ja sonst nichts.']:'Auf dem Brett darfst du alles antippen. Mich eigentlich nicht.','#sagt1')}
+ window.scrollTo(0,0);if(v==='auswahl'){setup();sage(S.tasks.length?['Schon zurück? Ich hatte es mir gerade gemütlich gemacht.','Neue Aufgaben? Gern. Ich habe ja sonst nichts.']:'Auf dem Brett darfst du alles antippen. Mich eigentlich nicht.','#sagt1')}
 }
 window.addEventListener('popstate',()=>{if(document.body.dataset.view==='ueben')zeige('auswahl')});
 function zurueck(){let ging=false;try{if(history.state&&history.state.v==='ueben'){history.back();ging=true}}catch(e){}if(!ging)zeige('auswahl')}
@@ -733,7 +771,7 @@ function geh(i){
 function naechste(){for(let k=1;k<=S.n;k++){const j=(S.cur+k)%S.n;if(S.st[j].status==='offen')return j}return-1}
 function start(th,s,n,seed){
  S.th=th;S.s=s;S.n=n;S.seed=seed;S.code=mkCode(th,s,n,seed);S.tasks=erzeuge(th,s,n,seed);S.st=S.tasks.map(()=>({status:'offen',hilfe:0,sel:null}));S.cur=0;S.folge=S.beste=0;S.unfug=0;ungeloest=0;S.fertig=false;
- $('#liste').innerHTML=S.tasks.map(karte).join('');zeige('ueben',true);nummern();sage(SAGT.los[0]);drucke($('#t0'));if(MAUS){const f=$('#t0 input');if(f)f.focus({preventScroll:true})}
+ $('#liste').innerHTML=S.tasks.map(karte).join('');welt();zeige('ueben',true);nummern();sage(SAGT.los[0]);drucke($('#t0'));if(MAUS){const f=$('#t0 input');if(f)f.focus({preventScroll:true})}
 }
 function abschluss(){
  const n=S.n,ok=S.st.filter(x=>x.status==='ok').length,ohne=S.st.filter(x=>x.status==='ok'&&x.hilfe===0).length,q=ok/n,erst=!S.fertig;S.fertig=true;
