@@ -30,7 +30,7 @@ sup{font-size:.68em;line-height:0}
 #brett.da{opacity:1}
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
 #app{position:relative;z-index:1;pointer-events:none;overflow-x:clip}
-#auswahl,#ueben{width:min(620px,100% - 580px);margin:0 auto;padding:var(--oben) 0 40px}
+#auswahl,#ueben{width:min(620px,100% - 484px);margin:0 auto;padding:var(--oben) 0 40px}
 body[data-view=auswahl] #ueben,body[data-view=ueben] #auswahl{display:none}
 .tafel,.unten{pointer-events:auto}
 .tafel{border-radius:22px;background:var(--dunkel);padding:0 7px 7px;box-shadow:0 2px 0 #1d5c66 inset,0 30px 50px -18px #00191ecc,0 8px 16px -6px #00191e99}
@@ -184,6 +184,9 @@ h1{font-size:33px}
 @media(min-width:1024px) and (min-height:790px){:root{--oben:204px}}
 @media(min-width:1024px) and (min-height:900px){:root{--oben:236px}}
 @media(max-width:600px){:root{--oben:166px}}
+@media(min-width:1024px) and (max-width:1160px){.innen{padding-inline:20px}.themen{gap:7px}.posten{padding-inline:10px}.posten i{font-size:25px;line-height:1.8}.posten b{font-size:14px}}
+@media(max-width:600px){.posten i{font-size:28px}}
+@media(min-width:601px) and (max-width:720px){.posten i{font-size:25px;line-height:1.8}.posten b{font-size:14px}}
 .vtop{background:#fff;border-radius:20px;padding:16px 20px;margin:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .seite{background:#fff;border-radius:6px;padding:12mm;margin:0 auto 18px;max-width:210mm;box-shadow:0 2px 12px #0004}
 /* Arbeitsblatt: nur Aufgaben (Bildschirm und Druck) */
@@ -634,7 +637,7 @@ let wink=true;
 const tafel=()=>$('#'+document.body.dataset.view+' .tafel');
 function eselOrt(){if(!brett||!tafel())return;const r=tafel().getBoundingClientRect(),o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben'));brett.eselAn(r.left+r.width/2,r.top+4,o*1.06)}
 let bw=0,bh=0;function ordnen(){if(!brett)return;const w=innerWidth,h=Math.max(innerHeight,document.documentElement.clientHeight);/* Tastatur auf Tablets: nicht neu anordnen, wenn nur die Höhe schrumpft */
- const tippt=/INPUT/.test((document.activeElement||{}).tagName||'')&&!MAUS;if(!(w===bw&&(h===bh||tippt))){bw=w;bh=h;const o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben'));brett.anordnen(w,h,{hoch:w<1024,oben:o,rand:(w-Math.min(620,w-580))/2})}eselOrt()}
+ const tippt=/INPUT/.test((document.activeElement||{}).tagName||'')&&!MAUS;if(!(w===bw&&(h===bh||tippt))){bw=w;bh=h;const o=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--oben'));brett.anordnen(w,h,{hoch:w<1024,oben:o,rand:(w-Math.min(620,w-484))/2})}eselOrt()}
 function brettStart(){try{brett=window.BRETT=new Spielbrett.Brett($('#brett'),{pfad:'',ruhig:REDUCE,klick:spielen})}catch(e){document.documentElement.classList.add('ohne3d');return}
  ordnen();addEventListener('resize',ordnen);addEventListener('scroll',eselOrt,{passive:true});document.addEventListener('visibilitychange',()=>brett.wach());$('#brett').classList.add('da');
  $('#brett').addEventListener('webglcontextlost',e=>{e.preventDefault();brett.aus=true;$('#brett').classList.remove('da')});
